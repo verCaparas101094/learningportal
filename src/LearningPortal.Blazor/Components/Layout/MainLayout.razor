@@ -1,4 +1,5 @@
 @inherits LayoutComponentBase
+@inject NavigationManager Navigation
 
 <div class="app-shell @(_sidebarCollapsed ? "sidebar-collapsed" : string.Empty)">
     <aside id="portal-sidebar"
@@ -18,9 +19,6 @@
                     <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All">
                         <span aria-hidden="true">⌂</span><span class="link-label">Dashboard</span>
                     </NavLink>
-                    <NavLink class="sidebar-link" href="/my-courses">
-                        <span aria-hidden="true">▤</span><span class="link-label">My Courses</span>
-                    </NavLink>
                     <NavLink class="sidebar-link" href="/catalog">
                         <span aria-hidden="true">□</span><span class="link-label">Catalog</span>
                     </NavLink>
@@ -29,18 +27,6 @@
                     </NavLink>
                     <NavLink class="sidebar-link" href="/my-instructor-eligibility">
                         <span aria-hidden="true">★</span><span class="link-label">Instructor Eligibility</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/certificates">
-                        <span aria-hidden="true">◇</span><span class="link-label">Certificates</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/achievements">
-                        <span aria-hidden="true">☆</span><span class="link-label">Achievements</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/calendar">
-                        <span aria-hidden="true">□</span><span class="link-label">Calendar</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/messages">
-                        <span aria-hidden="true">✉</span><span class="link-label">Messages</span>
                     </NavLink>
                     <NavLink class="sidebar-link" href="/ai-tutor">
                         <span aria-hidden="true">✦</span><span class="link-label">AI Tutor</span>
@@ -52,12 +38,6 @@
                 <NavigationSection Title="Instructor">
                     <NavLink class="sidebar-link" href="/courses">
                         <span aria-hidden="true">▤</span><span class="link-label">Courses</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/my-courses">
-                        <span aria-hidden="true">▤</span><span class="link-label">My Courses</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/analytics">
-                        <span aria-hidden="true">⌁</span><span class="link-label">Analytics</span>
                     </NavLink>
                 </NavigationSection>
             </AuthorizeView>
@@ -73,26 +53,11 @@
                     <NavLink class="sidebar-link" href="/courses">
                         <span aria-hidden="true">▤</span><span class="link-label">Courses</span>
                     </NavLink>
-                    <NavLink class="sidebar-link" href="/lessons">
-                        <span aria-hidden="true">≡</span><span class="link-label">Lessons</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/enrollments">
-                        <span aria-hidden="true">✓</span><span class="link-label">Enrollments</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/quizzes">
-                        <span aria-hidden="true">?</span><span class="link-label">Quizzes</span>
-                    </NavLink>
                     <NavLink class="sidebar-link" href="/admin/instructor-eligibility">
                         <span aria-hidden="true">★</span><span class="link-label">Instructor Eligibility</span>
                     </NavLink>
-                    <NavLink class="sidebar-link" href="/certificates">
-                        <span aria-hidden="true">◇</span><span class="link-label">Certificates</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/analytics">
-                        <span aria-hidden="true">⌁</span><span class="link-label">Analytics</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/settings">
-                        <span aria-hidden="true">⚙</span><span class="link-label">Settings</span>
+                    <NavLink class="sidebar-link" href="/admin/ai-tutor">
+                        <span aria-hidden="true">AI</span><span class="link-label">AI Tutor Health</span>
                     </NavLink>
                 </NavigationSection>
             </AuthorizeView>
@@ -128,27 +93,23 @@
                 <span aria-hidden="true">☰</span>
             </button>
 
-            <label class="global-search">
-                <span class="visually-hidden">Search the learning portal</span>
-                <span aria-hidden="true">⌕</span>
-                <input type="search" placeholder="Search courses, people, and resources" />
-            </label>
-
             <div class="topbar-actions">
-                <button class="icon-button" type="button" aria-label="Theme options" title="Theme options">
-                    <span aria-hidden="true">◐</span>
-                </button>
-                <button class="icon-button notification-button" type="button" aria-label="Notifications" title="Notifications">
-                    <span aria-hidden="true">♢</span>
-                    <span class="notification-indicator" aria-hidden="true"></span>
-                </button>
-
                 <AuthorizeView>
                     <Authorized Context="authorizationContext">
                         @{
                             var displayName = GetDisplayName(authorizationContext.User);
                         }
-                        <button class="profile-button" type="button" aria-label="Open profile menu" title="Profile menu">
+                        @if (_accountMenuOpen)
+                        {
+                            <button class="account-menu-dismiss" type="button"
+                                    aria-label="Close account menu"
+                                    @onclick="CloseAccountMenu"></button>
+                        }
+                        <div class="account-menu-container" @onkeydown="HandleAccountMenuKey">
+                        <button class="profile-button" type="button"
+                                data-testid="account-menu"
+                                aria-label="Open account menu" aria-haspopup="menu"
+                                aria-expanded="@_accountMenuOpen" @onclick="ToggleAccountMenu">
                             <span class="avatar">@GetInitials(displayName)</span>
                             <span class="profile-copy">
                                 <strong>@displayName</strong>
@@ -156,16 +117,54 @@
                             </span>
                             <span aria-hidden="true">⌄</span>
                         </button>
+                        @if (_accountMenuOpen)
+                        {
+                            <div class="account-menu" role="menu">
+                                <div class="account-menu-identity">
+                                    <strong>@displayName</strong>
+                                    <small>@GetEmail(authorizationContext.User)</small>
+                                </div>
+                                <a role="menuitem" href="/profile">Profile</a>
+                                <a role="menuitem" href="/my-learning">My Learning</a>
+                                <a role="menuitem" href="/ai-tutor">AI Tutor</a>
+                                @if (authorizationContext.User.IsInRole(ApplicationRoles.Administrator))
+                                {
+                                    <a role="menuitem" href="/users">Administration</a>
+                                }
+                                <form method="post" action="/auth/logout">
+                                    <AntiforgeryToken />
+                                    <button role="menuitem" data-testid="logout-button"
+                                            type="submit">Sign out</button>
+                                </form>
+                            </div>
+                        }
+                        </div>
                     </Authorized>
                     <NotAuthorized>
-                        <span class="avatar" aria-label="Guest user">GU</span>
+                        <div class="guest-actions" aria-label="Guest account actions">
+                            <a class="button button-primary" data-testid="guest-sign-in"
+                               href="@GuestSignInUrl">Sign in</a>
+                            <a class="button guest-register" data-testid="register-link"
+                               href="@GuestRegisterUrl">Register</a>
+                        </div>
                     </NotAuthorized>
                 </AuthorizeView>
             </div>
         </header>
 
         <main class="page-content">
-            @Body
+            <ErrorBoundary>
+                <ChildContent>
+                    @Body
+                </ChildContent>
+                <ErrorContent Context="exception">
+                    <section class="app-card" role="alert">
+                        <h1>Something went wrong</h1>
+                        <p>The page could not be displayed. Reload it to try again.</p>
+                        <a class="button button-primary" href="@CurrentLocalUrl">Reload page</a>
+                    </section>
+                </ErrorContent>
+            </ErrorBoundary>
         </main>
     </div>
 </div>
@@ -179,12 +178,36 @@
 @code {
     private bool _sidebarCollapsed;
     private bool _mobileSidebarOpen;
+    private bool _accountMenuOpen;
+
+    private string CurrentLocalUrl =>
+        AuthenticationNavigation.ResolveCurrentReturnUrl(
+            Navigation.BaseUri,
+            Navigation.Uri);
+
+    private string GuestSignInUrl =>
+        AuthenticationNavigation.BuildSignInUrl(CurrentLocalUrl);
+
+    private string GuestRegisterUrl =>
+        AuthenticationNavigation.BuildRegisterUrl(CurrentLocalUrl);
 
     private void ToggleSidebar() => _sidebarCollapsed = !_sidebarCollapsed;
 
     private void ToggleMobileSidebar() => _mobileSidebarOpen = !_mobileSidebarOpen;
 
     private void CloseMobileSidebar() => _mobileSidebarOpen = false;
+
+    private void ToggleAccountMenu() => _accountMenuOpen = !_accountMenuOpen;
+
+    private void CloseAccountMenu() => _accountMenuOpen = false;
+
+    private void HandleAccountMenuKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape")
+        {
+            CloseAccountMenu();
+        }
+    }
 
     private static string GetDisplayName(ClaimsPrincipal user) =>
         user.FindFirstValue(ApplicationClaimTypes.DisplayName)
@@ -196,6 +219,11 @@
         user.FindFirstValue(ApplicationClaimTypes.Role)
         ?? user.FindFirstValue(ClaimTypes.Role)
         ?? "Member";
+
+    private static string GetEmail(ClaimsPrincipal user) =>
+        user.FindFirstValue(ApplicationClaimTypes.Email)
+        ?? user.FindFirstValue(ClaimTypes.Email)
+        ?? string.Empty;
 
     private static string GetInitials(string displayName)
     {
