@@ -72,6 +72,11 @@ public sealed class UpdateCourseCommandHandler(
             }
             course.TrySetSkill(skill.Id);
         }
+        if (currentUser.HasRole(Application.Authorization.ApplicationRoles.Administrator)
+            && command.InstructorId is Guid instructorId)
+        {
+            course.TryAssignInstructor(instructorId);
+        }
 
         var persistenceError = await CoursePersistence.SaveAsync(unitOfWork, cancellationToken);
         if (persistenceError is not null)

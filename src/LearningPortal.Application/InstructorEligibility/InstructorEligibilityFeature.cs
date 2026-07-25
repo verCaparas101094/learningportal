@@ -168,7 +168,8 @@ public sealed class InstructorEligibilityHandler(
             .Where(value => skillMap.ContainsKey(value.SkillId))
             .Select(value => new InstructorEligibilityResponse(
                 value.UserId, value.SkillId, skillMap[value.SkillId].Name, value.IsEligible,
-                value.BestPercentage, value.QualifiedAtUtc, value.QualifyingQuizId)).ToArray());
+                value.BestPercentage, value.QualifiedAtUtc, value.QualifyingQuizId,
+                value.QualifyingCourseId)).ToArray());
     }
 
     private Error? RequireAdministrator() =>

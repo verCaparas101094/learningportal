@@ -1,4 +1,5 @@
 using LearningPortal.Api.Extensions;
+using LearningPortal.Application.Abstractions.Identity;
 using LearningPortal.Application.Abstractions.Messaging;
 using LearningPortal.Application.UserManagement.Commands.AssignUserRole;
 using LearningPortal.Application.UserManagement.Commands.SetUserEnabled;
@@ -26,6 +27,7 @@ public static class UserManagementEndpoints
             .WithSummary("Returns a filtered and paginated user list.")
             .Produces<PagedUsersResponse>()
             .ProducesProblem(StatusCodes.Status400BadRequest);
+        group.MapPost("/", CreateUserAsync).Produces<UserResponse>(StatusCodes.Status201Created);
 
         group.MapGet("/{userId:guid}", GetUserByIdAsync)
             .WithName("GetUserById")
@@ -63,9 +65,19 @@ public static class UserManagementEndpoints
         IQueryHandler<GetUsersQuery, Result<PagedUsersResponse>> handler,
         CancellationToken cancellationToken)
     {
-        var query = new GetUsersQuery(request.Search, request.PageNumber, request.PageSize);
+        var query = new GetUsersQuery(request.Search, request.PageNumber ?? 1, request.PageSize ?? 20);
         var result = await handler.HandleAsync(query, cancellationToken);
         return result.ToHttpResult();
+    }
+
+    private static async Task<IResult> CreateUserAsync(
+        CreateUserRequest request, IUserManagementService users, CancellationToken cancellationToken)
+    {
+        var result = await users.CreateUserAsync(
+            request.Email, request.DisplayName, request.Password, request.Role, cancellationToken);
+        return result.IsSuccess
+            ? Results.Created($"/api/users/{result.Value.Id:D}", result.Value)
+            : result.Error!.ToProblem();
     }
 
     private static async Task<IResult> GetUserByIdAsync(

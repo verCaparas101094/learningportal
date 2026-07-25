@@ -1,0 +1,25 @@
+@page "/admin/roadmaps"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+
+<PageTitle>Roadmaps | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@ApplicationRoles.Administrator">
+    <PageHeader Eyebrow="Learning architecture" Title="Learning Roadmaps"
+        Description="Build structured, role-based learning paths from existing courses.">
+        <Actions><a class="button button-primary" href="/admin/roadmaps/create" data-testid="create-roadmap">Create roadmap</a></Actions>
+    </PageHeader>
+    <div class="filter-bar">
+        <label><span class="visually-hidden">Search roadmaps</span><input type="search" @bind="_search" @bind:event="oninput" placeholder="Search title or target role" /></label>
+        <label>Status <select @bind="_status"><option value="">All</option><option>Draft</option><option>Published</option><option>Archived</option></select></label>
+    </div>
+    @if (_loading) { <LoadingState Message="Loading roadmaps…" /> }
+    else if (_error is not null) { <div class="error-panel" role="alert">@_error <button @onclick="Load">Retry</button></div> }
+    else if (!Filtered.Any()) { <EmptyState Icon="R" Title="No roadmaps found" Description="Create a roadmap or clear the current filters." /> }
+    else { <div class="roadmap-grid">@foreach(var roadmap in Filtered){<RoadmapCard Roadmap="roadmap"><a class="button button-secondary" href="@($"/admin/roadmaps/{roadmap.Id}/edit")">Manage</a><a class="button button-secondary" href="@($"/admin/roadmaps/{roadmap.Id}/preview")">Preview</a></RoadmapCard>}</div> }
+</AuthenticatedContent>
+@code {
+    private IReadOnlyList<RoadmapResponse> _roadmaps=[]; private bool _loading=true; private string? _error; private string _search=""; private string _status="";
+    private IEnumerable<RoadmapResponse> Filtered => _roadmaps.Where(x => (string.IsNullOrWhiteSpace(_search) || x.Title.Contains(_search,StringComparison.OrdinalIgnoreCase) || x.TargetRole.Contains(_search,StringComparison.OrdinalIgnoreCase)) && (string.IsNullOrEmpty(_status)||x.Status==_status));
+    protected override Task OnInitializedAsync()=>Load();
+    private async Task Load(){_loading=true;_error=null;try{_roadmaps=await Api.GetAdminRoadmapsAsync();}catch(Exception){_error="Roadmaps could not be loaded.";}finally{_loading=false;}}
+}

@@ -1,0 +1,2125 @@
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10401]
+      An 'IServiceProvider' was created for internal use by Entity Framework.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Enrollment' as the properties are already covered by the index {'CourseId', 'StudentId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'EnrollmentId'} was not created on entity type 'LessonProgress' as the properties are already covered by the index {'EnrollmentId', 'LessonId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Lesson' as the properties are already covered by the index {'CourseId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Lesson' as the properties are already covered by the index {'CourseId', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'SkillId'} was not created on entity type 'Quiz' as the properties are already covered by the index {'SkillId', 'IsInstructorAssessment', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuestionId'} was not created on entity type 'QuizAnswerChoice' as the properties are already covered by the index {'QuestionId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizAttempt' as the properties are already covered by the index {'QuizId', 'StudentId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizAttempt' as the properties are already covered by the index {'QuizId', 'StudentId', 'AttemptNumber'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'AttemptId'} was not created on entity type 'QuizAttemptAnswer' as the properties are already covered by the index {'AttemptId', 'QuestionId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizQuestion' as the properties are already covered by the index {'QuizId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapEnrollment' as the properties are already covered by the index {'RoadmapId', 'UserId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'RoadmapEnrollment' as the properties are already covered by the index {'UserId', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapItem' as the properties are already covered by the index {'RoadmapId', 'CourseId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapStageId'} was not created on entity type 'RoadmapItem' as the properties are already covered by the index {'RoadmapStageId', 'Sequence'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapStage' as the properties are already covered by the index {'RoadmapId', 'Sequence'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'SkillId'} was not created on entity type 'InstructorEligibility' as the properties are already covered by the index {'SkillId', 'IsEligible'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'InstructorEligibility' as the properties are already covered by the index {'UserId', 'SkillId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'RefreshToken' as the properties are already covered by the index {'UserId', 'ExpiresAtUtc'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'IdentityUserRole<Guid>' as the properties are already covered by the index {'UserId', 'RoleId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'IdentityUserToken<Guid>' as the properties are already covered by the index {'UserId', 'LoginProvider', 'Name'}.
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<IdentityRole<Guid>>()
+          .FirstOrDefault(r => r.NormalizedName == @normalizedName)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<IdentityRole<Guid>>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<IdentityRole<Guid>>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: IdentityRole<Guid>.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: IdentityRole<Guid>.ConcurrencyStamp (string) Concurrency, 1], [Property: IdentityRole<Guid>.Name (string) MaxLength(256), 2], [Property: IdentityRole<Guid>.NormalizedName (string) Index MaxLength(256), 3] }
+                  SELECT TOP(1) a.Id, a.ConcurrencyStamp, a.Name, a.NormalizedName
+                  FROM AspNetRoles AS a
+                  WHERE a.NormalizedName == @normalizedName) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: IdentityRole<Guid>.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: IdentityRole<Guid>.ConcurrencyStamp (string) Concurrency, 1], [Property: IdentityRole<Guid>.Name (string) MaxLength(256), 2], [Property: IdentityRole<Guid>.NormalizedName (string) Index MaxLength(256), 3] }
+                  SELECT TOP(1) a.Id, a.ConcurrencyStamp, a.Name, a.NormalizedName
+                  FROM AspNetRoles AS a
+                  WHERE a.NormalizedName == @normalizedName, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("ConcurrencyStamp"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(1)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("Name"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(2)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("NormalizedName"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(3)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  IdentityRole<Guid> entity;
+                  entity = 
+                  {
+                      MaterializationContext materializationContext1;
+                      IEntityType entityType1;
+                      IdentityRole<Guid> instance1;
+                      InternalEntityEntry entry1;
+                      bool hasNullKey1;
+                      materializationContext1 = new MaterializationContext(
+                          [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                          queryContext.Context
+                      );
+                      instance1 = default(IdentityRole<Guid>);
+                      entry1 = queryContext.TryGetEntry(
+                          key: [LIFTABLE Constant: Key: IdentityRole<Guid>.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindPrimaryKey()], 
+                          keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                          throwOnNullKey: True, 
+                          hasNullKey: hasNullKey1);
+                      !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                      {
+                          entityType1 = entry1.EntityType;
+                          return instance1 = (IdentityRole<Guid>)entry1.Entity;
+                      } : 
+                      {
+                          ISnapshot shadowSnapshot1;
+                          shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                          entityType1 = [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")];
+                          instance1 = switch (entityType1)
+                          {
+                              case [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")]: 
+                                  {
+                                      return 
+                                      {
+                                          IdentityRole<Guid> instance;
+                                          instance = new IdentityRole<Guid>();
+                                          instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                          instance.<ConcurrencyStamp>k__BackingField = dataReader.IsDBNull(1) ? default(string) : (string)dataReader.GetFieldValue<object>(1);
+                                          instance.<Name>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                          instance.<NormalizedName>k__BackingField = dataReader.IsDBNull(3) ? default(string) : (string)dataReader.GetFieldValue<object>(3);
+                                          (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                              context: materializationContext1.Context, 
+                                              entity: instance, 
+                                              queryTrackingBehavior: TrackAll, 
+                                              structuralType: [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")]) : default(void);
+                                          return instance;
+                                      }}
+                              default: 
+                                  default(IdentityRole<Guid>)
+                          }
+                          ;
+                          entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                              entityType: entityType1, 
+                              entity: instance1, 
+                              snapshot: shadowSnapshot1);
+                          return instance1;
+                      } : default(void);
+                      return instance1;
+                  };
+                  return entity;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (14ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (40ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (3ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+dbug: Microsoft.Extensions.Hosting.Internal.Host[1]
+      Hosting starting
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]
+      User profile is available. Using 'C:\Users\cave\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5181
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Projects\learningportal\src\LearningPortal.Api
+dbug: Microsoft.Extensions.Hosting.Internal.Host[2]
+      Hosting started
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:5181/api/users - - -
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/users/ => GetUsersAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<ApplicationUser>()
+          .AsNoTracking()
+          .Count()'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM AspNetUsers AS a) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM AspNetUsers AS a, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<int> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<int>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetInt32(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  int? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+                  return (int)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [AspNetUsers] AS [a]
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<ApplicationUser>()
+          .AsNoTracking()
+          .OrderBy(user => user.Email)
+          .ThenBy(user => user.Id)
+          .Skip(@p)
+          .Take(@p1)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => SingleQueryingEnumerable.Create<ApplicationUser>(
+          relationalQueryContext: (RelationalQueryContext)queryContext, 
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: ApplicationUser.AccessFailedCount (int) Required, 1], [Property: ApplicationUser.ConcurrencyStamp (string) Concurrency, 2], [Property: ApplicationUser.DisplayName (string) Required, 3], [Property: ApplicationUser.Email (string) MaxLength(256), 4], [Property: ApplicationUser.EmailConfirmed (bool) Required, 5], [Property: ApplicationUser.IsEnabled (bool) Required Sentinel:True ValueGenerated.OnAdd, 6], [Property: ApplicationUser.LockoutEnabled (bool) Required, 7], [Property: ApplicationUser.LockoutEnd (DateTimeOffset?), 8], [Property: ApplicationUser.NormalizedEmail (string) Index MaxLength(256), 9], [Property: ApplicationUser.NormalizedUserName (string) Index MaxLength(256), 10], [Property: ApplicationUser.PasswordHash (string), 11], [Property: ApplicationUser.PhoneNumber (string), 12], [Property: ApplicationUser.PhoneNumberConfirmed (bool) Required, 13], [Property: ApplicationUser.SecurityStamp (string), 14], [Property: ApplicationUser.TwoFactorEnabled (bool) Required, 15], [Property: ApplicationUser.UserName (string) MaxLength(256), 16] }
+              SELECT a.Id, a.AccessFailedCount, a.ConcurrencyStamp, a.DisplayName, a.Email, a.EmailConfirmed, a.IsEnabled, a.LockoutEnabled, a.LockoutEnd, a.NormalizedEmail, a.NormalizedUserName, a.PasswordHash, a.PhoneNumber, a.PhoneNumberConfirmed, a.SecurityStamp, a.TwoFactorEnabled, a.UserName
+              FROM AspNetUsers AS a
+              ORDER BY a.Email ASC, a.Id ASC
+              OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache, 
+              c.RelationalDependencies.QuerySqlGeneratorFactory, 
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: ApplicationUser.AccessFailedCount (int) Required, 1], [Property: ApplicationUser.ConcurrencyStamp (string) Concurrency, 2], [Property: ApplicationUser.DisplayName (string) Required, 3], [Property: ApplicationUser.Email (string) MaxLength(256), 4], [Property: ApplicationUser.EmailConfirmed (bool) Required, 5], [Property: ApplicationUser.IsEnabled (bool) Required Sentinel:True ValueGenerated.OnAdd, 6], [Property: ApplicationUser.LockoutEnabled (bool) Required, 7], [Property: ApplicationUser.LockoutEnd (DateTimeOffset?), 8], [Property: ApplicationUser.NormalizedEmail (string) Index MaxLength(256), 9], [Property: ApplicationUser.NormalizedUserName (string) Index MaxLength(256), 10], [Property: ApplicationUser.PasswordHash (string), 11], [Property: ApplicationUser.PhoneNumber (string), 12], [Property: ApplicationUser.PhoneNumberConfirmed (bool) Required, 13], [Property: ApplicationUser.SecurityStamp (string), 14], [Property: ApplicationUser.TwoFactorEnabled (bool) Required, 15], [Property: ApplicationUser.UserName (string) MaxLength(256), 16] }
+              SELECT a.Id, a.AccessFailedCount, a.ConcurrencyStamp, a.DisplayName, a.Email, a.EmailConfirmed, a.IsEnabled, a.LockoutEnabled, a.LockoutEnd, a.NormalizedEmail, a.NormalizedUserName, a.PasswordHash, a.PhoneNumber, a.PhoneNumberConfirmed, a.SecurityStamp, a.TwoFactorEnabled, a.UserName
+              FROM AspNetUsers AS a
+              ORDER BY a.Email ASC, a.Id ASC
+              OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+              False, 
+              MultipleParameters
+          )].GetRelationalCommandTemplate(parameters), 
+          readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<int>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<DateTimeOffset>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+          { 
+              new ReaderColumn<Guid>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("Id"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(0)
+              ), 
+              new ReaderColumn<int>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("AccessFailedCount"), 
+                  (dataReader, indexMap) => dataReader.GetInt32(1)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("ConcurrencyStamp"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(2)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("DisplayName"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(3)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("Email"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(4)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("EmailConfirmed"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(5)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("IsEnabled"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(6)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("LockoutEnabled"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(7)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("LockoutEnd"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(8)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("NormalizedEmail"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(9)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("NormalizedUserName"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(10)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PasswordHash"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(11)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PhoneNumber"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(12)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PhoneNumberConfirmed"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(13)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("SecurityStamp"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(14)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("TwoFactorEnabled"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(15)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("UserName"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(16)
+              ) 
+          }], 
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+          {
+              ApplicationUser entity;
+              entity = 
+              {
+                  MaterializationContext materializationContext1;
+                  IEntityType entityType1;
+                  ApplicationUser instance1;
+                  materializationContext1 = new MaterializationContext(
+                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                      queryContext.Context
+                  );
+                  instance1 = default(ApplicationUser);
+                  (object)dataReader.GetGuid(0) != null ? 
+                  {
+                      ISnapshot shadowSnapshot1;
+                      shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                      entityType1 = [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")];
+                      instance1 = switch (entityType1)
+                      {
+                          case [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")]: 
+                              {
+                                  return 
+                                  {
+                                      ApplicationUser instance;
+                                      instance = new ApplicationUser();
+                                      instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                      instance.<AccessFailedCount>k__BackingField = dataReader.GetInt32(1);
+                                      instance.<ConcurrencyStamp>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                      instance.<DisplayName>k__BackingField = (string)dataReader.GetFieldValue<object>(3);
+                                      instance.<Email>k__BackingField = dataReader.IsDBNull(4) ? default(string) : (string)dataReader.GetFieldValue<object>(4);
+                                      instance.<EmailConfirmed>k__BackingField = dataReader.GetBoolean(5);
+                                      instance.<IsEnabled>k__BackingField = dataReader.GetBoolean(6);
+                                      instance.<LockoutEnabled>k__BackingField = dataReader.GetBoolean(7);
+                                      instance.<LockoutEnd>k__BackingField = dataReader.IsDBNull(8) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(8);
+                                      instance.<NormalizedEmail>k__BackingField = dataReader.IsDBNull(9) ? default(string) : (string)dataReader.GetFieldValue<object>(9);
+                                      instance.<NormalizedUserName>k__BackingField = dataReader.IsDBNull(10) ? default(string) : (string)dataReader.GetFieldValue<object>(10);
+                                      instance.<PasswordHash>k__BackingField = dataReader.IsDBNull(11) ? default(string) : (string)dataReader.GetFieldValue<object>(11);
+                                      instance.<PhoneNumber>k__BackingField = dataReader.IsDBNull(12) ? default(string) : (string)dataReader.GetFieldValue<object>(12);
+                                      instance.<PhoneNumberConfirmed>k__BackingField = dataReader.GetBoolean(13);
+                                      instance.<SecurityStamp>k__BackingField = dataReader.IsDBNull(14) ? default(string) : (string)dataReader.GetFieldValue<object>(14);
+                                      instance.<TwoFactorEnabled>k__BackingField = dataReader.GetBoolean(15);
+                                      instance.<UserName>k__BackingField = dataReader.IsDBNull(16) ? default(string) : (string)dataReader.GetFieldValue<object>(16);
+                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                          context: materializationContext1.Context, 
+                                          entity: instance, 
+                                          queryTrackingBehavior: NoTracking, 
+                                          structuralType: [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")]) : default(void);
+                                      return instance;
+                                  }}
+                          default: 
+                              default(ApplicationUser)
+                      }
+                      ;
+                      return instance1;
+                  } : 
+                  {
+                      object[] keyValues1;
+                      keyValues1 = new object[]{ (object)dataReader.GetGuid(0) };
+                      return ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(
+                          entityType: [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")], 
+                          properties: [LIFTABLE Constant: List<RuntimeProperty> { Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd } | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindPrimaryKey().Properties], 
+                          keyValues: keyValues1);
+                  };
+                  return instance1;
+              };
+              return entity;
+          }, 
+          contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+          standAloneStateManager: False, 
+          detailedErrorsEnabled: False, 
+          threadSafetyChecksEnabled: True)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[DisplayName], [a].[Email], [a].[EmailConfirmed], [a].[IsEnabled], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      ORDER BY [a].[Email], [a].[Id]
+      OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<IdentityUserRole<Guid>>()
+          .Join(
+              inner: DbSet<IdentityRole<Guid>>(), 
+              outerKeySelector: userRole => userRole.RoleId, 
+              innerKeySelector: role => role.Id, 
+              resultSelector: (userRole, role) => new { 
+                  userRole = userRole, 
+                  role = role
+               })
+          .Where(<>h__TransparentIdentifier0 => <>h__TransparentIdentifier0.userRole.UserId.Equals(@userId))
+          .Select(<>h__TransparentIdentifier0 => <>h__TransparentIdentifier0.role.Name)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => SingleQueryingEnumerable.Create<string>(
+          relationalQueryContext: (RelationalQueryContext)queryContext, 
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Projection Mapping:
+                  EmptyProjectionMember -> 0
+              SELECT a0.Name
+              FROM AspNetUserRoles AS a
+              INNER JOIN AspNetRoles AS a0 ON a.RoleId == a0.Id
+              WHERE a.UserId == @userId) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache, 
+              c.RelationalDependencies.QuerySqlGeneratorFactory, 
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+              Projection Mapping:
+                  EmptyProjectionMember -> 0
+              SELECT a0.Name
+              FROM AspNetUserRoles AS a
+              INNER JOIN AspNetRoles AS a0 ON a.RoleId == a0.Id
+              WHERE a.UserId == @userId, 
+              False, 
+              MultipleParameters
+          )].GetRelationalCommandTemplate(parameters), 
+          readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+              True, 
+              null, 
+              default(IPropertyBase), 
+              (dataReader, indexMap) => (object)dataReader.GetString(0)
+          ) }], 
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+          {
+              string value1;
+              value1 = dataReader.IsDBNull(0) ? default(string) : (string)dataReader.GetFieldValue<object>(0);
+              return value1;
+          }, 
+          contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+          standAloneStateManager: False, 
+          detailedErrorsEnabled: False, 
+          threadSafetyChecksEnabled: True)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'PagedUsersResponse' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/users/ => GetUsersAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:5181/api/users - 200 - application/json;+charset=utf-8 526.2563ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:5181/api/courses?pageNumber=1&pageSize=20 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/courses/ => GetCoursesAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Course>()
+          .AsNoTracking()
+          .Count()'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM Courses AS c
+                  WHERE c.IsDeleted == CAST(0 AS bit)) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM Courses AS c
+                  WHERE c.IsDeleted == CAST(0 AS bit), 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<int> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<int>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetInt32(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  int? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+                  return (int)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Courses] AS [c]
+      WHERE [c].[IsDeleted] = CAST(0 AS bit)
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Course>()
+          .AsNoTracking()
+          .OrderByDescending(course => course.CreatedAtUtc)
+          .ThenBy(course => course.Title)
+          .ThenBy(course => course.Id)
+          .Skip(@p)
+          .Take(@p1)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => SingleQueryingEnumerable.Create<Course>(
+          relationalQueryContext: (RelationalQueryContext)queryContext, 
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Course.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Course.Category (string) Required Index MaxLength(100), 1], [Property: Course.CreatedAtUtc (DateTimeOffset) Required Index, 2], [Property: Course.CreatedBy (Guid?), 3], [Property: Course.DeletedAtUtc (DateTimeOffset?), 4], [Property: Course.DeletedBy (Guid?), 5], [Property: Course.Description (string) Required MaxLength(5000), 6], [Property: Course.InstructorId (Guid) Required Index, 7], [Property: Course.IsDeleted (bool) Required Index ValueGenerated.OnAdd, 8], [Property: Course.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 9], [Property: Course.SkillId (Guid?) FK Index, 10], [Property: Course.Slug (string) Required Index MaxLength(200), 11], [Property: Course.Status (CourseStatus) Required Index MaxLength(20), 12], [Property: Course.ThumbnailUrl (string) MaxLength(2048), 13], [Property: Course.Title (string) Required MaxLength(200), 14], [Property: Course.UpdatedAtUtc (DateTimeOffset?), 15], [Property: Course.UpdatedBy (Guid?), 16] }
+              SELECT c.Id, c.Category, c.CreatedAtUtc, c.CreatedBy, c.DeletedAtUtc, c.DeletedBy, c.Description, c.InstructorId, c.IsDeleted, c.RowVersion, c.SkillId, c.Slug, c.Status, c.ThumbnailUrl, c.Title, c.UpdatedAtUtc, c.UpdatedBy
+              FROM Courses AS c
+              WHERE c.IsDeleted == CAST(0 AS bit)
+              ORDER BY c.CreatedAtUtc DESC, c.Title ASC, c.Id ASC
+              OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache, 
+              c.RelationalDependencies.QuerySqlGeneratorFactory, 
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Course.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Course.Category (string) Required Index MaxLength(100), 1], [Property: Course.CreatedAtUtc (DateTimeOffset) Required Index, 2], [Property: Course.CreatedBy (Guid?), 3], [Property: Course.DeletedAtUtc (DateTimeOffset?), 4], [Property: Course.DeletedBy (Guid?), 5], [Property: Course.Description (string) Required MaxLength(5000), 6], [Property: Course.InstructorId (Guid) Required Index, 7], [Property: Course.IsDeleted (bool) Required Index ValueGenerated.OnAdd, 8], [Property: Course.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 9], [Property: Course.SkillId (Guid?) FK Index, 10], [Property: Course.Slug (string) Required Index MaxLength(200), 11], [Property: Course.Status (CourseStatus) Required Index MaxLength(20), 12], [Property: Course.ThumbnailUrl (string) MaxLength(2048), 13], [Property: Course.Title (string) Required MaxLength(200), 14], [Property: Course.UpdatedAtUtc (DateTimeOffset?), 15], [Property: Course.UpdatedBy (Guid?), 16] }
+              SELECT c.Id, c.Category, c.CreatedAtUtc, c.CreatedBy, c.DeletedAtUtc, c.DeletedBy, c.Description, c.InstructorId, c.IsDeleted, c.RowVersion, c.SkillId, c.Slug, c.Status, c.ThumbnailUrl, c.Title, c.UpdatedAtUtc, c.UpdatedBy
+              FROM Courses AS c
+              WHERE c.IsDeleted == CAST(0 AS bit)
+              ORDER BY c.CreatedAtUtc DESC, c.Title ASC, c.Id ASC
+              OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+              False, 
+              MultipleParameters
+          )].GetRelationalCommandTemplate(parameters), 
+          readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+          { 
+              new ReaderColumn<Guid>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Id"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(0)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Category"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(1)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("CreatedAtUtc"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(2)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("CreatedBy"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(3)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("DeletedAtUtc"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(4)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("DeletedBy"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(5)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Description"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(6)
+              ), 
+              new ReaderColumn<Guid>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("InstructorId"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(7)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("IsDeleted"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(8)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("RowVersion"), 
+                  (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(9)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("SkillId"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(10)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Slug"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(11)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Status"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(12)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("ThumbnailUrl"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(13)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Title"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(14)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("UpdatedAtUtc"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(15)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("UpdatedBy"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(16)
+              ) 
+          }], 
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+          {
+              Course entity;
+              entity = 
+              {
+                  MaterializationContext materializationContext1;
+                  IEntityType entityType1;
+                  Course instance1;
+                  materializationContext1 = new MaterializationContext(
+                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                      queryContext.Context
+                  );
+                  instance1 = default(Course);
+                  (object)dataReader.GetGuid(0) != null ? 
+                  {
+                      ISnapshot shadowSnapshot1;
+                      shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                      entityType1 = [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")];
+                      instance1 = switch (entityType1)
+                      {
+                          case [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")]: 
+                              {
+                                  return 
+                                  {
+                                      Course instance;
+                                      instance = new Course();
+                                      instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                      instance.<Category>k__BackingField = (string)dataReader.GetFieldValue<object>(1);
+                                      instance.<CreatedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(2);
+                                      instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(3) ? default(Guid?) : (Guid?)dataReader.GetGuid(3);
+                                      instance.<DeletedAtUtc>k__BackingField = dataReader.IsDBNull(4) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(4);
+                                      instance.<DeletedBy>k__BackingField = dataReader.IsDBNull(5) ? default(Guid?) : (Guid?)dataReader.GetGuid(5);
+                                      instance.<Description>k__BackingField = (string)dataReader.GetFieldValue<object>(6);
+                                      instance.<InstructorId>k__BackingField = dataReader.GetGuid(7);
+                                      instance.<IsDeleted>k__BackingField = dataReader.GetBoolean(8);
+                                      instance.<RowVersion>k__BackingField = (byte[])dataReader.GetFieldValue<object>(9);
+                                      instance.<SkillId>k__BackingField = dataReader.IsDBNull(10) ? default(Guid?) : (Guid?)dataReader.GetGuid(10);
+                                      instance.<Slug>k__BackingField = (string)dataReader.GetFieldValue<object>(11);
+                                      instance.<Status>k__BackingField = Invoke(((EnumToStringConverter<CourseStatus>)((IReadOnlyProperty)[LIFTABLE Constant: Property: Course.Status (CourseStatus) Required Index MaxLength(20) | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Status")]).GetTypeMapping().Converter).ConvertFromProviderTyped, (string)dataReader.GetFieldValue<object>(12));
+                                      instance.<ThumbnailUrl>k__BackingField = dataReader.IsDBNull(13) ? default(string) : (string)dataReader.GetFieldValue<object>(13);
+                                      instance.<Title>k__BackingField = (string)dataReader.GetFieldValue<object>(14);
+                                      instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(15) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(15);
+                                      instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16);
+                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                          context: materializationContext1.Context, 
+                                          entity: instance, 
+                                          queryTrackingBehavior: NoTracking, 
+                                          structuralType: [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")]) : default(void);
+                                      return instance;
+                                  }}
+                          default: 
+                              default(Course)
+                      }
+                      ;
+                      return instance1;
+                  } : 
+                  {
+                      object[] keyValues1;
+                      keyValues1 = new object[]{ (object)dataReader.GetGuid(0) };
+                      return ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(
+                          entityType: [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")], 
+                          properties: [LIFTABLE Constant: List<RuntimeProperty> { Property: Course.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd } | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindPrimaryKey().Properties], 
+                          keyValues: keyValues1);
+                  };
+                  return instance1;
+              };
+              return entity;
+          }, 
+          contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+          standAloneStateManager: False, 
+          detailedErrorsEnabled: False, 
+          threadSafetyChecksEnabled: True)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Category], [c].[CreatedAtUtc], [c].[CreatedBy], [c].[DeletedAtUtc], [c].[DeletedBy], [c].[Description], [c].[InstructorId], [c].[IsDeleted], [c].[RowVersion], [c].[SkillId], [c].[Slug], [c].[Status], [c].[ThumbnailUrl], [c].[Title], [c].[UpdatedAtUtc], [c].[UpdatedBy]
+      FROM [Courses] AS [c]
+      WHERE [c].[IsDeleted] = CAST(0 AS bit)
+      ORDER BY [c].[CreatedAtUtc] DESC, [c].[Title], [c].[Id]
+      OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'PagedCoursesResponse' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/courses/ => GetCoursesAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:5181/api/courses?pageNumber=1&pageSize=20 - 200 - application/json;+charset=utf-8 97.0534ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://127.0.0.1:5181/api/admin/roadmaps - application/json 251
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/admin/roadmaps/ => Create'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Roadmap>()
+          .Any(x => x.Slug == @slug)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM Roadmaps AS r
+                      WHERE r.Slug == @slug)) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM Roadmaps AS r
+                      WHERE r.Slug == @slug), 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  bool? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+                  return (bool)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@slug='?' (Size = 200)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Roadmaps] AS [r]
+              WHERE [r].[Slug] = @slug) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'Roadmap' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Update[10004]
+      SaveChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTimeOffset), @p2='?' (DbType = Guid), @p3='?' (DbType = Guid), @p4='?' (Size = 4000), @p5='?' (Size = 80), @p6='?' (Precision = 8) (Scale = 2) (DbType = Decimal), @p7='?' (DbType = DateTimeOffset), @p8='?' (Size = 200), @p9='?' (Size = 20), @p10='?' (Size = 120), @p11='?' (Size = 2048), @p12='?' (Size = 200), @p13='?' (DbType = DateTimeOffset), @p14='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Roadmaps] ([Id], [CreatedAtUtc], [CreatedBy], [CreatedByUserId], [Description], [Difficulty], [EstimatedHours], [PublishedAtUtc], [Slug], [Status], [TargetRole], [ThumbnailUrl], [Title], [UpdatedAtUtc], [UpdatedBy])
+      OUTPUT INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10807]
+      An entity of type 'Roadmap' tracked by 'ApplicationDbContext' changed state from 'Added' to 'Unchanged'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Update[10005]
+      SaveChanges completed for 'ApplicationDbContext' with 1 entities written to the database.
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Course>()
+          .AsNoTracking()
+          .Where(course => @courseIds
+              .Contains(course.Id))'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => SingleQueryingEnumerable.Create<Course>(
+          relationalQueryContext: (RelationalQueryContext)queryContext, 
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Course.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Course.Category (string) Required Index MaxLength(100), 1], [Property: Course.CreatedAtUtc (DateTimeOffset) Required Index, 2], [Property: Course.CreatedBy (Guid?), 3], [Property: Course.DeletedAtUtc (DateTimeOffset?), 4], [Property: Course.DeletedBy (Guid?), 5], [Property: Course.Description (string) Required MaxLength(5000), 6], [Property: Course.InstructorId (Guid) Required Index, 7], [Property: Course.IsDeleted (bool) Required Index ValueGenerated.OnAdd, 8], [Property: Course.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 9], [Property: Course.SkillId (Guid?) FK Index, 10], [Property: Course.Slug (string) Required Index MaxLength(200), 11], [Property: Course.Status (CourseStatus) Required Index MaxLength(20), 12], [Property: Course.ThumbnailUrl (string) MaxLength(2048), 13], [Property: Course.Title (string) Required MaxLength(200), 14], [Property: Course.UpdatedAtUtc (DateTimeOffset?), 15], [Property: Course.UpdatedBy (Guid?), 16] }
+              SELECT c.Id, c.Category, c.CreatedAtUtc, c.CreatedBy, c.DeletedAtUtc, c.DeletedBy, c.Description, c.InstructorId, c.IsDeleted, c.RowVersion, c.SkillId, c.Slug, c.Status, c.ThumbnailUrl, c.Title, c.UpdatedAtUtc, c.UpdatedBy
+              FROM Courses AS c
+              WHERE (c.IsDeleted == CAST(0 AS bit)) && c.Id IN (@courseIds)) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache, 
+              c.RelationalDependencies.QuerySqlGeneratorFactory, 
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Course.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Course.Category (string) Required Index MaxLength(100), 1], [Property: Course.CreatedAtUtc (DateTimeOffset) Required Index, 2], [Property: Course.CreatedBy (Guid?), 3], [Property: Course.DeletedAtUtc (DateTimeOffset?), 4], [Property: Course.DeletedBy (Guid?), 5], [Property: Course.Description (string) Required MaxLength(5000), 6], [Property: Course.InstructorId (Guid) Required Index, 7], [Property: Course.IsDeleted (bool) Required Index ValueGenerated.OnAdd, 8], [Property: Course.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 9], [Property: Course.SkillId (Guid?) FK Index, 10], [Property: Course.Slug (string) Required Index MaxLength(200), 11], [Property: Course.Status (CourseStatus) Required Index MaxLength(20), 12], [Property: Course.ThumbnailUrl (string) MaxLength(2048), 13], [Property: Course.Title (string) Required MaxLength(200), 14], [Property: Course.UpdatedAtUtc (DateTimeOffset?), 15], [Property: Course.UpdatedBy (Guid?), 16] }
+              SELECT c.Id, c.Category, c.CreatedAtUtc, c.CreatedBy, c.DeletedAtUtc, c.DeletedBy, c.Description, c.InstructorId, c.IsDeleted, c.RowVersion, c.SkillId, c.Slug, c.Status, c.ThumbnailUrl, c.Title, c.UpdatedAtUtc, c.UpdatedBy
+              FROM Courses AS c
+              WHERE (c.IsDeleted == CAST(0 AS bit)) && c.Id IN (@courseIds), 
+              False, 
+              MultipleParameters
+          )].GetRelationalCommandTemplate(parameters), 
+          readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+          { 
+              new ReaderColumn<Guid>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Id"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(0)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Category"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(1)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("CreatedAtUtc"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(2)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("CreatedBy"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(3)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("DeletedAtUtc"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(4)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("DeletedBy"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(5)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Description"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(6)
+              ), 
+              new ReaderColumn<Guid>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("InstructorId"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(7)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("IsDeleted"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(8)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("RowVersion"), 
+                  (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(9)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("SkillId"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(10)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Slug"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(11)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Status"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(12)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("ThumbnailUrl"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(13)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Title"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(14)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("UpdatedAtUtc"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(15)
+              ), 
+              new ReaderColumn<Guid>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("UpdatedBy"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(16)
+              ) 
+          }], 
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+          {
+              Course entity;
+              entity = 
+              {
+                  MaterializationContext materializationContext1;
+                  IEntityType entityType1;
+                  Course instance1;
+                  materializationContext1 = new MaterializationContext(
+                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                      queryContext.Context
+                  );
+                  instance1 = default(Course);
+                  (object)dataReader.GetGuid(0) != null ? 
+                  {
+                      ISnapshot shadowSnapshot1;
+                      shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                      entityType1 = [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")];
+                      instance1 = switch (entityType1)
+                      {
+                          case [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")]: 
+                              {
+                                  return 
+                                  {
+                                      Course instance;
+                                      instance = new Course();
+                                      instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                      instance.<Category>k__BackingField = (string)dataReader.GetFieldValue<object>(1);
+                                      instance.<CreatedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(2);
+                                      instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(3) ? default(Guid?) : (Guid?)dataReader.GetGuid(3);
+                                      instance.<DeletedAtUtc>k__BackingField = dataReader.IsDBNull(4) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(4);
+                                      instance.<DeletedBy>k__BackingField = dataReader.IsDBNull(5) ? default(Guid?) : (Guid?)dataReader.GetGuid(5);
+                                      instance.<Description>k__BackingField = (string)dataReader.GetFieldValue<object>(6);
+                                      instance.<InstructorId>k__BackingField = dataReader.GetGuid(7);
+                                      instance.<IsDeleted>k__BackingField = dataReader.GetBoolean(8);
+                                      instance.<RowVersion>k__BackingField = (byte[])dataReader.GetFieldValue<object>(9);
+                                      instance.<SkillId>k__BackingField = dataReader.IsDBNull(10) ? default(Guid?) : (Guid?)dataReader.GetGuid(10);
+                                      instance.<Slug>k__BackingField = (string)dataReader.GetFieldValue<object>(11);
+                                      instance.<Status>k__BackingField = Invoke(((EnumToStringConverter<CourseStatus>)((IReadOnlyProperty)[LIFTABLE Constant: Property: Course.Status (CourseStatus) Required Index MaxLength(20) | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindProperty("Status")]).GetTypeMapping().Converter).ConvertFromProviderTyped, (string)dataReader.GetFieldValue<object>(12));
+                                      instance.<ThumbnailUrl>k__BackingField = dataReader.IsDBNull(13) ? default(string) : (string)dataReader.GetFieldValue<object>(13);
+                                      instance.<Title>k__BackingField = (string)dataReader.GetFieldValue<object>(14);
+                                      instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(15) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(15);
+                                      instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16);
+                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                          context: materializationContext1.Context, 
+                                          entity: instance, 
+                                          queryTrackingBehavior: NoTracking, 
+                                          structuralType: [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")]) : default(void);
+                                      return instance;
+                                  }}
+                          default: 
+                              default(Course)
+                      }
+                      ;
+                      return instance1;
+                  } : 
+                  {
+                      object[] keyValues1;
+                      keyValues1 = new object[]{ (object)dataReader.GetGuid(0) };
+                      return ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(
+                          entityType: [LIFTABLE Constant: EntityType: Course | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course")], 
+                          properties: [LIFTABLE Constant: List<RuntimeProperty> { Property: Course.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd } | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Courses.Course").FindPrimaryKey().Properties], 
+                          keyValues: keyValues1);
+                  };
+                  return instance1;
+              };
+              return entity;
+          }, 
+          contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+          standAloneStateManager: False, 
+          detailedErrorsEnabled: False, 
+          threadSafetyChecksEnabled: True)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Category], [c].[CreatedAtUtc], [c].[CreatedBy], [c].[DeletedAtUtc], [c].[DeletedBy], [c].[Description], [c].[InstructorId], [c].[IsDeleted], [c].[RowVersion], [c].[SkillId], [c].[Slug], [c].[Status], [c].[ThumbnailUrl], [c].[Title], [c].[UpdatedAtUtc], [c].[UpdatedBy]
+      FROM [Courses] AS [c]
+      WHERE 0 = 1
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<RoadmapEnrollment>()
+          .Count(x => x.RoadmapId == @roadmapId)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM RoadmapEnrollments AS r
+                  WHERE r.RoadmapId == @roadmapId) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM RoadmapEnrollments AS r
+                  WHERE r.RoadmapId == @roadmapId, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<int> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<int>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetInt32(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  int? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+                  return (int)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@roadmapId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [RoadmapEnrollments] AS [r]
+      WHERE [r].[RoadmapId] = @roadmapId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.Result.CreatedResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]
+      Writing value of type 'RoadmapResponse' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/admin/roadmaps/ => Create'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://127.0.0.1:5181/api/admin/roadmaps - 201 - application/json;+charset=utf-8 295.9782ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://127.0.0.1:5181/api/admin/roadmaps/c7757ba8-9177-4d42-9912-3cdb57d3845d/stages - application/json 94
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/admin/roadmaps/{id:guid}/stages'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Roadmap>()
+          .Include(x => x.Stages)
+          .Include(x => x.Items)
+          .SingleOrDefault(x => x.Id == @id)'
+dbug: Microsoft.EntityFrameworkCore.Query[10112]
+      Including navigation: 'Roadmap.Stages'.
+dbug: Microsoft.EntityFrameworkCore.Query[10112]
+      Including navigation: 'Roadmap.Items'.
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<Roadmap>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<Roadmap>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Client Projections:
+                      0 -> Dictionary<IPropertyBase, int> { [Property: Roadmap.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Roadmap.CreatedAtUtc (DateTimeOffset) Required, 1], [Property: Roadmap.CreatedBy (Guid?), 2], [Property: Roadmap.CreatedByUserId (Guid) Required FK Index, 3], [Property: Roadmap.Description (string) Required MaxLength(5000), 4], [Property: Roadmap.Difficulty (string) Required MaxLength(80), 5], [Property: Roadmap.EstimatedHours (decimal) Required, 6], [Property: Roadmap.PublishedAtUtc (DateTimeOffset?), 7], [Property: Roadmap.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 8], [Property: Roadmap.Slug (string) Required Index MaxLength(200), 9], [Property: Roadmap.Status (RoadmapStatus) Required Index MaxLength(20), 10], [Property: Roadmap.TargetRole (string) Required Index MaxLength(120), 11], [Property: Roadmap.ThumbnailUrl (string) MaxLength(2048), 12], [Property: Roadmap.Title (string) Required MaxLength(200), 13], [Property: Roadmap.UpdatedAtUtc (DateTimeOffset?), 14], [Property: Roadmap.UpdatedBy (Guid?), 15] }
+                      1 -> 0
+                      2 -> Dictionary<IPropertyBase, int> { [Property: RoadmapStage.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 16], [Property: RoadmapStage.Description (string) Required MaxLength(2000), 17], [Property: RoadmapStage.Name (string) Required MaxLength(160), 18], [Property: RoadmapStage.RoadmapId (Guid) Required FK Index, 19], [Property: RoadmapStage.Sequence (int) Required Index, 20] }
+                      3 -> 16
+                      4 -> Dictionary<IPropertyBase, int> { [Property: RoadmapItem.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 21], [Property: RoadmapItem.CourseId (Guid) Required FK Index, 22], [Property: RoadmapItem.EstimatedHoursOverride (decimal?), 23], [Property: RoadmapItem.IsRequired (bool) Required, 24], [Property: RoadmapItem.RoadmapId (Guid) Required FK Index, 25], [Property: RoadmapItem.RoadmapStageId (Guid) Required FK Index, 26], [Property: RoadmapItem.Sequence (int) Required Index, 27] }
+                      5 -> 21
+                  SELECT r2.Id, r2.CreatedAtUtc, r2.CreatedBy, r2.CreatedByUserId, r2.Description, r2.Difficulty, r2.EstimatedHours, r2.PublishedAtUtc, r2.RowVersion, r2.Slug, r2.Status, r2.TargetRole, r2.ThumbnailUrl, r2.Title, r2.UpdatedAtUtc, r2.UpdatedBy, r0.Id, r0.Description, r0.Name, r0.RoadmapId, r0.Sequence, r1.Id, r1.CourseId, r1.EstimatedHoursOverride, r1.IsRequired, r1.RoadmapId, r1.RoadmapStageId, r1.Sequence
+                  FROM 
+                  (
+                      SELECT TOP(2) r.Id, r.CreatedAtUtc, r.CreatedBy, r.CreatedByUserId, r.Description, r.Difficulty, r.EstimatedHours, r.PublishedAtUtc, r.RowVersion, r.Slug, r.Status, r.TargetRole, r.ThumbnailUrl, r.Title, r.UpdatedAtUtc, r.UpdatedBy
+                      FROM Roadmaps AS r
+                      WHERE r.Id == @id
+                  ) AS r2
+                  LEFT JOIN RoadmapStages AS r0 ON r2.Id == r0.RoadmapId
+                  LEFT JOIN RoadmapItems AS r1 ON r2.Id == r1.RoadmapId
+                  ORDER BY r2.Id ASC, r0.Id ASC) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Client Projections:
+                      0 -> Dictionary<IPropertyBase, int> { [Property: Roadmap.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Roadmap.CreatedAtUtc (DateTimeOffset) Required, 1], [Property: Roadmap.CreatedBy (Guid?), 2], [Property: Roadmap.CreatedByUserId (Guid) Required FK Index, 3], [Property: Roadmap.Description (string) Required MaxLength(5000), 4], [Property: Roadmap.Difficulty (string) Required MaxLength(80), 5], [Property: Roadmap.EstimatedHours (decimal) Required, 6], [Property: Roadmap.PublishedAtUtc (DateTimeOffset?), 7], [Property: Roadmap.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 8], [Property: Roadmap.Slug (string) Required Index MaxLength(200), 9], [Property: Roadmap.Status (RoadmapStatus) Required Index MaxLength(20), 10], [Property: Roadmap.TargetRole (string) Required Index MaxLength(120), 11], [Property: Roadmap.ThumbnailUrl (string) MaxLength(2048), 12], [Property: Roadmap.Title (string) Required MaxLength(200), 13], [Property: Roadmap.UpdatedAtUtc (DateTimeOffset?), 14], [Property: Roadmap.UpdatedBy (Guid?), 15] }
+                      1 -> 0
+                      2 -> Dictionary<IPropertyBase, int> { [Property: RoadmapStage.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 16], [Property: RoadmapStage.Description (string) Required MaxLength(2000), 17], [Property: RoadmapStage.Name (string) Required MaxLength(160), 18], [Property: RoadmapStage.RoadmapId (Guid) Required FK Index, 19], [Property: RoadmapStage.Sequence (int) Required Index, 20] }
+                      3 -> 16
+                      4 -> Dictionary<IPropertyBase, int> { [Property: RoadmapItem.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 21], [Property: RoadmapItem.CourseId (Guid) Required FK Index, 22], [Property: RoadmapItem.EstimatedHoursOverride (decimal?), 23], [Property: RoadmapItem.IsRequired (bool) Required, 24], [Property: RoadmapItem.RoadmapId (Guid) Required FK Index, 25], [Property: RoadmapItem.RoadmapStageId (Guid) Required FK Index, 26], [Property: RoadmapItem.Sequence (int) Required Index, 27] }
+                      5 -> 21
+                  SELECT r2.Id, r2.CreatedAtUtc, r2.CreatedBy, r2.CreatedByUserId, r2.Description, r2.Difficulty, r2.EstimatedHours, r2.PublishedAtUtc, r2.RowVersion, r2.Slug, r2.Status, r2.TargetRole, r2.ThumbnailUrl, r2.Title, r2.UpdatedAtUtc, r2.UpdatedBy, r0.Id, r0.Description, r0.Name, r0.RoadmapId, r0.Sequence, r1.Id, r1.CourseId, r1.EstimatedHoursOverride, r1.IsRequired, r1.RoadmapId, r1.RoadmapStageId, r1.Sequence
+                  FROM 
+                  (
+                      SELECT TOP(2) r.Id, r.CreatedAtUtc, r.CreatedBy, r.CreatedByUserId, r.Description, r.Difficulty, r.EstimatedHours, r.PublishedAtUtc, r.RowVersion, r.Slug, r.Status, r.TargetRole, r.ThumbnailUrl, r.Title, r.UpdatedAtUtc, r.UpdatedBy
+                      FROM Roadmaps AS r
+                      WHERE r.Id == @id
+                  ) AS r2
+                  LEFT JOIN RoadmapStages AS r0 ON r2.Id == r0.RoadmapId
+                  LEFT JOIN RoadmapItems AS r1 ON r2.Id == r1.RoadmapId
+                  ORDER BY r2.Id ASC, r0.Id ASC, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<decimal>, ReaderColumn<DateTimeOffset>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<int>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<decimal>, ReaderColumn<bool>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<int> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("CreatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(1)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("CreatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(2)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("CreatedByUserId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(3)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("Description"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(4)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("Difficulty"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(5)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("EstimatedHours"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(6)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("PublishedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(7)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("RowVersion"), 
+                      (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(8)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("Slug"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(9)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("Status"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(10)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("TargetRole"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(11)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("ThumbnailUrl"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(12)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("Title"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(13)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("UpdatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(14)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("UpdatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(15)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(16)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage").FindProperty("Description"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(17)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage").FindProperty("Name"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(18)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage").FindProperty("RoadmapId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(19)
+                  ), 
+                  new ReaderColumn<int>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage").FindProperty("Sequence"), 
+                      (dataReader, indexMap) => dataReader.GetInt32(20)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(21)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindProperty("CourseId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(22)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindProperty("EstimatedHoursOverride"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(23)
+                  ), 
+                  new ReaderColumn<bool>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindProperty("IsRequired"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(24)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindProperty("RoadmapId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(25)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindProperty("RoadmapStageId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(26)
+                  ), 
+                  new ReaderColumn<int>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindProperty("Sequence"), 
+                      (dataReader, indexMap) => dataReader.GetInt32(27)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  resultContext.Values == null ? 
+                  {
+                      Roadmap entity;
+                      entity = 
+                      {
+                          MaterializationContext materializationContext1;
+                          IEntityType entityType1;
+                          Roadmap instance1;
+                          InternalEntityEntry entry1;
+                          bool hasNullKey1;
+                          materializationContext1 = new MaterializationContext(
+                              [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                              queryContext.Context
+                          );
+                          instance1 = default(Roadmap);
+                          entry1 = queryContext.TryGetEntry(
+                              key: [LIFTABLE Constant: Key: Roadmap.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindPrimaryKey()], 
+                              keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                              throwOnNullKey: True, 
+                              hasNullKey: hasNullKey1);
+                          !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                          {
+                              entityType1 = entry1.EntityType;
+                              return instance1 = (Roadmap)entry1.Entity;
+                          } : 
+                          {
+                              ISnapshot shadowSnapshot1;
+                              shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                              entityType1 = [LIFTABLE Constant: EntityType: Roadmap | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap")];
+                              instance1 = switch (entityType1)
+                              {
+                                  case [LIFTABLE Constant: EntityType: Roadmap | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap")]: 
+                                      {
+                                          return 
+                                          {
+                                              Roadmap instance;
+                                              instance = new Roadmap();
+                                              instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                              instance.<CreatedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(1);
+                                              instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(2) ? default(Guid?) : (Guid?)dataReader.GetGuid(2);
+                                              instance.<CreatedByUserId>k__BackingField = dataReader.GetGuid(3);
+                                              instance.<Description>k__BackingField = (string)dataReader.GetFieldValue<object>(4);
+                                              instance.<Difficulty>k__BackingField = (string)dataReader.GetFieldValue<object>(5);
+                                              instance.<EstimatedHours>k__BackingField = dataReader.GetDecimal(6);
+                                              instance.<PublishedAtUtc>k__BackingField = dataReader.IsDBNull(7) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(7);
+                                              instance.<RowVersion>k__BackingField = (byte[])dataReader.GetFieldValue<object>(8);
+                                              instance.<Slug>k__BackingField = (string)dataReader.GetFieldValue<object>(9);
+                                              instance.<Status>k__BackingField = Invoke(((EnumToStringConverter<RoadmapStatus>)((IReadOnlyProperty)[LIFTABLE Constant: Property: Roadmap.Status (RoadmapStatus) Required Index MaxLength(20) | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindProperty("Status")]).GetTypeMapping().Converter).ConvertFromProviderTyped, (string)dataReader.GetFieldValue<object>(10));
+                                              instance.<TargetRole>k__BackingField = (string)dataReader.GetFieldValue<object>(11);
+                                              instance.<ThumbnailUrl>k__BackingField = dataReader.IsDBNull(12) ? default(string) : (string)dataReader.GetFieldValue<object>(12);
+                                              instance.<Title>k__BackingField = (string)dataReader.GetFieldValue<object>(13);
+                                              instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(14) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(14);
+                                              instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(15) ? default(Guid?) : (Guid?)dataReader.GetGuid(15);
+                                              (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                  context: materializationContext1.Context, 
+                                                  entity: instance, 
+                                                  queryTrackingBehavior: TrackAll, 
+                                                  structuralType: [LIFTABLE Constant: EntityType: Roadmap | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap")]) : default(void);
+                                              return instance;
+                                          }}
+                                  default: 
+                                      default(Roadmap)
+                              }
+                              ;
+                              entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                  entityType: entityType1, 
+                                  entity: instance1, 
+                                  snapshot: shadowSnapshot1);
+                              return instance1;
+                          } : default(void);
+                          return instance1;
+                      };
+                      resultContext.Values = new object[]{ entity };
+                      ShaperProcessingExpressionVisitor.InitializeIncludeCollection<Roadmap, Roadmap>(
+                          collectionId: 0, 
+                          queryContext: queryContext, 
+                          dbDataReader: dataReader, 
+                          resultCoordinator: resultCoordinator, 
+                          entity: (Roadmap)(resultContext.Values[0]), 
+                          parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                          outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                          navigation: [LIFTABLE Constant: Navigation: Roadmap.Stages (_stages, IReadOnlyCollection<RoadmapStage>) Collection ToDependent RoadmapStage PropertyAccessMode.Field | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindNavigation("Stages")], 
+                          clrCollectionAccessor: [LIFTABLE Constant: ClrCollectionAccessor<Roadmap, List<RoadmapStage>, RoadmapStage> | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindNavigation("Stages").GetCollectionAccessor()], 
+                          trackingQuery: True, 
+                          setLoaded: True);
+                      ShaperProcessingExpressionVisitor.InitializeIncludeCollection<Roadmap, Roadmap>(
+                          collectionId: 1, 
+                          queryContext: queryContext, 
+                          dbDataReader: dataReader, 
+                          resultCoordinator: resultCoordinator, 
+                          entity: (Roadmap)(resultContext.Values[0]), 
+                          parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                          outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]
+                          { 
+                              (object)(Guid?)dataReader.GetGuid(0), 
+                              (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) 
+                          }], 
+                          navigation: [LIFTABLE Constant: Navigation: Roadmap.Items (_items, IReadOnlyCollection<RoadmapItem>) Collection ToDependent RoadmapItem PropertyAccessMode.Field | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindNavigation("Items")], 
+                          clrCollectionAccessor: [LIFTABLE Constant: ClrCollectionAccessor<Roadmap, List<RoadmapItem>, RoadmapItem> | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindNavigation("Items").GetCollectionAccessor()], 
+                          trackingQuery: True, 
+                          setLoaded: True);
+                  } : default(void);
+                  ShaperProcessingExpressionVisitor.PopulateIncludeCollection<Roadmap, RoadmapStage>(
+                      collectionId: 0, 
+                      queryContext: queryContext, 
+                      dbDataReader: dataReader, 
+                      resultCoordinator: resultCoordinator, 
+                      parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                      outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                      selfIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) }], 
+                      parentIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      outerIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      selfIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      innerShaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                      {
+                          RoadmapStage entity;
+                          entity = 
+                          {
+                              MaterializationContext materializationContext2;
+                              IEntityType entityType2;
+                              RoadmapStage instance2;
+                              InternalEntityEntry entry2;
+                              bool hasNullKey2;
+                              materializationContext2 = new MaterializationContext(
+                                  [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                                  queryContext.Context
+                              );
+                              instance2 = default(RoadmapStage);
+                              entry2 = queryContext.TryGetEntry(
+                                  key: [LIFTABLE Constant: Key: RoadmapStage.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage").FindPrimaryKey()], 
+                                  keyValues: new object[]{ dataReader.IsDBNull(16) ? default(object) : (object)dataReader.GetGuid(16) }, 
+                                  throwOnNullKey: False, 
+                                  hasNullKey: hasNullKey2);
+                              !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                              {
+                                  entityType2 = entry2.EntityType;
+                                  return instance2 = (RoadmapStage)entry2.Entity;
+                              } : 
+                              {
+                                  ISnapshot shadowSnapshot2;
+                                  shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                                  entityType2 = [LIFTABLE Constant: EntityType: RoadmapStage | Resolver: namelessParameter{9} => namelessParameter{9}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage")];
+                                  instance2 = switch (entityType2)
+                                  {
+                                      case [LIFTABLE Constant: EntityType: RoadmapStage | Resolver: namelessParameter{10} => namelessParameter{10}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage")]: 
+                                          {
+                                              return 
+                                              {
+                                                  RoadmapStage instance;
+                                                  instance = new RoadmapStage();
+                                                  instance.<Id>k__BackingField = dataReader.IsDBNull(16) ? default(Guid) : dataReader.GetGuid(16);
+                                                  instance.<Description>k__BackingField = dataReader.IsDBNull(17) ? default(string) : (string)dataReader.GetFieldValue<object>(17);
+                                                  instance.<Name>k__BackingField = dataReader.IsDBNull(18) ? default(string) : (string)dataReader.GetFieldValue<object>(18);
+                                                  instance.<RoadmapId>k__BackingField = dataReader.IsDBNull(19) ? default(Guid) : dataReader.GetGuid(19);
+                                                  instance.<Sequence>k__BackingField = dataReader.IsDBNull(20) ? default(int) : dataReader.GetInt32(20);
+                                                  (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                      context: materializationContext2.Context, 
+                                                      entity: instance, 
+                                                      queryTrackingBehavior: TrackAll, 
+                                                      structuralType: [LIFTABLE Constant: EntityType: RoadmapStage | Resolver: namelessParameter{11} => namelessParameter{11}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapStage")]) : default(void);
+                                                  return instance;
+                                              }}
+                                      default: 
+                                          default(RoadmapStage)
+                                  }
+                                  ;
+                                  entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                      entityType: entityType2, 
+                                      entity: instance2, 
+                                      snapshot: shadowSnapshot2);
+                                  return instance2;
+                              } : default(void);
+                              return instance2;
+                          };
+                          return entity;
+                      }, 
+                      inverseNavigation: default(INavigationBase), 
+                      fixup: (namelessParameter{12}, namelessParameter{13}) => 
+                      {
+                          return [LIFTABLE Constant: ClrCollectionAccessor<Roadmap, List<RoadmapStage>, RoadmapStage> | Resolver: namelessParameter{14} => namelessParameter{14}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindNavigation("Stages").GetCollectionAccessor()].Add(
+                              entity: namelessParameter{12}, 
+                              value: namelessParameter{13}, 
+                              forMaterialization: True);
+                      }, 
+                      trackingQuery: True);
+                  ShaperProcessingExpressionVisitor.PopulateIncludeCollection<Roadmap, RoadmapItem>(
+                      collectionId: 1, 
+                      queryContext: queryContext, 
+                      dbDataReader: dataReader, 
+                      resultCoordinator: resultCoordinator, 
+                      parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                      outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]
+                      { 
+                          (object)(Guid?)dataReader.GetGuid(0), 
+                          (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) 
+                      }], 
+                      selfIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(21) ? default(Guid?) : (Guid?)dataReader.GetGuid(21) }], 
+                      parentIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      outerIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool>, Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]
+                      { 
+                          (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right, 
+                          (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right 
+                      }], 
+                      selfIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      innerShaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                      {
+                          RoadmapItem entity;
+                          entity = 
+                          {
+                              MaterializationContext materializationContext3;
+                              IEntityType entityType3;
+                              RoadmapItem instance3;
+                              InternalEntityEntry entry3;
+                              bool hasNullKey3;
+                              materializationContext3 = new MaterializationContext(
+                                  [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                                  queryContext.Context
+                              );
+                              instance3 = default(RoadmapItem);
+                              entry3 = queryContext.TryGetEntry(
+                                  key: [LIFTABLE Constant: Key: RoadmapItem.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem").FindPrimaryKey()], 
+                                  keyValues: new object[]{ dataReader.IsDBNull(21) ? default(object) : (object)dataReader.GetGuid(21) }, 
+                                  throwOnNullKey: False, 
+                                  hasNullKey: hasNullKey3);
+                              !(hasNullKey3) ? entry3 != default(InternalEntityEntry) ? 
+                              {
+                                  entityType3 = entry3.EntityType;
+                                  return instance3 = (RoadmapItem)entry3.Entity;
+                              } : 
+                              {
+                                  ISnapshot shadowSnapshot3;
+                                  shadowSnapshot3 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                                  entityType3 = [LIFTABLE Constant: EntityType: RoadmapItem | Resolver: namelessParameter{15} => namelessParameter{15}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem")];
+                                  instance3 = switch (entityType3)
+                                  {
+                                      case [LIFTABLE Constant: EntityType: RoadmapItem | Resolver: namelessParameter{16} => namelessParameter{16}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem")]: 
+                                          {
+                                              return 
+                                              {
+                                                  RoadmapItem instance;
+                                                  instance = new RoadmapItem();
+                                                  instance.<Id>k__BackingField = dataReader.IsDBNull(21) ? default(Guid) : dataReader.GetGuid(21);
+                                                  instance.<CourseId>k__BackingField = dataReader.IsDBNull(22) ? default(Guid) : dataReader.GetGuid(22);
+                                                  instance.<EstimatedHoursOverride>k__BackingField = dataReader.IsDBNull(23) ? default(decimal?) : (decimal?)dataReader.GetDecimal(23);
+                                                  instance.<IsRequired>k__BackingField = dataReader.IsDBNull(24) ? default(bool) : dataReader.GetBoolean(24);
+                                                  instance.<RoadmapId>k__BackingField = dataReader.IsDBNull(25) ? default(Guid) : dataReader.GetGuid(25);
+                                                  instance.<RoadmapStageId>k__BackingField = dataReader.IsDBNull(26) ? default(Guid) : dataReader.GetGuid(26);
+                                                  instance.<Sequence>k__BackingField = dataReader.IsDBNull(27) ? default(int) : dataReader.GetInt32(27);
+                                                  (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                      context: materializationContext3.Context, 
+                                                      entity: instance, 
+                                                      queryTrackingBehavior: TrackAll, 
+                                                      structuralType: [LIFTABLE Constant: EntityType: RoadmapItem | Resolver: namelessParameter{17} => namelessParameter{17}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.RoadmapItem")]) : default(void);
+                                                  return instance;
+                                              }}
+                                      default: 
+                                          default(RoadmapItem)
+                                  }
+                                  ;
+                                  entry3 = entityType3 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                      entityType: entityType3, 
+                                      entity: instance3, 
+                                      snapshot: shadowSnapshot3);
+                                  return instance3;
+                              } : default(void);
+                              return instance3;
+                          };
+                          return entity;
+                      }, 
+                      inverseNavigation: default(INavigationBase), 
+                      fixup: (namelessParameter{18}, namelessParameter{19}) => 
+                      {
+                          return [LIFTABLE Constant: ClrCollectionAccessor<Roadmap, List<RoadmapItem>, RoadmapItem> | Resolver: namelessParameter{20} => namelessParameter{20}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Roadmaps.Roadmap").FindNavigation("Items").GetCollectionAccessor()].Add(
+                              entity: namelessParameter{18}, 
+                              value: namelessParameter{19}, 
+                              forMaterialization: True);
+                      }, 
+                      trackingQuery: True);
+                  return IsTrue(resultCoordinator.ResultReady)
+                   ? (Roadmap)(resultContext.Values[0]) : default(Roadmap);
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [r2].[Id], [r2].[CreatedAtUtc], [r2].[CreatedBy], [r2].[CreatedByUserId], [r2].[Description], [r2].[Difficulty], [r2].[EstimatedHours], [r2].[PublishedAtUtc], [r2].[RowVersion], [r2].[Slug], [r2].[Status], [r2].[TargetRole], [r2].[ThumbnailUrl], [r2].[Title], [r2].[UpdatedAtUtc], [r2].[UpdatedBy], [r0].[Id], [r0].[Description], [r0].[Name], [r0].[RoadmapId], [r0].[Sequence], [r1].[Id], [r1].[CourseId], [r1].[EstimatedHoursOverride], [r1].[IsRequired], [r1].[RoadmapId], [r1].[RoadmapStageId], [r1].[Sequence]
+      FROM (
+          SELECT TOP(2) [r].[Id], [r].[CreatedAtUtc], [r].[CreatedBy], [r].[CreatedByUserId], [r].[Description], [r].[Difficulty], [r].[EstimatedHours], [r].[PublishedAtUtc], [r].[RowVersion], [r].[Slug], [r].[Status], [r].[TargetRole], [r].[ThumbnailUrl], [r].[Title], [r].[UpdatedAtUtc], [r].[UpdatedBy]
+          FROM [Roadmaps] AS [r]
+          WHERE [r].[Id] = @id
+      ) AS [r2]
+      LEFT JOIN [RoadmapStages] AS [r0] ON [r2].[Id] = [r0].[RoadmapId]
+      LEFT JOIN [RoadmapItems] AS [r1] ON [r2].[Id] = [r1].[RoadmapId]
+      ORDER BY [r2].[Id], [r0].[Id]
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'Roadmap' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'RoadmapStage' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Update[10004]
+      SaveChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10804]
+      1 entities were added and 0 entities were removed from navigation 'Roadmap.Stages'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 2000), @p2='?' (Size = 160), @p3='?' (DbType = Guid), @p4='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [RoadmapStages] ([Id], [Description], [Name], [RoadmapId], [Sequence])
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10807]
+      An entity of type 'RoadmapStage' tracked by 'ApplicationDbContext' changed state from 'Added' to 'Unchanged'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Update[10005]
+      SaveChanges completed for 'ApplicationDbContext' with 1 entities written to the database.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Category], [c].[CreatedAtUtc], [c].[CreatedBy], [c].[DeletedAtUtc], [c].[DeletedBy], [c].[Description], [c].[InstructorId], [c].[IsDeleted], [c].[RowVersion], [c].[SkillId], [c].[Slug], [c].[Status], [c].[ThumbnailUrl], [c].[Title], [c].[UpdatedAtUtc], [c].[UpdatedBy]
+      FROM [Courses] AS [c]
+      WHERE 0 = 1
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@roadmapId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [RoadmapEnrollments] AS [r]
+      WHERE [r].[RoadmapId] = @roadmapId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'RoadmapResponse' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/admin/roadmaps/{id:guid}/stages'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://127.0.0.1:5181/api/admin/roadmaps/c7757ba8-9177-4d42-9912-3cdb57d3845d/stages - 200 - application/json;+charset=utf-8 156.2864ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://127.0.0.1:5181/api/admin/roadmaps/c7757ba8-9177-4d42-9912-3cdb57d3845d/courses - application/json 203
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/admin/roadmaps/{id:guid}/courses'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [r2].[Id], [r2].[CreatedAtUtc], [r2].[CreatedBy], [r2].[CreatedByUserId], [r2].[Description], [r2].[Difficulty], [r2].[EstimatedHours], [r2].[PublishedAtUtc], [r2].[RowVersion], [r2].[Slug], [r2].[Status], [r2].[TargetRole], [r2].[ThumbnailUrl], [r2].[Title], [r2].[UpdatedAtUtc], [r2].[UpdatedBy], [r0].[Id], [r0].[Description], [r0].[Name], [r0].[RoadmapId], [r0].[Sequence], [r1].[Id], [r1].[CourseId], [r1].[EstimatedHoursOverride], [r1].[IsRequired], [r1].[RoadmapId], [r1].[RoadmapStageId], [r1].[Sequence]
+      FROM (
+          SELECT TOP(2) [r].[Id], [r].[CreatedAtUtc], [r].[CreatedBy], [r].[CreatedByUserId], [r].[Description], [r].[Difficulty], [r].[EstimatedHours], [r].[PublishedAtUtc], [r].[RowVersion], [r].[Slug], [r].[Status], [r].[TargetRole], [r].[ThumbnailUrl], [r].[Title], [r].[UpdatedAtUtc], [r].[UpdatedBy]
+          FROM [Roadmaps] AS [r]
+          WHERE [r].[Id] = @id
+      ) AS [r2]
+      LEFT JOIN [RoadmapStages] AS [r0] ON [r2].[Id] = [r0].[RoadmapId]
+      LEFT JOIN [RoadmapItems] AS [r1] ON [r2].[Id] = [r1].[RoadmapId]
+      ORDER BY [r2].[Id], [r0].[Id]
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'Roadmap' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'RoadmapStage' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Course>()
+          .Any(x => x.Id == @courseId)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM Courses AS c
+                      WHERE (c.IsDeleted == CAST(0 AS bit)) && (c.Id == @courseId))) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM Courses AS c
+                      WHERE (c.IsDeleted == CAST(0 AS bit)) && (c.Id == @courseId)), 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  bool? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+                  return (bool)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@courseId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Courses] AS [c]
+              WHERE [c].[IsDeleted] = CAST(0 AS bit) AND [c].[Id] = @courseId) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'RoadmapItem' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Update[10004]
+      SaveChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10804]
+      1 entities were added and 0 entities were removed from navigation 'Roadmap.Items'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?' (Precision = 8) (Scale = 2) (DbType = Decimal), @p3='?' (DbType = Boolean), @p4='?' (DbType = Guid), @p5='?' (DbType = Guid), @p6='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [RoadmapItems] ([Id], [CourseId], [EstimatedHoursOverride], [IsRequired], [RoadmapId], [RoadmapStageId], [Sequence])
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10807]
+      An entity of type 'RoadmapItem' tracked by 'ApplicationDbContext' changed state from 'Added' to 'Unchanged'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Update[10005]
+      SaveChanges completed for 'ApplicationDbContext' with 1 entities written to the database.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@courseIds1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Category], [c].[CreatedAtUtc], [c].[CreatedBy], [c].[DeletedAtUtc], [c].[DeletedBy], [c].[Description], [c].[InstructorId], [c].[IsDeleted], [c].[RowVersion], [c].[SkillId], [c].[Slug], [c].[Status], [c].[ThumbnailUrl], [c].[Title], [c].[UpdatedAtUtc], [c].[UpdatedBy]
+      FROM [Courses] AS [c]
+      WHERE [c].[IsDeleted] = CAST(0 AS bit) AND [c].[Id] = @courseIds1
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@roadmapId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [RoadmapEnrollments] AS [r]
+      WHERE [r].[RoadmapId] = @roadmapId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'RoadmapResponse' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/admin/roadmaps/{id:guid}/courses'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://127.0.0.1:5181/api/admin/roadmaps/c7757ba8-9177-4d42-9912-3cdb57d3845d/courses - 200 - application/json;+charset=utf-8 62.8823ms

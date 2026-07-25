@@ -116,6 +116,7 @@ public static class DependencyInjection
         services.AddScoped<ISkillRepository, SkillRepository>();
         services.AddScoped<IInstructorEligibilityRepository, InstructorEligibilityRepository>();
         services.AddScoped<ILessonProgressRepository, LessonProgressRepository>();
+        services.AddScoped<IRoadmapRepository, RoadmapRepository>();
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<ApplicationDbContext>());
         services.AddScoped<IIdentityService, IdentityService>();
         services.AddScoped<IIdentityRoleSeeder, IdentityRoleSeeder>();

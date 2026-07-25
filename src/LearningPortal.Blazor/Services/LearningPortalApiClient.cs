@@ -1,3 +1,4 @@
+#pragma warning disable CS1591
 using System.Net.Http.Json;
 using System.Text.Json;
 using LearningPortal.Blazor.Models;
@@ -8,12 +9,15 @@ using LearningPortal.Shared.Learning;
 using LearningPortal.Shared.UserManagement;
 using LearningPortal.Shared.Quizzes;
 using LearningPortal.Shared.InstructorEligibility;
+using LearningPortal.Shared.Roadmaps;
 
 namespace LearningPortal.Blazor.Services;
 
 /// <summary>Provides typed, asynchronous access to the Learning Portal API.</summary>
 public sealed class LearningPortalApiClient(HttpClient httpClient)
 {
+    public Task<UserResponse> CreateUserAsync(CreateUserRequest request, CancellationToken cancellationToken = default) =>
+        PostAsync<UserResponse>("api/users", request, cancellationToken);
     /// <summary>Gets the API liveness state.</summary>
     public async Task<ApiHealthResponse> GetHealthAsync(CancellationToken cancellationToken = default)
     {
@@ -341,11 +345,30 @@ public sealed class LearningPortalApiClient(HttpClient httpClient)
     public Task<QuizAdministrationResponse> ArchiveQuizAsync(Guid quizId, CancellationToken cancellationToken = default) =>
         PutAsync<QuizAdministrationResponse>($"api/quizzes/{quizId:D}/archive", null, cancellationToken);
 
+    public async Task DeleteQuizAsync(Guid quizId, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.DeleteAsync($"api/quizzes/{quizId:D}", cancellationToken);
+        await EnsureSuccessAsync(response, cancellationToken);
+    }
+
+    public async Task DeleteQuizQuestionAsync(Guid quizId, Guid questionId, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.DeleteAsync($"api/quizzes/{quizId:D}/questions/{questionId:D}", cancellationToken);
+        await EnsureSuccessAsync(response, cancellationToken);
+    }
+
     /// <summary>Gets learner-safe quiz content without correctness flags.</summary>
     public async Task<QuizResponse> GetQuizAsync(Guid quizId, CancellationToken cancellationToken = default)
     {
         using var response = await httpClient.GetAsync($"api/learning/quizzes/{quizId:D}", cancellationToken);
         return await ReadResponseAsync<QuizResponse>(response, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<QuizResponse>> GetCourseLearnerQuizzesAsync(
+        Guid courseId, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync($"api/learning/courses/{courseId:D}/quizzes", cancellationToken);
+        return await ReadResponseAsync<IReadOnlyList<QuizResponse>>(response, cancellationToken);
     }
 
     /// <summary>Starts or resumes the single active attempt.</summary>
@@ -429,6 +452,106 @@ public sealed class LearningPortalApiClient(HttpClient httpClient)
         Guid courseId, AssignCourseInstructorRequest request, CancellationToken cancellationToken = default) =>
         PutAsync<CourseResponse>($"api/courses/{courseId:D}/instructor", request, cancellationToken);
 
+    public async Task<IReadOnlyList<RoadmapResponse>> GetAdminRoadmapsAsync(CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync("api/admin/roadmaps", cancellationToken);
+        return await ReadResponseAsync<IReadOnlyList<RoadmapResponse>>(response, cancellationToken);
+    }
+    public Task<SkillResponse> CreateSkillAsync(CreateSkillRequest request, CancellationToken cancellationToken = default) =>
+        PostAsync<SkillResponse>("api/skills", request, cancellationToken);
+    public async Task AssignUserSkillAsync(AssignUserSkillRequest request, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsJsonAsync("api/skills/assign", request, cancellationToken);
+        await EnsureSuccessAsync(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> GetAdminRoadmapAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync($"api/admin/roadmaps/{id:D}", cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> CreateRoadmapAsync(SaveRoadmapRequest request, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsJsonAsync("api/admin/roadmaps", request, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public Task<RoadmapResponse> UpdateRoadmapAsync(Guid id, SaveRoadmapRequest request, CancellationToken cancellationToken = default) =>
+        PutAsync<RoadmapResponse>($"api/admin/roadmaps/{id:D}", request, cancellationToken);
+    public async Task<RoadmapResponse> PublishRoadmapAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsync($"api/admin/roadmaps/{id:D}/publish", null, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> ArchiveRoadmapAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsync($"api/admin/roadmaps/{id:D}/archive", null, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> AddRoadmapStageAsync(Guid id, SaveRoadmapStageRequest request, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsJsonAsync($"api/admin/roadmaps/{id:D}/stages", request, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public Task<RoadmapResponse> UpdateRoadmapStageAsync(Guid id, Guid stageId, SaveRoadmapStageRequest request, CancellationToken cancellationToken = default) =>
+        PutAsync<RoadmapResponse>($"api/admin/roadmaps/{id:D}/stages/{stageId:D}", request, cancellationToken);
+    public async Task DeleteRoadmapStageAsync(Guid id, Guid stageId, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.DeleteAsync($"api/admin/roadmaps/{id:D}/stages/{stageId:D}", cancellationToken);
+        await EnsureSuccessAsync(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> ReorderRoadmapStagesAsync(Guid id, ReorderRoadmapStagesRequest request, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsJsonAsync($"api/admin/roadmaps/{id:D}/stages/reorder", request, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> AddRoadmapCourseAsync(Guid id, AddRoadmapCourseRequest request, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsJsonAsync($"api/admin/roadmaps/{id:D}/courses", request, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public async Task DeleteRoadmapCourseAsync(Guid id, Guid courseId, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.DeleteAsync($"api/admin/roadmaps/{id:D}/courses/{courseId:D}", cancellationToken);
+        await EnsureSuccessAsync(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> ReorderRoadmapCoursesAsync(Guid id, ReorderRoadmapCoursesRequest request, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsJsonAsync($"api/admin/roadmaps/{id:D}/courses/reorder", request, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public Task<RoadmapResponse> SetRoadmapCourseRequirementAsync(Guid id, Guid courseId, bool required, CancellationToken cancellationToken = default) =>
+        PutAsync<RoadmapResponse>($"api/admin/roadmaps/{id:D}/courses/{courseId:D}/requirement",
+            new SetRoadmapCourseRequirementRequest(required), cancellationToken);
+    public async Task<IReadOnlyList<RoadmapEnrollmentResponse>> GetRoadmapEnrollmentsAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync($"api/admin/roadmaps/{id:D}/enrolments", cancellationToken);
+        return await ReadResponseAsync<IReadOnlyList<RoadmapEnrollmentResponse>>(response, cancellationToken);
+    }
+    public async Task<IReadOnlyList<RoadmapResponse>> GetPublishedRoadmapsAsync(CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync("api/roadmaps", cancellationToken);
+        return await ReadResponseAsync<IReadOnlyList<RoadmapResponse>>(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> GetPublishedRoadmapAsync(string slug, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync($"api/roadmaps/{Uri.EscapeDataString(slug)}", cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> EnrolInRoadmapAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.PostAsync($"api/roadmaps/{id:D}/enrol", null, cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+    public async Task<IReadOnlyList<RoadmapResponse>> GetMyRoadmapsAsync(CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync("api/me/roadmaps", cancellationToken);
+        return await ReadResponseAsync<IReadOnlyList<RoadmapResponse>>(response, cancellationToken);
+    }
+    public async Task<RoadmapResponse> GetMyRoadmapAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        using var response = await httpClient.GetAsync($"api/me/roadmaps/{id:D}", cancellationToken);
+        return await ReadResponseAsync<RoadmapResponse>(response, cancellationToken);
+    }
+
     private async Task<TResponse> PutAsync<TResponse>(
         string requestUri,
         object? request,
@@ -438,6 +561,13 @@ public sealed class LearningPortalApiClient(HttpClient httpClient)
             ? await httpClient.PutAsync(requestUri, content: null, cancellationToken)
             : await httpClient.PutAsJsonAsync(requestUri, request, cancellationToken);
 
+        return await ReadResponseAsync<TResponse>(response, cancellationToken);
+    }
+
+    private async Task<TResponse> PostAsync<TResponse>(
+        string requestUri, object request, CancellationToken cancellationToken)
+    {
+        using var response = await httpClient.PostAsJsonAsync(requestUri, request, cancellationToken);
         return await ReadResponseAsync<TResponse>(response, cancellationToken);
     }
 

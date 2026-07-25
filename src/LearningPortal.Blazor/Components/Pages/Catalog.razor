@@ -7,7 +7,7 @@
 <PageHeader Eyebrow="Employee learning" Title="Course Catalog" Description="Explore published employee courses." />
 @if (!string.IsNullOrWhiteSpace(_error)) { <div class="feedback error" role="alert">@_error</div> }
 <div class="course-filters">
-    <input type="search" @bind="_search" placeholder="Search courses" aria-label="Search catalog" />
+    <label><span class="visually-hidden">Search catalog</span><input type="search" @bind="_search" placeholder="Search by course, topic, or instructor" /></label>
     <button class="button button-primary" @onclick="SearchAsync">Search</button>
 </div>
 @if (_loading) { <LoadingState Message="Loading the course catalog…" /> }
@@ -21,9 +21,10 @@ else
         @foreach (var course in _page.Items)
         {
             <AppCard>
-                <article>
-                    <p>@course.InstructorName</p><h2>@course.Title</h2><p>@course.DescriptionSummary</p>
-                    <p>@course.PublishedLessonCount lessons · @course.EstimatedMinutes minutes</p>
+                <article class="course-card">
+                    <div class="course-visual"><AppIcon Name="course"/><span>@course.PublishedLessonCount lesson@(course.PublishedLessonCount == 1 ? "" : "s")</span></div>
+                    <div class="course-copy"><p class="course-instructor">@course.InstructorName</p><h2>@course.Title</h2><p>@course.DescriptionSummary</p>
+                    <p class="course-meta">@course.EstimatedMinutes min estimated time</p></div>
                     @if (course.EnrollmentStatus is not null) { <StatusBadge Text="@course.EnrollmentStatus" /> }
                     <div class="course-actions">
                         <a class="button" href="@($"/catalog/{course.Slug}")">View details</a>
@@ -42,7 +43,7 @@ else
         }
     </div>
     <PaginationControls PageNumber="@_page.PageNumber" TotalPages="@_page.TotalPages"
-                        Disabled="@_loading" OnPageChanged="ChangePageAsync" />
+                        Disabled="@_loading" PageChanged="ChangePageAsync" />
 }
 
 @code {

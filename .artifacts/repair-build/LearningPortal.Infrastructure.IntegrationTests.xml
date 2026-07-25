@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LearningPortal.Infrastructure.IntegrationTests</name>
+    </assembly>
+    <members>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Authentication.CoordinatedAccessTokenGenerator">
+            <summary>
+            Adds a deterministic concurrency barrier before delegating to the production JWT generator.
+            </summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.CoordinatedAccessTokenGenerator.#ctor(LearningPortal.Infrastructure.Identity.JwtAccessTokenGenerator,LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshRotationCoordinator)">
+            <summary>
+            Adds a deterministic concurrency barrier before delegating to the production JWT generator.
+            </summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.CoordinatedAccessTokenGenerator.GenerateAsync(LearningPortal.Infrastructure.Identity.ApplicationUser,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshRotationCoordinator">
+            <summary>
+            Coordinates two refresh requests after both have loaded the original token.
+            </summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshRotationCoordinator.Arm(System.Int32)">
+            <summary>Arms the coordinator for the expected number of refresh requests.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshRotationCoordinator.WaitAsync(System.Threading.CancellationToken)">
+            <summary>Releases every participant after all expected requests reach the barrier.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshRotationCoordinator.Disarm">
+            <summary>Disables coordination after a concurrent refresh test finishes.</summary>
+        </member>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshTokenRelationalTests">
+            <summary>
+            Verifies refresh-token transactions, SQL Server rowversion concurrency, constraints, and migrations.
+            </summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshTokenRelationalTests.#ctor(LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture)">
+            <summary>
+            Verifies refresh-token transactions, SQL Server rowversion concurrency, constraints, and migrations.
+            </summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshTokenRelationalTests.RefreshAsync_UsesRelationalTransaction_AndRotatesToken">
+            <summary>Verifies that rotation commits successfully through a real SQL Server transaction.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshTokenRelationalTests.RefreshAsync_WithConcurrentContexts_AllowsExactlyOneRotation">
+            <summary>
+            Verifies that two independent contexts produce one success, one replay failure, and a revoked replacement.
+            </summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshTokenRelationalTests.RefreshTokens_WithDuplicateHash_ViolateUniqueConstraint">
+            <summary>Verifies that SQL Server enforces the unique refresh-token hash constraint.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.RefreshTokenRelationalTests.Migration_CreatesRefreshTokenConcurrencyColumnAndIndexes">
+            <summary>Verifies that migrations create rowversion and every required refresh-token index.</summary>
+        </member>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture">
+            <summary>
+            Provides an isolated, migrated SQL Server container and the production Infrastructure registrations.
+            </summary>
+        </member>
+        <member name="P:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture.Coordinator">
+            <summary>Gets the barrier used to coordinate concurrent refresh requests.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture.CreateScope">
+            <summary>Creates an independent dependency-injection scope.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture.EnsureInitializedAsync">
+            <summary>Starts SQL Server, builds the service provider, and applies migrations to the isolated database.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture.CreateAuthenticationAsync">
+            <summary>Creates a confirmed Identity user and returns its initial refresh token.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture.InitializeAsync">
+            <inheritdoc />
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture.DisposeAsync">
+            <inheritdoc />
+        </member>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Authentication.AuthenticationSeed">
+            <summary>Contains a seeded user identifier and its initial authentication response.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.AuthenticationSeed.#ctor(System.Guid,LearningPortal.Shared.Identity.AuthenticationResponse)">
+            <summary>Contains a seeded user identifier and its initial authentication response.</summary>
+        </member>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerFactAttribute">
+            <summary>
+            Marks an opt-in Docker-backed SQL Server integration test.
+            </summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerFactAttribute.#ctor">
+            <summary>Initializes the test attribute and skips discovery unless SQL integration tests are enabled.</summary>
+        </member>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Courses.CoursePersistenceRelationalTests">
+            <summary>Verifies SQL Server course constraints and soft-delete filtering.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Courses.CoursePersistenceRelationalTests.#ctor(LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture)">
+            <summary>Verifies SQL Server course constraints and soft-delete filtering.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Courses.CoursePersistenceRelationalTests.SlugUniqueIndexViolation_IsTranslatedAndAllowsReuseAfterSoftDelete">
+            <summary>Verifies filtered slug uniqueness and exclusion of deleted courses.</summary>
+        </member>
+        <member name="T:LearningPortal.Infrastructure.IntegrationTests.Lessons.LessonPersistenceRelationalTests">
+            <summary>Verifies SQL Server lesson constraints and concurrency.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Lessons.LessonPersistenceRelationalTests.#ctor(LearningPortal.Infrastructure.IntegrationTests.Authentication.SqlServerAuthenticationFixture)">
+            <summary>Verifies SQL Server lesson constraints and concurrency.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Lessons.LessonPersistenceRelationalTests.Save_EnforcesUniqueCourseOrderAndCreatesRowVersion">
+            <summary>Verifies course-order uniqueness and rowversion generation.</summary>
+        </member>
+        <member name="M:LearningPortal.Infrastructure.IntegrationTests.Lessons.LessonPersistenceRelationalTests.Migration_CreatesContentColumns">
+            <summary>Verifies the enhanced lesson schema is present after migrations.</summary>
+        </member>
+    </members>
+</doc>

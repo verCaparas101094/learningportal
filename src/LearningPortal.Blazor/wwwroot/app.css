@@ -1,10 +1,12 @@
 :root {
-    --color-primary: #2563eb;
-    --color-primary-hover: #1d4ed8;
-    --color-primary-soft: #dbeafe;
-    --color-sidebar: #0f172a;
-    --sidebar-active: #1e40af;
-    --sidebar-hover: #1e293b;
+    --color-primary: #5b34da;
+    --color-primary-hover: #4726b8;
+    --color-primary-soft: #eee9ff;
+    --color-accent: #7c3aed;
+    --color-info: #2563eb;
+    --color-sidebar: #11152f;
+    --sidebar-active: #5931dc;
+    --sidebar-hover: #22274a;
     --sidebar-border: #293548;
     --sidebar-text: #cbd5e1;
     --sidebar-muted: #8492a6;
@@ -31,6 +33,13 @@
     --color-focus: #93c5fd;
     --transition-fast: 120ms ease;
     --transition-standard: 200ms ease;
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --content-max: 100rem;
     color-scheme: light;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-synthesis: none;
@@ -135,6 +144,19 @@ h1:focus {
     color: var(--color-white);
 }
 
+.progress-track {
+    background: #e8e9f2;
+    border-radius: 999px;
+    height: .45rem;
+    overflow: hidden;
+}
+.progress-track > span {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    border-radius: inherit;
+    display: block;
+    height: 100%;
+}
+
 .app-card.stat-card {
     align-items: center;
     display: flex;
@@ -192,6 +214,32 @@ h1:focus {
 .validation-message {
     color: var(--color-danger);
 }
+
+/* Shared form foundation keeps every administration form visually consistent. */
+.app-card input:not([type="checkbox"]):not([type="radio"]),
+.app-card select,
+.app-card textarea {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    box-sizing: border-box;
+    color: var(--color-text);
+    font: inherit;
+    min-height: 2.65rem;
+    padding: .6rem .75rem;
+    width: 100%;
+}
+
+.app-card input:focus,
+.app-card select:focus,
+.app-card textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+    outline: 0;
+}
+
+.app-card textarea { min-height: 6rem; resize: vertical; }
+.app-card label > small { color: var(--color-text-muted); line-height: 1.4; }
 
 .blazor-error-boundary {
     background: var(--color-danger);

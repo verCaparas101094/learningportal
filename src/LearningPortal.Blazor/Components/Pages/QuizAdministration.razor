@@ -6,39 +6,38 @@
 <AuthenticatedContent Roles="Administrator,Instructor">
     <PageHeader Eyebrow="Course management" Title="Quizzes" Description="Author, validate, publish, and archive course quizzes." />
     @if (_error is not null) { <div class="feedback error" role="alert">@_error</div> }
-    <section class="app-card">
-        <h2>@(_editing is null ? "Create quiz" : "Edit quiz")</h2>
-        <label>Title <input @bind="_title" /></label>
-        <label>Description <textarea @bind="_description"></textarea></label>
-        <label>Passing percentage <input type="number" min="1" max="100" @bind="_passing" /></label>
-        <label>Maximum attempts <input type="number" min="1" @bind="_maximumAttempts" /></label>
-        <label><input type="checkbox" @bind="_required" /> Required for completion</label>
-        <label><input type="checkbox" @bind="_instructorAssessment" /> Qualifying instructor assessment</label>
-        <button class="button button-primary" @onclick="SaveQuizAsync">Save draft</button>
+    <section class="app-card quiz-builder">
+        <div class="step-heading"><span>1</span><div><h2>@(_editing is null ? "Create quiz draft" : "Edit quiz draft")</h2><p>Save the details first, then add questions below.</p></div></div>
+        <div class="quiz-form">
+        <label class="wide"><span>Title</span><small>A clear name learners will recognize.</small><input @bind="_title" /></label>
+        <label class="wide"><span>Description</span><small>Explain the topics covered and any instructions.</small><textarea @bind="_description"></textarea></label>
+        <label><span>Passing percentage</span><small>Minimum passing score from 1–100%.</small><input type="number" min="1" max="100" @bind="_passing" /></label>
+        <label><span>Maximum attempts</span><small>Leave empty for unlimited attempts.</small><input type="number" min="1" @bind="_maximumAttempts" /></label>
+        <div class="quiz-options wide"><label><input type="checkbox" @bind="_required" /><span><strong>Required for completion</strong><small>Learners must pass to complete the course.</small></span></label>
+        <label><input type="checkbox" @bind="_instructorAssessment" /><span><strong>Instructor assessment</strong><small>Passing qualifies learners for the course skill.</small></span></label></div>
+        <div class="quiz-actions wide">@if (_editing is not null) { <button class="button" @onclick="CancelEdit">Cancel edit</button> }<button class="button button-primary" @onclick="SaveQuizAsync">@(_editing is null ? "Create draft" : "Save changes")</button></div></div>
     </section>
     @foreach (var quiz in _quizzes)
     {
-        <section class="app-card">
-            <h2>@quiz.Title</h2>
-            <p>@quiz.Status · pass @quiz.PassingPercentage% · @quiz.Questions.Count question(s)</p>
-            <button @onclick="() => Edit(quiz)">Edit</button>
+        <section class="app-card quiz-summary">
+            <div class="quiz-summary-header"><div><h2>@quiz.Title</h2><p>@quiz.Description</p></div><span class="status-badge">@quiz.Status</span></div>
+            <div class="quiz-metrics"><span><strong>@quiz.PassingPercentage%</strong> pass mark</span><span><strong>@quiz.Questions.Count</strong> question(s)</span><span><strong>@(quiz.MaximumAttempts?.ToString() ?? "∞")</strong> attempts</span></div>
             @if (quiz.Status == "Draft")
             {
-                <button @onclick="() => SelectQuestionEditor(quiz)">Add question</button>
-                <button @onclick="() => PublishAsync(quiz.Id)">Publish</button>
+                <div class="workflow-actions"><button class="button" @onclick="() => Edit(quiz)">Edit details</button><button class="button button-primary" @onclick="() => SelectQuestionEditor(quiz)">Add question</button><button class="button" disabled="@(quiz.Questions.Count == 0)" @onclick="() => PublishAsync(quiz.Id)">Publish quiz</button><button class="button button-danger" @onclick="() => DeleteQuizAsync(quiz.Id)">Delete quiz</button></div>
                 @foreach (var question in quiz.Questions)
                 {
-                    <button @onclick="() => EditQuestion(quiz, question)">Edit Q@question.Order</button>
+                    <div class="question-row"><span><strong>@question.Order.</strong> @question.Text <small>@question.QuestionType · @question.Points point(s)</small></span><div><button class="button" @onclick="() => EditQuestion(quiz, question)">Edit</button><button class="button button-danger" @onclick="() => DeleteQuestionAsync(quiz.Id, question.Id)">Delete</button></div></div>
                 }
             }
-            @if (quiz.Status == "Published") { <button @onclick="() => ArchiveAsync(quiz.Id)">Archive</button> }
+            @if (quiz.Status == "Published") { <div class="workflow-actions"><span class="published-note">Published quizzes are read only.</span><button class="button" @onclick="() => ArchiveAsync(quiz.Id)">Archive</button></div> }
             @if (_questionQuizId == quiz.Id)
             {
-                <div>
-                    <h3>Add question</h3>
-                    <input placeholder="Question text" @bind="_questionText" />
-                    <select @bind="_questionType"><option>SingleChoice</option><option>MultipleChoice</option><option>TrueFalse</option></select>
-                    <input type="number" min="1" @bind="_points" />
+                <div class="question-editor">
+                    <h3>@(_editingQuestionId is null ? "Add question" : "Edit question")</h3>
+                    <label><span>Question text</span><small>Use one focused and unambiguous prompt.</small><input placeholder="Question text" @bind="_questionText" /></label>
+                    <label><span>Answer type</span><small>Single choice allows one correct answer; multiple choice allows several.</small><select @bind="_questionType"><option>SingleChoice</option><option>MultipleChoice</option><option>TrueFalse</option></select></label>
+                    <label><span>Points</span><small>Points awarded for a correct response.</small><input type="number" min="1" @bind="_points" /></label>
                     @for (var index = 0; index < _choices.Count; index++)
                     {
                         var choice = _choices[index];
@@ -68,12 +67,15 @@
     protected override Task OnParametersSetAsync() => LoadAsync();
     private async Task LoadAsync() { try { _course=await ApiClient.GetCourseByIdAsync(CourseId); _quizzes = await ApiClient.GetCourseQuizzesAsync(CourseId); } catch (ApiProblemException e) { _error = e.Message; } }
     private void Edit(QuizAdministrationResponse quiz) { _editing=quiz; _title=quiz.Title; _description=quiz.Description; _passing=quiz.PassingPercentage; _maximumAttempts=quiz.MaximumAttempts; _required=quiz.IsRequired; _instructorAssessment=quiz.IsInstructorAssessment; }
-    private async Task SaveQuizAsync() { try { var request=new SaveQuizRequest(null,_title,_description,_passing,_maximumAttempts,_required,_instructorAssessment,_instructorAssessment?_course?.SkillId:null); if(_editing is null) await ApiClient.CreateQuizAsync(CourseId,request); else await ApiClient.UpdateQuizAsync(_editing.Id,request); _editing=null; await LoadAsync(); } catch(ApiProblemException e){_error=e.Message;} }
+    private void CancelEdit() { _editing=null; _title=string.Empty; _description=string.Empty; _passing=80; _maximumAttempts=null; _required=false; _instructorAssessment=false; }
+    private async Task SaveQuizAsync() { try { var request=new SaveQuizRequest(null,_title,_description,_passing,_maximumAttempts,_required,_instructorAssessment,_instructorAssessment?_course?.SkillId:null); if(_editing is null) await ApiClient.CreateQuizAsync(CourseId,request); else await ApiClient.UpdateQuizAsync(_editing.Id,request); CancelEdit(); await LoadAsync(); } catch(ApiProblemException e){_error=e.Message;} }
     private void SelectQuestionEditor(QuizAdministrationResponse quiz) { _questionQuizId=quiz.Id; _editingQuestionId=null; _questionText=string.Empty; _questionType="SingleChoice"; _points=1; _choices.Clear(); _choices.Add(new()); _choices.Add(new()); }
     private void EditQuestion(QuizAdministrationResponse quiz, QuizAdminQuestionResponse question) { _questionQuizId=quiz.Id; _editingQuestionId=question.Id; _questionText=question.Text; _questionType=question.QuestionType; _points=question.Points; _choices.Clear(); _choices.AddRange(question.Choices.Select(x=>new ChoiceModel{Text=x.Text,IsCorrect=x.IsCorrect})); }
     private void AddChoice() => _choices.Add(new());
     private async Task SaveQuestionAsync() { if(_questionQuizId is not Guid id)return; try { var quiz=_quizzes.First(x=>x.Id==id); var order=_editingQuestionId is Guid qid ? quiz.Questions.First(x=>x.Id==qid).Order : quiz.Questions.Count+1; var request=new SaveQuizQuestionRequest(_questionText,_questionType,_points,order,null,true,_choices.Select((x,i)=>new SaveQuizChoiceRequest(x.Text,x.IsCorrect,i+1)).ToArray()); if(_editingQuestionId is Guid questionId) await ApiClient.UpdateQuizQuestionAsync(id,questionId,request); else await ApiClient.AddQuizQuestionAsync(id,request); _questionQuizId=null; _editingQuestionId=null; await LoadAsync(); } catch(ApiProblemException e){_error=e.Message;} }
     private async Task PublishAsync(Guid id) { try { await ApiClient.PublishQuizAsync(id); await LoadAsync(); } catch(ApiProblemException e){_error=e.Message;} }
     private async Task ArchiveAsync(Guid id) { try { await ApiClient.ArchiveQuizAsync(id); await LoadAsync(); } catch(ApiProblemException e){_error=e.Message;} }
+    private async Task DeleteQuizAsync(Guid id) { try { await ApiClient.DeleteQuizAsync(id); if (_editing?.Id == id) CancelEdit(); await LoadAsync(); } catch(ApiProblemException e){_error=e.Message;} }
+    private async Task DeleteQuestionAsync(Guid quizId, Guid questionId) { try { await ApiClient.DeleteQuizQuestionAsync(quizId, questionId); if (_editingQuestionId == questionId) { _editingQuestionId=null; _questionQuizId=null; } await LoadAsync(); } catch(ApiProblemException e){_error=e.Message;} }
     private sealed class ChoiceModel { public string Text { get; set; } = string.Empty; public bool IsCorrect { get; set; } }
 }

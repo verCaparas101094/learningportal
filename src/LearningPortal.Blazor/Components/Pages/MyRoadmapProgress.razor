@@ -1,0 +1,10 @@
+@page "/my-roadmaps/{Id:guid}"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+<PageTitle>@(_roadmap?.Title??"My Roadmap") | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@StudentRoles">
+@if(_loading){<LoadingState Message="Calculating roadmap progress…" />}
+else if(_roadmap is null){<EmptyState Icon="!" Title="Roadmap unavailable" Description="This enrolment could not be found." />}
+else{<PageHeader Eyebrow="My roadmap" Title="@_roadmap.Title" Description="@($"{_roadmap.CompletedRequiredCourses} of {_roadmap.RequiredCourseCount} required courses completed")"><Actions>@if(_roadmap.NextCourse is not null){<a class="button button-primary" href="@($"/catalog/{_roadmap.NextCourse.CourseSlug}")">Continue with @_roadmap.NextCourse.CourseTitle</a>}</Actions></PageHeader><section class="progress-summary"><div class="progress-number"><strong>@_roadmap.ProgressPercentage%</strong><span>overall progress</span></div><div><p>Current stage</p><h2>@(_roadmap.CurrentStage??"Complete")</h2><div class="progress-track" role="progressbar" aria-valuenow="@_roadmap.ProgressPercentage" aria-valuemin="0" aria-valuemax="100"><span style="@($"width:{_roadmap.ProgressPercentage}%")"></span></div></div></section><RoadmapTimeline Stages="_roadmap.Stages" />}
+</AuthenticatedContent>
+@code{[Parameter]public Guid Id{get;set;}private const string StudentRoles=ApplicationRoles.Student+","+ApplicationRoles.Administrator;private RoadmapResponse? _roadmap;private bool _loading=true;protected override async Task OnParametersSetAsync(){try{_roadmap=await Api.GetMyRoadmapAsync(Id);}catch(ApiProblemException){}finally{_loading=false;}}}

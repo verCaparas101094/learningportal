@@ -1,4 +1,8 @@
-.catalog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin:1rem 0; }
-.catalog-grid article { display:flex; flex-direction:column; gap:.75rem; height:100%; }
-.catalog-grid h2,.catalog-grid p { margin:0; }
-.course-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:auto; }
+.course-filters{align-items:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-medium);display:grid;gap:.75rem;grid-template-columns:1fr auto;margin:1rem 0;padding:.8rem}
+.course-filters label{min-width:0}.course-filters input{border:0;color:var(--color-text);font:inherit;outline:0;padding:.45rem;width:100%}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0}
+.catalog-grid article{display:flex;flex-direction:column;gap:.75rem;height:100%}.catalog-grid h2,.catalog-grid p{margin:0}
+.course-visual{align-items:end;background:linear-gradient(135deg,#312e81,var(--color-primary));border-radius:var(--radius-medium);color:white;display:flex;height:7rem;justify-content:space-between;padding:1rem}.course-visual ::deep .app-icon{height:2.5rem;width:2.5rem}.course-visual span{font-size:.75rem}
+.course-copy{display:grid;gap:.5rem}.course-instructor,.course-meta{color:var(--color-text-muted);font-size:.78rem}.course-copy h2{font-size:1.08rem}
+.course-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+@media(max-width:36rem){.course-filters{grid-template-columns:1fr}.course-filters .button{width:100%}}

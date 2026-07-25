@@ -1,0 +1,15 @@
+@page "/admin/roadmaps/{Id:guid}/enrolments"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+<PageTitle>Roadmap enrolments | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@ApplicationRoles.Administrator">
+@if(_loading){<LoadingState Message="Loading roadmap enrolments…" />}
+else if(_roadmap is null){<EmptyState Icon="!" Title="Roadmap unavailable" Description="The roadmap could not be loaded." />}
+else{
+<PageHeader Eyebrow="Roadmap administration" Title="@($"{_roadmap.Title} enrolments")" Description="Review learner status and progress calculated from completed required courses."><Actions><a class="button button-secondary" href="@($"/admin/roadmaps/{Id}/edit")">Back to roadmap</a></Actions></PageHeader>
+<div class="enrolment-summary"><div><span>Total learners</span><strong>@_enrolments.Count</strong></div><div><span>Active</span><strong>@_enrolments.Count(x=>x.Status=="Active")</strong></div><div><span>Completed</span><strong>@_enrolments.Count(x=>x.Status=="Completed")</strong></div><div><span>Completion rate</span><strong>@CompletionRate%</strong></div></div>
+@if(_enrolments.Count==0){<EmptyState Icon="R" Title="No learners enrolled" Description="Learners will appear here after enrolling in the published roadmap." />}
+else{<div class="table-card"><table><thead><tr><th>Learner ID</th><th>Status</th><th>Progress</th><th>Enrolled</th><th>Completed</th></tr></thead><tbody>@foreach(var item in _enrolments){<tr><td data-label="Learner"><code>@item.UserId</code></td><td data-label="Status"><StatusBadge Text="@item.Status" Tone="@(item.Status=="Completed"?"success":"primary")"/></td><td data-label="Progress"><div class="progress-cell"><div class="progress-track"><span style="@($"width:{item.ProgressPercentage}%")"></span></div><strong>@item.ProgressPercentage%</strong></div></td><td data-label="Enrolled">@item.EnrolledAtUtc.ToString("MMM d, yyyy")</td><td data-label="Completed">@(item.CompletedAtUtc?.ToString("MMM d, yyyy")??"—")</td></tr>}</tbody></table></div>}
+}
+</AuthenticatedContent>
+@code{[Parameter]public Guid Id{get;set;}private RoadmapResponse? _roadmap;private IReadOnlyList<RoadmapEnrollmentResponse> _enrolments=[];private bool _loading=true;private int CompletionRate=>_enrolments.Count==0?0:(int)Math.Round(_enrolments.Count(x=>x.Status=="Completed")*100m/_enrolments.Count);protected override async Task OnParametersSetAsync(){_loading=true;try{_roadmap=await Api.GetAdminRoadmapAsync(Id);_enrolments=await Api.GetRoadmapEnrollmentsAsync(Id);}finally{_loading=false;}}}

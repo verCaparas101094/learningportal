@@ -36,12 +36,12 @@ public sealed class LessonDomainTests
         Assert.Throws<ArgumentException>(() => Create(LessonType.Article, "<iframe src='x'></iframe>", null, VideoProvider.None));
 
     [Fact]
-    public void ValidDraft_PublishesAndBecomesReadOnly()
+    public void PublishedLesson_IsReadOnlyButCanBeDeleted()
     {
         var lesson = Create(LessonType.Article, "# Article", null, VideoProvider.None);
         Assert.True(lesson.TryPublish());
         Assert.False(lesson.TryUpdate("Changed", "", 1, 10, LessonType.Article, "# Changed", null, VideoProvider.None));
-        Assert.False(lesson.TryDelete());
+        Assert.True(lesson.TryDelete());
     }
 
     private static Lesson Create(LessonType type, string? markdown, string? url, VideoProvider provider) =>

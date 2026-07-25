@@ -1,0 +1,26 @@
+<ol class="roadmap-timeline" data-testid="roadmap-timeline">
+    @foreach (var stage in Stages.OrderBy(x => x.Sequence))
+    {
+        <li class="@(stage.IsCompleted ? "complete" : null)">
+            <div class="stage-marker" aria-hidden="true">@stage.Sequence</div>
+            <section>
+                <header><div><span>Stage @stage.Sequence</span><h2>@stage.Name</h2></div>@if(stage.IsCompleted){<StatusBadge Text="Completed" Tone="success" />}</header>
+                @if(!string.IsNullOrWhiteSpace(stage.Description)){<p>@stage.Description</p>}
+                <ul>
+                    @foreach (var course in stage.Courses.OrderBy(x => x.Sequence))
+                    {
+                        <li class="course-state @(course.IsCompleted ? "complete" : null)">
+                            <span class="state-icon" aria-hidden="true">@(course.IsCompleted ? "✓" : course.Sequence.ToString())</span>
+                            <div><strong>@course.CourseTitle</strong><small>@(course.IsRequired ? "Required" : "Optional")</small></div>
+                            @if (ShowCourseLinks && !string.IsNullOrWhiteSpace(course.CourseSlug)){<a href="@($"/catalog/{course.CourseSlug}")">Open course</a>}
+                        </li>
+                    }
+                </ul>
+            </section>
+        </li>
+    }
+</ol>
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<RoadmapStageResponse> Stages { get; set; } = [];
+    [Parameter] public bool ShowCourseLinks { get; set; } = true;
+}

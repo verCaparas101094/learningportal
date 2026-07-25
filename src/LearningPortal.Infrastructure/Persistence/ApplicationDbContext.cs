@@ -7,6 +7,7 @@ using LearningPortal.Domain.Enrollments.Exceptions;
 using LearningPortal.Domain.Learning;
 using LearningPortal.Domain.Quizzes;
 using LearningPortal.Domain.Skills;
+using LearningPortal.Domain.Roadmaps;
 using LearningPortal.Domain.Repositories;
 using LearningPortal.Infrastructure.Identity;
 using LearningPortal.Infrastructure.Persistence.Configurations;
@@ -44,6 +45,14 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<Skill> Skills => Set<Skill>();
     /// <summary>Gets instructor eligibility records.</summary>
     public DbSet<InstructorEligibility> InstructorEligibility => Set<InstructorEligibility>();
+    /// <summary>Gets learning roadmaps.</summary>
+    public DbSet<Roadmap> Roadmaps => Set<Roadmap>();
+    /// <summary>Gets ordered roadmap stages.</summary>
+    public DbSet<RoadmapStage> RoadmapStages => Set<RoadmapStage>();
+    /// <summary>Gets roadmap course items.</summary>
+    public DbSet<RoadmapItem> RoadmapItems => Set<RoadmapItem>();
+    /// <summary>Gets learner roadmap enrolments.</summary>
+    public DbSet<RoadmapEnrollment> RoadmapEnrollments => Set<RoadmapEnrollment>();
 
     /// <summary>Gets the persisted hashed refresh tokens.</summary>
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();

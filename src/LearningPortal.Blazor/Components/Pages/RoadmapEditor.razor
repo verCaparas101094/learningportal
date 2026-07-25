@@ -1,0 +1,66 @@
+@page "/admin/roadmaps/create"
+@page "/admin/roadmaps/{Id:guid}"
+@page "/admin/roadmaps/{Id:guid}/edit"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+@inject NavigationManager Navigation
+
+<PageTitle>@(_roadmap is null ? "Create roadmap" : _roadmap.Title) | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@ApplicationRoles.Administrator">
+<PageHeader Eyebrow="Roadmap builder" Title="@(_roadmap is null ? "Create roadmap" : _roadmap.Title)"
+ Description="Define the learning outcome, then assemble ordered stages and courses.">
+ <Actions>@if(_roadmap is not null){<a class="button button-secondary" href="@($"/admin/roadmaps/{_roadmap.Id}/preview")">Preview</a><a class="button button-secondary" href="@($"/admin/roadmaps/{_roadmap.Id}/enrolments")">Enrolments</a>@if(_roadmap.Status=="Published"){<button class="button button-danger" disabled="@_busy" @onclick="Archive">Archive</button>}else{<button class="button button-primary" disabled="@(_busy||_roadmap.Status!="Draft")" @onclick="Publish">Publish</button>}}</Actions>
+</PageHeader>
+@if(_error is not null){<div class="editor-message" role="alert">@_error</div>}
+<div class="editor-layout">
+ <section class="editor-card">
+  <h2>Basic information</h2>
+  <div class="form-grid">
+   <label>Title<input data-testid="roadmap-title" @bind="_title" /></label>
+   <label>Slug<input data-testid="roadmap-slug" @bind="_slug" /></label>
+   <label>Target role<input data-testid="roadmap-target-role" @bind="_role" /></label>
+   <label>Difficulty<input data-testid="roadmap-difficulty" @bind="_difficulty" /></label>
+   <label>Estimated hours<input type="number" min="0" step=".5" @bind="_hours" /></label>
+   <label class="wide">Description<textarea data-testid="roadmap-description" rows="4" @bind="_description"></textarea></label>
+  </div>
+  <button class="button button-primary" data-testid="save-roadmap" disabled="@_busy" @onclick="Save">@(_roadmap is null?"Save draft":"Save changes")</button>
+ </section>
+ @if(_roadmap is not null)
+ {
+ <aside class="readiness-card"><h2>Publish readiness</h2><ul><li class="@Ready(_roadmap.Title.Length>0)">Basic details</li><li class="@Ready(_roadmap.StageCount>0)">At least one stage</li><li class="@Ready(_roadmap.RequiredCourseCount>0)">At least one required course</li></ul><p>Only published roadmaps appear in the student catalogue.</p></aside>
+ <section class="editor-card stages">
+  <header><div><h2>Stages and courses</h2><p>Use explicit controls for reliable ordering and accessibility.</p></div><button class="button button-secondary" @onclick="AddStage">Add stage</button></header>
+  @if(_roadmap.Stages.Count==0){<EmptyState Icon="1" Title="Start with a stage" Description="Stages group related courses into an ordered learning path." />}
+  @foreach(var stage in _roadmap.Stages.OrderBy(x=>x.Sequence))
+  {
+   <article class="stage-editor"><header><div><span>Stage @stage.Sequence</span><h3>@stage.Name</h3></div><div class="row-actions"><button title="Move stage up" aria-label="@($"Move {stage.Name} up")" disabled="@(stage.Sequence==1||_busy)" @onclick="()=>MoveStage(stage.Id,-1)">↑</button><button title="Move stage down" aria-label="@($"Move {stage.Name} down")" disabled="@(stage.Sequence==_roadmap.StageCount||_busy)" @onclick="()=>MoveStage(stage.Id,1)">↓</button><button @onclick="()=>EditStage(stage)">Rename</button><button class="danger-link" @onclick="()=>ConfirmStageDelete(stage)">Delete</button><button class="button button-secondary" @onclick="()=>SelectStage(stage.Id)">Add course</button></div></header>
+    @foreach(var course in stage.Courses.OrderBy(x=>x.Sequence)){<div class="course-row"><span>@course.Sequence</span><div><strong>@course.CourseTitle</strong><small>@(course.IsRequired?"Required":"Optional")</small></div><div class="row-actions"><button title="Move course up" disabled="@(course.Sequence==1||_busy)" @onclick="()=>MoveCourse(stage.Id,course.CourseId,-1)">↑</button><button title="Move course down" disabled="@(course.Sequence==stage.Courses.Count||_busy)" @onclick="()=>MoveCourse(stage.Id,course.CourseId,1)">↓</button><button @onclick="()=>ToggleRequirement(course)">@((course.IsRequired?"Mark optional":"Mark required"))</button><button class="danger-link" @onclick="()=>ConfirmCourseDelete(course)">Remove</button></div></div>}
+   </article>
+  }
+ </section>
+ }
+</div>
+@if(_showStage){<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="stage-title"><h2 id="stage-title">@(_editingStage.HasValue?"Rename stage":"Add stage")</h2><label>Name<input data-testid="stage-name" @bind="_stageName"/></label><label>Description<textarea @bind="_stageDescription"></textarea></label><div><button class="button button-secondary" @onclick="CloseStage">Cancel</button><button class="button button-primary" data-testid="save-stage" @onclick="SaveStage">@(_editingStage.HasValue?"Save stage":"Add stage")</button></div></section></div>}
+@if(_selectedStage.HasValue){<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><h2>Add existing course</h2><label>Course<select @bind="_courseId"><option value="">Choose a course</option>@foreach(var course in _courses){<option value="@course.Id">@course.Title</option>}</select></label><label class="check"><input type="checkbox" @bind="_required"/> Required</label><div><button class="button button-secondary" @onclick="()=>_selectedStage=null">Cancel</button><button class="button button-primary" @onclick="SaveCourse">Add course</button></div></section></div>}
+<ConfirmDialog IsOpen="@(_deleteStage.HasValue||_deleteCourse.HasValue)" Title="@(_deleteStage.HasValue?"Delete stage?":"Remove course?")" Message="@DeleteMessage" ConfirmText="Remove" IsDestructive="true" IsBusy="_busy" OnConfirm="ExecuteDelete" OnCancel="CancelDelete" />
+</AuthenticatedContent>
+@code{
+ [Parameter]public Guid? Id{get;set;} private RoadmapResponse? _roadmap; private IReadOnlyList<CourseListItemResponse> _courses=[]; private string _title="",_slug="",_role="",_difficulty="",_description="",_stageName="",_stageDescription=""; private decimal _hours; private bool _busy,_showStage,_required=true; private string? _error,_courseId; private Guid? _selectedStage,_editingStage,_deleteStage,_deleteCourse;
+ private string DeleteMessage=>_deleteStage.HasValue?"Deleting this stage also removes its roadmap courses.":"The course will be removed from this roadmap only.";
+ protected override async Task OnParametersSetAsync(){if(Id.HasValue){try{_roadmap=await Api.GetAdminRoadmapAsync(Id.Value);Copy();await LoadCourses();}catch(Exception){_error="The roadmap could not be loaded.";}}}
+ private void Copy(){if(_roadmap is null)return;_title=_roadmap.Title;_slug=_roadmap.Slug;_role=_roadmap.TargetRole;_difficulty=_roadmap.Difficulty;_description=_roadmap.Description;_hours=_roadmap.EstimatedHours;}
+ private async Task LoadCourses(){var page=await Api.GetCoursesAsync(new GetCoursesRequest{PageNumber=1,PageSize=100});_courses=page.Items.ToArray();}
+ private async Task Save(){_busy=true;_error=null;try{var request=new SaveRoadmapRequest(_title,_slug,_description,_role,_difficulty,_hours,null);if(_roadmap is null){_roadmap=await Api.CreateRoadmapAsync(request);Navigation.NavigateTo($"/admin/roadmaps/{_roadmap.Id}/edit");}else _roadmap=await Api.UpdateRoadmapAsync(_roadmap.Id,request);}catch(ApiProblemException ex){_error=ex.Message;}finally{_busy=false;}}
+ private void AddStage(){_editingStage=null;_stageName=_stageDescription="";_showStage=true;} private void EditStage(RoadmapStageResponse stage){_editingStage=stage.Id;_stageName=stage.Name;_stageDescription=stage.Description;_showStage=true;} private void CloseStage(){_showStage=false;_editingStage=null;}
+ private async Task SaveStage(){if(_roadmap is null)return;try{_roadmap=_editingStage.HasValue?await Api.UpdateRoadmapStageAsync(_roadmap.Id,_editingStage.Value,new(_stageName,_stageDescription,_roadmap.Stages.Single(x=>x.Id==_editingStage).Sequence)):await Api.AddRoadmapStageAsync(_roadmap.Id,new(_stageName,_stageDescription,_roadmap.StageCount+1));CloseStage();}catch(ApiProblemException ex){_error=ex.Message;}}
+ private void SelectStage(Guid id){_selectedStage=id;_courseId=null;}
+ private async Task SaveCourse(){if(_roadmap is null||!_selectedStage.HasValue||!Guid.TryParse(_courseId,out var course))return;var stage=_roadmap.Stages.Single(x=>x.Id==_selectedStage);try{_roadmap=await Api.AddRoadmapCourseAsync(_roadmap.Id,new(stage.Id,course,stage.Courses.Count+1,_required,null));_selectedStage=null;}catch(ApiProblemException ex){_error=ex.Message;}}
+ private async Task Publish(){if(_roadmap is null)return;try{_roadmap=await Api.PublishRoadmapAsync(_roadmap.Id);}catch(ApiProblemException ex){_error=ex.Message;}}
+ private async Task Archive(){if(_roadmap is null)return;try{_busy=true;_roadmap=await Api.ArchiveRoadmapAsync(_roadmap.Id);}catch(ApiProblemException ex){_error=ex.Message;}finally{_busy=false;}}
+ private async Task MoveStage(Guid id,int delta){if(_roadmap is null)return;var ids=_roadmap.Stages.OrderBy(x=>x.Sequence).Select(x=>x.Id).ToList();var index=ids.IndexOf(id);var target=index+delta;if(target<0||target>=ids.Count)return;(ids[index],ids[target])=(ids[target],ids[index]);_roadmap=await Api.ReorderRoadmapStagesAsync(_roadmap.Id,new(ids));}
+ private async Task MoveCourse(Guid stageId,Guid courseId,int delta){if(_roadmap is null)return;var ids=_roadmap.Stages.Single(x=>x.Id==stageId).Courses.OrderBy(x=>x.Sequence).Select(x=>x.CourseId).ToList();var index=ids.IndexOf(courseId);var target=index+delta;if(target<0||target>=ids.Count)return;(ids[index],ids[target])=(ids[target],ids[index]);_roadmap=await Api.ReorderRoadmapCoursesAsync(_roadmap.Id,new(stageId,ids));}
+ private async Task ToggleRequirement(RoadmapItemResponse course){if(_roadmap is null)return;_roadmap=await Api.SetRoadmapCourseRequirementAsync(_roadmap.Id,course.CourseId,!course.IsRequired);}
+ private void ConfirmStageDelete(RoadmapStageResponse stage)=>_deleteStage=stage.Id;private void ConfirmCourseDelete(RoadmapItemResponse course)=>_deleteCourse=course.CourseId;private void CancelDelete(){_deleteStage=null;_deleteCourse=null;}
+ private async Task ExecuteDelete(){if(_roadmap is null)return;_busy=true;try{if(_deleteStage.HasValue)await Api.DeleteRoadmapStageAsync(_roadmap.Id,_deleteStage.Value);else if(_deleteCourse.HasValue)await Api.DeleteRoadmapCourseAsync(_roadmap.Id,_deleteCourse.Value);_roadmap=await Api.GetAdminRoadmapAsync(_roadmap.Id);CancelDelete();}catch(ApiProblemException ex){_error=ex.Message;}finally{_busy=false;}}
+ private static string Ready(bool value)=>value?"ready":"not-ready";
+}

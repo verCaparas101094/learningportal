@@ -8,10 +8,13 @@
     protected override async Task OnInitializedAsync()
     {
         var authenticationState = await AuthenticationStateTask;
-        var reason = authenticationState.User.Identity?.IsAuthenticated == true
-            ? "forbidden"
-            : "unauthenticated";
+        if (authenticationState.User.Identity?.IsAuthenticated != true)
+        {
+            var returnUrl = Uri.EscapeDataString(new Uri(Navigation.Uri).PathAndQuery);
+            Navigation.NavigateTo($"/login?returnUrl={returnUrl}", replace: true);
+            return;
+        }
 
-        Navigation.NavigateTo($"/access-denied?reason={reason}", replace: true);
+        Navigation.NavigateTo("/access-denied?reason=forbidden", replace: true);
     }
 }

@@ -10,8 +10,8 @@ public sealed class GetCoursesRequest
     public string? Status { get; init; }
 
     /// <summary>Gets the one-based page number.</summary>
-    public int PageNumber { get; init; } = 1;
+    public int? PageNumber { get; init; }
 
     /// <summary>Gets the page size.</summary>
-    public int PageSize { get; init; } = 10;
+    public int? PageSize { get; init; }
 }

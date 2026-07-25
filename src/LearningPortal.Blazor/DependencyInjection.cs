@@ -1,4 +1,5 @@
 using LearningPortal.Blazor.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace LearningPortal.Blazor;
 
@@ -17,13 +18,26 @@ public static class DependencyInjection
         }
 
         services.AddRazorComponents().AddInteractiveServerComponents();
-        services.AddAuthorizationCore();
+        services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+            .AddCookie(options =>
+            {
+                options.Cookie.Name = "LearningPortal.Session";
+                options.Cookie.HttpOnly = true;
+                options.Cookie.SameSite = SameSiteMode.Lax;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+                options.LoginPath = "/login";
+                options.AccessDeniedPath = "/access-denied";
+                options.SlidingExpiration = false;
+            });
+        services.AddAuthorization();
         services.AddCascadingAuthenticationState();
         services.AddHttpContextAccessor();
+        services.AddScoped<PortalTokenStore>();
         services.AddTransient<CurrentBearerTokenHandler>();
         services
             .AddHttpClient<LearningPortalApiClient>(client => client.BaseAddress = apiUri)
             .AddHttpMessageHandler<CurrentBearerTokenHandler>();
+        services.AddHttpClient("AuthenticationApi", client => client.BaseAddress = apiUri);
         services.AddHealthChecks();
 
         return services;

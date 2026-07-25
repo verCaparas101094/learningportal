@@ -7,11 +7,11 @@
 <PageHeader Eyebrow="Employee learning" Title="My Learning" Description="Review your course enrollments." />
 @if (!string.IsNullOrWhiteSpace(_error)) { <div class="feedback error" role="alert">@_error</div> }
 <div class="course-filters">
-    <input type="search" @bind="_search" placeholder="Search my courses" aria-label="Search my courses" />
-    <select @bind="_status" aria-label="Enrollment status">
+    <label><span>Search</span><input type="search" @bind="_search" placeholder="Search my courses" /></label>
+    <label><span>Status</span><select @bind="_status">
         <option value="">All statuses</option>
         <option>Enrolled</option><option>InProgress</option><option>Completed</option><option>Withdrawn</option>
-    </select>
+    </select></label>
     <button class="button button-primary" @onclick="SearchAsync">Apply</button>
 </div>
 @if (_loading) { <LoadingState Message="Loading your courses…" /> }
@@ -25,9 +25,10 @@ else
         @foreach (var item in _page.Items)
         {
             <AppCard>
-                <article>
-                    <h2>@item.CourseTitle</h2><p>@item.DescriptionSummary</p><StatusBadge Text="@item.Status" />
-                    <p>Enrolled @item.EnrolledAtUtc.ToString("MMM d, yyyy") · @item.PublishedLessonCount lessons</p>
+                <article class="learning-card">
+                    <div class="learning-card-heading"><div class="course-icon"><AppIcon Name="course"/></div><div><h2>@item.CourseTitle</h2><p>Enrolled @item.EnrolledAtUtc.ToString("MMM d, yyyy")</p></div><StatusBadge Text="@item.Status" /></div>
+                    <p>@item.DescriptionSummary</p>
+                    <div class="learning-meta"><span>@item.PublishedLessonCount lesson@(item.PublishedLessonCount == 1 ? "" : "s")</span><span>@item.EstimatedMinutes min</span></div>
                     <div class="course-actions">
                         <a class="button" href="@($"/catalog/{item.CourseSlug}")">View details</a>
                         @if (item.CanContinue)
@@ -35,13 +36,14 @@ else
                             <button class="button button-primary" disabled="@_mutating" @onclick="() => ContinueAsync(item.EnrollmentId)">Continue learning</button>
                             <button class="button button-danger" @onclick="() => OpenWithdraw(item.EnrollmentId)">Withdraw</button>
                         }
+                        else if (item.Status == "Completed") { <a class="button button-primary" href="/certificates">View certificate</a> }
                     </div>
                 </article>
             </AppCard>
         }
     </div>
     <PaginationControls PageNumber="@_page.PageNumber" TotalPages="@_page.TotalPages"
-                        Disabled="@_loading" OnPageChanged="ChangePageAsync" />
+                        Disabled="@_loading" PageChanged="ChangePageAsync" />
 }
 <ConfirmDialog IsOpen="@(_withdrawId is not null)" Title="Withdraw from course?"
                Message="Your enrollment will be marked as withdrawn." ConfirmText="Withdraw"

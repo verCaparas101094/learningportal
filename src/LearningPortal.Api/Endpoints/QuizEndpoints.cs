@@ -19,11 +19,14 @@ public static class QuizEndpoints
         administration.MapPut("/quizzes/{quizId:guid}", UpdateAsync);
         administration.MapPost("/quizzes/{quizId:guid}/questions", AddQuestionAsync);
         administration.MapPut("/quizzes/{quizId:guid}/questions/{questionId:guid}", UpdateQuestionAsync);
+        administration.MapDelete("/quizzes/{quizId:guid}/questions/{questionId:guid}", DeleteQuestionAsync);
+        administration.MapDelete("/quizzes/{quizId:guid}", DeleteAsync);
         administration.MapPut("/quizzes/{quizId:guid}/publish", PublishAsync);
         administration.MapPut("/quizzes/{quizId:guid}/archive", ArchiveAsync);
 
         var learner = endpoints.MapGroup("/api/learning").RequireAuthorization();
         learner.MapGet("/quizzes/{quizId:guid}", GetQuizAsync);
+        learner.MapGet("/courses/{courseId:guid}/quizzes", GetCourseQuizzesAsync);
         learner.MapPost("/quizzes/{quizId:guid}/attempts", StartAsync);
         learner.MapGet("/quizzes/{quizId:guid}/attempts/me", GetMyAttemptsAsync);
         learner.MapGet("/quiz-attempts/{attemptId:guid}", GetAttemptAsync);
@@ -58,6 +61,13 @@ public static class QuizEndpoints
         (await dispatcher.SendAsync<UpdateQuizQuestionCommand, QuizAdministrationResponse>(
             new(quizId, questionId, request), ct)).ToHttpResult();
 
+    private static async Task<IResult> DeleteAsync(Guid quizId, ICommandDispatcher dispatcher, CancellationToken ct) =>
+        (await dispatcher.SendAsync<DeleteQuizCommand, bool>(new(quizId), ct)).ToHttpResult();
+
+    private static async Task<IResult> DeleteQuestionAsync(
+        Guid quizId, Guid questionId, ICommandDispatcher dispatcher, CancellationToken ct) =>
+        (await dispatcher.SendAsync<DeleteQuizQuestionCommand, bool>(new(quizId, questionId), ct)).ToHttpResult();
+
     private static async Task<IResult> PublishAsync(Guid quizId, ICommandDispatcher dispatcher, CancellationToken ct) =>
         (await dispatcher.SendAsync<PublishQuizCommand, QuizAdministrationResponse>(new(quizId), ct)).ToHttpResult();
 
@@ -76,6 +86,10 @@ public static class QuizEndpoints
     private static async Task<IResult> GetQuizAsync(
         Guid quizId, IQueryHandler<GetQuiz, Result<QuizResponse>> handler, CancellationToken ct) =>
         (await handler.HandleAsync(new(quizId), ct)).ToHttpResult();
+
+    private static async Task<IResult> GetCourseQuizzesAsync(
+        Guid courseId, IQueryHandler<GetCourseLearnerQuizzes, Result<IReadOnlyList<QuizResponse>>> handler,
+        CancellationToken ct) => (await handler.HandleAsync(new(courseId), ct)).ToHttpResult();
 
     private static async Task<IResult> StartAsync(
         Guid quizId, ICommandDispatcher dispatcher, CancellationToken ct) =>

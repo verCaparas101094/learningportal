@@ -1,0 +1,46 @@
+@page "/login"
+@layout AuthLayout
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<PageTitle>Sign in | Learning Portal</PageTitle>
+<div class="auth-page">
+    <section class="auth-brand" aria-label="Learning Portal">
+        <div class="auth-mark">LP</div>
+        <p>Enterprise learning</p>
+        <h1>Grow skills that move work forward.</h1>
+        <span>Courses, assessments, and structured learning roadmaps in one connected workspace.</span>
+    </section>
+    <section class="auth-card">
+        <header><span>Welcome back</span><h2>Sign in to LearningPortal</h2><p>Use your organisation learning account.</p></header>
+        @if (!string.IsNullOrWhiteSpace(StatusMessage))
+        {
+            <div class="@StatusTone" role="status">@StatusMessage</div>
+        }
+        <form method="post" action="/auth/login">
+            <input type="hidden" name="returnUrl" value="@SafeReturnUrl" />
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" required autofocus />
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+        <p class="auth-help">If your account is locked or unavailable, contact your LearningPortal administrator.</p>
+    </section>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name="error")] public string? Error { get; set; }
+    [SupplyParameterFromQuery(Name="signedOut")] public bool SignedOut { get; set; }
+    [SupplyParameterFromQuery(Name="returnUrl")] public string? ReturnUrl { get; set; }
+    private string SafeReturnUrl => !string.IsNullOrWhiteSpace(ReturnUrl)
+        && ReturnUrl.StartsWith('/') && !ReturnUrl.StartsWith("//", StringComparison.Ordinal) ? ReturnUrl : "/";
+    private string? StatusMessage => SignedOut ? "You have signed out successfully." : Error switch
+    {
+        "required" => "Enter your email address and password.",
+        "invalid" => "The email address or password is incorrect, or the account is unavailable.",
+        "unavailable" => "Sign in is temporarily unavailable. Please try again.",
+        _ => null
+    };
+    private string StatusTone => SignedOut ? "auth-status success" : "auth-status error";
+}

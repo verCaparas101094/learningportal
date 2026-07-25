@@ -1,0 +1,17 @@
+@page "/roadmaps"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+<PageTitle>Learning Roadmaps | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@StudentRoles">
+<PageHeader Eyebrow="Role-based learning" Title="Explore Roadmaps" Description="Follow a structured path of courses designed around a professional goal." />
+<div class="catalogue-filters"><label><span class="visually-hidden">Search roadmaps</span><input type="search" @bind="_search" @bind:event="oninput" placeholder="Search roadmaps" /></label><label>Difficulty<select @bind="_difficulty"><option value="">All levels</option>@foreach(var value in _roadmaps.Select(x=>x.Difficulty).Distinct()){<option>@value</option>}</select></label></div>
+@if(_loading){<LoadingState Message="Loading learning roadmaps…" />}
+else if(_error is not null){<div role="alert">@_error</div>}
+else if(!Filtered.Any()){<EmptyState Icon="R" Title="No published roadmaps" Description="Published learning paths will appear here." />}
+else{<div class="roadmap-grid">@foreach(var roadmap in Filtered){<RoadmapCard Roadmap="roadmap"><a class="button button-primary" href="@($"/roadmaps/{roadmap.Slug}")">@(roadmap.EnrollmentStatus is null?"View roadmap":"Continue")</a></RoadmapCard>}</div>}
+</AuthenticatedContent>
+@code{
+ private const string StudentRoles=ApplicationRoles.Student+","+ApplicationRoles.Administrator; private IReadOnlyList<RoadmapResponse> _roadmaps=[];private string _search="",_difficulty="";private bool _loading=true;private string? _error;
+ private IEnumerable<RoadmapResponse> Filtered=>_roadmaps.Where(x=>(string.IsNullOrWhiteSpace(_search)||x.Title.Contains(_search,StringComparison.OrdinalIgnoreCase)||x.TargetRole.Contains(_search,StringComparison.OrdinalIgnoreCase))&&(string.IsNullOrEmpty(_difficulty)||x.Difficulty==_difficulty));
+ protected override async Task OnInitializedAsync(){try{_roadmaps=await Api.GetPublishedRoadmapsAsync();}catch(Exception){_error="Roadmaps could not be loaded.";}finally{_loading=false;}}
+}

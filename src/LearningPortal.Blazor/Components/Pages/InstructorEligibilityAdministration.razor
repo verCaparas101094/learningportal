@@ -5,34 +5,56 @@
 <PageTitle>Instructor eligibility administration | Learning Portal</PageTitle>
 <AuthenticatedContent Roles="Administrator">
     <PageHeader Eyebrow="Administration" Title="Instructor eligibility"
-                Description="Review qualifications, recalculate results, and assign eligible instructors." />
+                Description="Manage skills, review qualifications, and assign eligible instructors." />
     @if (_message is not null) { <div class="feedback success">@_message</div> }
     @if (_error is not null) { <div class="feedback error" role="alert">@_error</div> }
     <section class="app-card">
-        <h2>Recalculate user</h2>
-        <input placeholder="User ID" @bind="_userIdText" />
-        <button disabled="@_saving" @onclick="RecalculateAsync">Recalculate</button>
+        <h2>Manage skills</h2>
+        <div class="eligibility-form-row">
+            <label><span>Skill name</span><input @bind="_newSkillName" placeholder="e.g. ASP.NET Core" /></label>
+            <label><span>Description</span><input @bind="_newSkillDescription" placeholder="Optional description" /></label>
+            <button class="button button-primary" disabled="@_saving" @onclick="CreateSkillAsync">Add skill</button>
+        </div>
     </section>
     <section class="app-card">
+        <h2>Refresh assessment eligibility</h2>
+        <p class="section-help">Checks the selected user's passed instructor-assessment quizzes again and updates their best qualifying score for each skill. Course-earned and manually assigned skills remain available.</p>
+        <div class="eligibility-form-row two-column">
+            <label><span>User</span><select @bind="_userIdText"><option value="">Select user</option>@foreach(var user in _users){<option value="@user.Id">@user.DisplayName (@user.Email)</option>}</select></label>
+            <button class="button button-primary" disabled="@_saving" @onclick="RecalculateAsync">Refresh eligibility</button>
+        </div>
+    </section>
+    <section class="app-card"><h2>Assign skill to instructor</h2><div class="eligibility-form-row">
+        <label><span>Instructor</span><select @bind="_assignUser"><option value="">Select instructor</option>@foreach(var user in _users.Where(x=>x.Roles.Contains(ApplicationRoles.Instructor))){<option value="@user.Id">@user.DisplayName</option>}</select></label>
+        <label><span>Skill</span><select @bind="_assignSkill"><option value="">Select skill</option>@foreach(var skill in _skills){<option value="@skill.Id">@skill.Name</option>}</select></label>
+        <button class="button button-primary" @onclick="AssignSkillAsync">Assign skill</button></div></section>
+    <section class="app-card">
         <h2>Eligible instructors by skill</h2>
-        <select @bind="_skillIdText" @bind:after="LoadEligibleAsync"><option value="">Select skill</option>@foreach(var skill in _skills){<option value="@skill.Id">@skill.Name</option>}</select>
+        <label class="eligibility-field"><span>Skill</span><select @bind="_skillIdText" @bind:after="LoadEligibleAsync"><option value="">Select skill</option>@foreach(var skill in _skills){<option value="@skill.Id">@skill.Name</option>}</select></label>
         @if (_eligible.Count == 0) { <EmptyState Title="No eligible instructors" Description="No enabled user currently qualifies for this skill." /> }
         else { <table><thead><tr><th>Name</th><th>Best score</th><th>Qualified</th></tr></thead><tbody>@foreach(var item in _eligible){<tr><td>@item.DisplayName</td><td>@item.BestPercentage%</td><td>@item.QualifiedAtUtc.ToLocalTime().ToString("d")</td></tr>}</tbody></table> }
     </section>
     <section class="app-card">
         <h2>Assign course instructor</h2>
-        <input placeholder="Course ID" @bind="_courseIdText" />
-        <select @bind="_instructorIdText"><option value="">Select eligible instructor</option>@foreach(var item in _eligible){<option value="@item.UserId">@item.DisplayName</option>}</select>
-        <button disabled="@_saving" @onclick="AssignAsync">Assign</button>
+        <div class="eligibility-form-row">
+            <label><span>Course</span><select @bind="_courseIdText"><option value="">Select course</option>@foreach(var course in _courses){<option value="@course.Id">@course.Title</option>}</select></label>
+            <label><span>Instructor</span><select @bind="_instructorIdText"><option value="">Select eligible instructor</option>@foreach(var item in _eligible){<option value="@item.UserId">@item.DisplayName</option>}</select></label>
+            <button class="button button-primary" disabled="@_saving" @onclick="AssignAsync">Assign</button>
+        </div>
     </section>
 </AuthenticatedContent>
 
 @code {
     private IReadOnlyList<SkillResponse> _skills=[]; private IReadOnlyList<EligibleInstructorResponse> _eligible=[];
+    private IReadOnlyCollection<UserResponse> _users=[]; private IReadOnlyCollection<CourseListItemResponse> _courses=[];
     private string _userIdText="",_skillIdText="",_courseIdText="",_instructorIdText=""; private bool _saving;
+    private string _newSkillName="",_newSkillDescription="";
+    private string _assignUser="",_assignSkill="";
     private string? _error,_message;
-    protected override async Task OnInitializedAsync(){try{_skills=await ApiClient.GetSkillsAsync();}catch(ApiProblemException e){_error=e.Message;}}
+    protected override async Task OnInitializedAsync(){try{var skills=ApiClient.GetSkillsAsync();var users=ApiClient.GetUsersAsync(new(){PageNumber=1,PageSize=100});var courses=ApiClient.GetCoursesAsync(new(){PageNumber=1,PageSize=100});await Task.WhenAll(skills,users,courses);_skills=skills.Result;_users=users.Result.Items;_courses=courses.Result.Items;}catch(Exception e)when(e is ApiProblemException or HttpRequestException){_error=e.Message;}}
     private async Task LoadEligibleAsync(){_eligible=[];if(Guid.TryParse(_skillIdText,out var id)){try{_eligible=await ApiClient.GetEligibleInstructorsAsync(id);}catch(ApiProblemException e){_error=e.Message;}}}
     private async Task RecalculateAsync(){if(!Guid.TryParse(_userIdText,out var id)){_error="Enter a valid user ID.";return;}_saving=true;try{await ApiClient.RecalculateInstructorEligibilityAsync(id);_message="Eligibility recalculated.";_error=null;}catch(ApiProblemException e){_error=e.Message;}finally{_saving=false;}}
     private async Task AssignAsync(){if(!Guid.TryParse(_courseIdText,out var course)||!Guid.TryParse(_instructorIdText,out var instructor)){_error="Select a valid course and instructor.";return;}_saving=true;try{await ApiClient.AssignCourseInstructorAsync(course,new(instructor));_message="Instructor assigned.";_error=null;}catch(ApiProblemException e){_error=e.Message;}finally{_saving=false;}}
+    private async Task CreateSkillAsync(){if(string.IsNullOrWhiteSpace(_newSkillName))return;_saving=true;try{await ApiClient.CreateSkillAsync(new(_newSkillName,_newSkillDescription));_skills=await ApiClient.GetSkillsAsync();_newSkillName=_newSkillDescription="";_message="Skill added.";_error=null;}catch(ApiProblemException e){_error=e.Message;}finally{_saving=false;}}
+    private async Task AssignSkillAsync(){if(Guid.TryParse(_assignUser,out var user)&&Guid.TryParse(_assignSkill,out var skill)){await ApiClient.AssignUserSkillAsync(new(user,skill));_message="Skill assigned.";}}
 }

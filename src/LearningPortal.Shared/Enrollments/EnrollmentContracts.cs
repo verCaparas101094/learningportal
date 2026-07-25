@@ -32,7 +32,7 @@ public sealed record CourseDetailsResponse(
 public sealed record MyLearningItemResponse(
     Guid EnrollmentId, Guid CourseId, string CourseTitle, string CourseSlug,
     string DescriptionSummary, string Status, DateTimeOffset EnrolledAtUtc,
-    int EstimatedMinutes, int PublishedLessonCount, bool CanContinue);
+    int EstimatedMinutes, int PublishedLessonCount, bool CanContinue, DateTimeOffset? CompletedAtUtc);
 
 /// <summary>Contains a page of catalog courses.</summary>
 public sealed record PagedCourseCatalogResponse(

@@ -43,7 +43,8 @@ public sealed class GetMyEnrollmentsQueryHandler(
                 enrollment.Id, course.Id, course.Title, course.Slug,
                 EnrollmentMappings.Summary(course.Description), enrollment.Status.ToString(),
                 enrollment.EnrolledAtUtc, courseLessons.Sum(x => x.EstimatedMinutes), courseLessons.Length,
-                enrollment.Status is EnrollmentStatus.Enrolled or EnrollmentStatus.InProgress);
+                enrollment.Status is EnrollmentStatus.Enrolled or EnrollmentStatus.InProgress,
+                enrollment.CompletedAtUtc);
         }).ToArray();
         return Result<PagedMyLearningResponse>.Success(new(
             responseItems, query.PageNumber, query.PageSize, totalCount,

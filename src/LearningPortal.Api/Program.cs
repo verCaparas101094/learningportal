@@ -3,6 +3,7 @@ using LearningPortal.Api.Endpoints;
 using LearningPortal.Application;
 using LearningPortal.Infrastructure;
 using LearningPortal.Infrastructure.Identity;
+using LearningPortal.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,10 @@ builder.Services
 var app = builder.Build();
 
 await app.SeedIdentityRolesAsync();
+if (builder.Configuration.GetValue<bool>("DevelopmentData:SeedRoadmap"))
+{
+    await app.SeedDevelopmentRoadmapAsync();
+}
 
 app.UseApiPipeline();
 app.MapIdentityEndpoints();
@@ -29,6 +34,7 @@ app.MapLearningEndpoints();
 app.MapQuizEndpoints();
 app.MapInstructorEligibilityEndpoints();
 app.MapUserManagementEndpoints();
+app.MapRoadmapEndpoints();
 app.MapPortalHealthChecks();
 
 await app.RunAsync();

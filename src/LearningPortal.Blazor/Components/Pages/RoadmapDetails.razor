@@ -1,0 +1,13 @@
+@page "/roadmaps/{Slug}"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+@inject NavigationManager Navigation
+<PageTitle>@(_roadmap?.Title??"Roadmap") | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@StudentRoles">
+@if(_loading){<LoadingState Message="Loading roadmap…" />}
+else if(_error is not null){<EmptyState Icon="!" Title="Roadmap unavailable" Description="@_error" />}
+else if(_roadmap is not null){
+<header class="roadmap-hero"><div><p>@_roadmap.TargetRole · @_roadmap.Difficulty</p><h1>@_roadmap.Title</h1><span>@_roadmap.Description</span><div class="hero-meta"><strong>@_roadmap.EstimatedHours.ToString("0.#") hours</strong><strong>@_roadmap.StageCount stages</strong><strong>@_roadmap.RequiredCourseCount required courses</strong></div></div><div class="hero-action">@if(_roadmap.EnrollmentStatus is null){<button class="button button-primary" data-testid="enrol-roadmap" disabled="@_busy" @onclick="Enrol">Enrol in roadmap</button>}else{<a class="button button-primary" href="@($"/my-roadmaps/{_roadmap.Id}")">Continue roadmap</a>}</div></header>
+<section class="detail-layout"><div><h2>Learning path</h2><RoadmapTimeline Stages="_roadmap.Stages" ShowCourseLinks="@(_roadmap.EnrollmentStatus is not null)" /></div><aside><h2>What to expect</h2><p>Required courses drive roadmap progress. Optional courses enrich the path but never block completion.</p><dl><div><dt>Target role</dt><dd>@_roadmap.TargetRole</dd></div><div><dt>Level</dt><dd>@_roadmap.Difficulty</dd></div><div><dt>Estimated effort</dt><dd>@_roadmap.EstimatedHours.ToString("0.#") hours</dd></div></dl></aside></section>}
+</AuthenticatedContent>
+@code{[Parameter]public string Slug{get;set;}="";private const string StudentRoles=ApplicationRoles.Student+","+ApplicationRoles.Administrator;private RoadmapResponse? _roadmap;private bool _loading=true,_busy;private string? _error;protected override async Task OnParametersSetAsync(){try{_roadmap=await Api.GetPublishedRoadmapAsync(Slug);}catch(Exception){_error="This roadmap is not published or no longer exists.";}finally{_loading=false;}}private async Task Enrol(){if(_roadmap is null)return;_busy=true;try{_roadmap=await Api.EnrolInRoadmapAsync(_roadmap.Id);Navigation.NavigateTo($"/my-roadmaps/{_roadmap.Id}");}catch(ApiProblemException ex){_error=ex.Message;}finally{_busy=false;}}}

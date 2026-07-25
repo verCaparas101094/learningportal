@@ -34,6 +34,8 @@ public sealed class CompleteLessonCommandHandler(
     ILessonProgressRepository progress,
     IQuizRepository quizzes,
     IQuizAttemptRepository attempts,
+    IRoadmapRepository roadmaps,
+    IInstructorEligibilityRepository eligibility,
     IUnitOfWork unit,
     ICurrentUserService user,
     ISystemClock clock) : ICommandHandler<CompleteLessonCommand, Result<CompleteLessonResponse>>
@@ -64,6 +66,31 @@ public sealed class CompleteLessonCommandHandler(
             if (quizzesComplete) enrollment.TryComplete(clock.UtcNow);
         }
         await unit.SaveChangesAsync(ct);
+        if (enrollment.Status == EnrollmentStatus.Completed)
+        {
+            var completedCourse = await courses.GetByIdReadOnlyAsync(enrollment.CourseId, ct);
+            if (completedCourse?.SkillId is Guid skillId
+                && await eligibility.GetAsync(enrollment.StudentId, skillId, ct) is null)
+            {
+                await eligibility.AddAsync(Domain.Skills.InstructorEligibility.CreateFromCourse(
+                    enrollment.StudentId, skillId, enrollment.CourseId, clock.UtcNow), ct);
+                await unit.SaveChangesAsync(ct);
+            }
+            var roadmapEnrollments = await roadmaps.GetActiveEnrollmentsContainingCourseAsync(
+                enrollment.StudentId, enrollment.CourseId, ct);
+            foreach (var roadmapEnrollment in roadmapEnrollments)
+            {
+                var roadmap = await roadmaps.GetAsync(roadmapEnrollment.RoadmapId, false, ct);
+                if (roadmap is null) continue;
+                var requiredCourseIds = roadmap.Items.Where(x => x.IsRequired).Select(x => x.CourseId).ToArray();
+                var completedCourseIds = await roadmaps.GetCompletedCourseIdsAsync(
+                    enrollment.StudentId, requiredCourseIds, ct);
+                roadmapEnrollment.SynchronizeCompletion(
+                    requiredCourseIds.Length > 0 && requiredCourseIds.All(completedCourseIds.Contains),
+                    clock.UtcNow);
+            }
+            if (roadmapEnrollments.Count > 0) await unit.SaveChangesAsync(ct);
+        }
         var summary = LearningMappings.ToCourseProgress(enrollment, published, all);
         var idx = published.ToList().FindIndex(x => x.Id == command.LessonId);
         return Result<CompleteLessonResponse>.Success(new(record.ToResponse(), summary, idx >= 0 && idx < published.Count - 1 ? published[idx + 1].Id : null));

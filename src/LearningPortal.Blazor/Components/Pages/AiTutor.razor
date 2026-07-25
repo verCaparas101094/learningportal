@@ -1,0 +1,72 @@
+@page "/ai-tutor"
+@rendermode InteractiveServer
+
+<PageTitle>AI Tutor | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@ApplicationRoles.Student">
+    <PageHeader Eyebrow="Learning assistant" Title="AI Tutor"
+                Description="Ask for explanations, study plans, quiz preparation, or help finding your next lesson." />
+
+    <section class="tutor-shell">
+        <div class="tutor-intro">
+            <span class="tutor-mark" aria-hidden="true">AI</span>
+            <div><h2>Your learning companion</h2><p>Choose a prompt or ask your own question.</p></div>
+        </div>
+        <div class="suggestions">
+            @foreach (var suggestion in Suggestions)
+            {
+                <button type="button" @onclick="() => Ask(suggestion)">@suggestion</button>
+            }
+        </div>
+        <div class="conversation" aria-live="polite">
+            @if (_messages.Count == 0)
+            {
+                <p class="conversation-empty">Your conversation will appear here.</p>
+            }
+            @foreach (var message in _messages)
+            {
+                <article class="@message.Role"><strong>@(message.Role == "learner" ? "You" : "AI Tutor")</strong><p>@message.Text</p></article>
+            }
+        </div>
+        <div class="composer">
+            <label class="visually-hidden" for="tutor-question">Ask AI Tutor</label>
+            <textarea id="tutor-question" rows="2" placeholder="Ask about your course content…" @bind="_question"></textarea>
+            <button class="button button-primary" type="button" disabled="@string.IsNullOrWhiteSpace(_question)" @onclick="Submit">Send</button>
+        </div>
+        <p class="disclaimer">AI Tutor provides study guidance. Verify important answers against your course materials.</p>
+    </section>
+</AuthenticatedContent>
+
+@code {
+    private static readonly string[] Suggestions =
+    [
+        "Help me create a study plan",
+        "Explain a difficult concept simply",
+        "How should I prepare for a quiz?"
+    ];
+    private readonly List<TutorMessage> _messages = [];
+    private string _question = "";
+
+    private void Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_question)) return;
+        Ask(_question.Trim());
+        _question = "";
+    }
+
+    private void Ask(string question)
+    {
+        _messages.Add(new("learner", question));
+        _messages.Add(new("tutor", CreateGuidance(question)));
+    }
+
+    private static string CreateGuidance(string question)
+    {
+        if (question.Contains("plan", StringComparison.OrdinalIgnoreCase))
+            return "Start with your current course in My Learning. Study one lesson at a time, write a three-point summary, then use its quiz to identify what to review. Keep sessions short and consistent.";
+        if (question.Contains("quiz", StringComparison.OrdinalIgnoreCase))
+            return "Review the lesson objectives, explain each topic without notes, and revisit anything you cannot explain clearly. Then take the quiz and use the feedback for a focused second pass.";
+        return "Break the topic into: what it is, why it matters, and one practical example. Check the related lesson in My Learning, then ask a more specific follow-up about the part that is unclear.";
+    }
+
+    private sealed record TutorMessage(string Role, string Text);
+}

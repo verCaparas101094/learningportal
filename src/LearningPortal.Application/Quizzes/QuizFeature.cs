@@ -24,11 +24,14 @@ public sealed record AddQuizQuestionCommand(Guid QuizId, SaveQuizQuestionRequest
     : ICommand<Result<QuizAdministrationResponse>>;
 public sealed record UpdateQuizQuestionCommand(Guid QuizId, Guid QuestionId, SaveQuizQuestionRequest Request)
     : ICommand<Result<QuizAdministrationResponse>>;
+public sealed record DeleteQuizCommand(Guid QuizId) : ICommand<Result<bool>>;
+public sealed record DeleteQuizQuestionCommand(Guid QuizId, Guid QuestionId) : ICommand<Result<bool>>;
 public sealed record StartQuizAttempt(Guid QuizId) : ICommand<Result<StartQuizAttemptResponse>>;
 public sealed record ResumeQuizAttempt(Guid AttemptId) : IQuery<Result<QuizAttemptResponse>>;
 public sealed record SubmitQuizAttempt(Guid AttemptId, SubmitQuizAttemptRequest Request)
     : ICommand<Result<QuizAttemptResponse>>;
 public sealed record GetQuiz(Guid QuizId) : IQuery<Result<QuizResponse>>;
+public sealed record GetCourseLearnerQuizzes(Guid CourseId) : IQuery<Result<IReadOnlyList<QuizResponse>>>;
 public sealed record GetQuizAttempt(Guid AttemptId) : IQuery<Result<QuizAttemptResponse>>;
 public sealed record GetMyAttempts(Guid QuizId) : IQuery<Result<IReadOnlyList<QuizAttemptResponse>>>;
 public sealed record GetQuizAdministration(Guid QuizId) : IQuery<Result<QuizAdministrationResponse>>;
@@ -158,6 +161,8 @@ public sealed class QuizAdministrationHandler(
       ICommandHandler<ArchiveQuizCommand, Result<QuizAdministrationResponse>>,
       ICommandHandler<AddQuizQuestionCommand, Result<QuizAdministrationResponse>>,
       ICommandHandler<UpdateQuizQuestionCommand, Result<QuizAdministrationResponse>>,
+      ICommandHandler<DeleteQuizCommand, Result<bool>>,
+      ICommandHandler<DeleteQuizQuestionCommand, Result<bool>>,
       IQueryHandler<GetQuizAdministration, Result<QuizAdministrationResponse>>,
       IQueryHandler<GetCourseQuizAdministration, Result<IReadOnlyList<QuizAdministrationResponse>>>
 {
@@ -203,6 +208,34 @@ public sealed class QuizAdministrationHandler(
     public Task<Result<QuizAdministrationResponse>> HandleAsync(ArchiveQuizCommand command, CancellationToken ct = default) =>
         TransitionAsync(command.QuizId, quiz => quiz.TryArchive(), "archived", ct);
 
+    public async Task<Result<bool>> HandleAsync(DeleteQuizCommand command, CancellationToken ct = default)
+    {
+        var quiz = await quizzes.GetGraphAsync(command.QuizId, ct);
+        if (quiz is null) return Result<bool>.Failure(Errors.Common.NotFound("Quiz", command.QuizId));
+        var error = Authorize(await courses.GetByIdReadOnlyAsync(quiz.CourseId, ct), quiz.CourseId);
+        if (error is not null) return Result<bool>.Failure(error);
+        if (quiz.Status != QuizStatus.Draft)
+            return Result<bool>.Failure(new Error("Quiz.InvalidState", "Only draft quizzes can be deleted.", ErrorType.Conflict));
+        quizzes.Remove(quiz);
+        await unit.SaveChangesAsync(ct);
+        return Result<bool>.Success(true);
+    }
+
+    public async Task<Result<bool>> HandleAsync(DeleteQuizQuestionCommand command, CancellationToken ct = default)
+    {
+        var quiz = await quizzes.GetGraphAsync(command.QuizId, ct);
+        if (quiz is null) return Result<bool>.Failure(Errors.Common.NotFound("Quiz", command.QuizId));
+        var error = Authorize(await courses.GetByIdReadOnlyAsync(quiz.CourseId, ct), quiz.CourseId);
+        if (error is not null) return Result<bool>.Failure(error);
+        var question = quiz.Questions.SingleOrDefault(x => x.Id == command.QuestionId);
+        if (question is null) return Result<bool>.Failure(Errors.Common.NotFound("Quiz question", command.QuestionId));
+        if (!quiz.TryRemoveQuestion(question.Id))
+            return Result<bool>.Failure(new Error("Quiz.InvalidState", "Only draft quiz questions can be deleted.", ErrorType.Conflict));
+        quizzes.RemoveQuestion(question);
+        await unit.SaveChangesAsync(ct);
+        return Result<bool>.Success(true);
+    }
+
     public async Task<Result<QuizAdministrationResponse>> HandleAsync(AddQuizQuestionCommand command, CancellationToken ct = default)
     {
         var quiz = await quizzes.GetGraphAsync(command.QuizId, ct);
@@ -221,6 +254,7 @@ public sealed class QuizAdministrationHandler(
         }
         if (!question.HasValidAnswers(question.AnswerChoices) || !quiz.TryAddQuestion(question))
             return Failure("Quiz.InvalidQuestion", "The question is invalid or its order is already used.");
+        await quizzes.AddQuestionAsync(question, ct);
         await unit.SaveChangesAsync(ct);
         return Result<QuizAdministrationResponse>.Success(QuizMappings.ToAdministration(quiz));
     }
@@ -332,6 +366,7 @@ public sealed class QuizAttemptHandler(
     ICourseRepository courses,
     ILessonRepository lessons,
     ILessonProgressRepository progress,
+    IRoadmapRepository roadmaps,
     IUnitOfWork unit,
     ICurrentUserService user,
     ISystemClock clock,
@@ -340,6 +375,7 @@ public sealed class QuizAttemptHandler(
       ICommandHandler<SubmitQuizAttempt, Result<QuizAttemptResponse>>,
       IQueryHandler<ResumeQuizAttempt, Result<QuizAttemptResponse>>,
       IQueryHandler<GetQuiz, Result<QuizResponse>>,
+      IQueryHandler<GetCourseLearnerQuizzes, Result<IReadOnlyList<QuizResponse>>>,
       IQueryHandler<GetQuizAttempt, Result<QuizAttemptResponse>>,
       IQueryHandler<GetMyAttempts, Result<IReadOnlyList<QuizAttemptResponse>>>
 {
@@ -399,6 +435,29 @@ public sealed class QuizAttemptHandler(
                 attempt, quiz, eligibility, eligibilityOptions.QualificationThreshold, clock.UtcNow, ct);
         }
         await unit.SaveChangesAsync(ct);
+        if (enrollment?.Status == EnrollmentStatus.Completed)
+        {
+            var completedCourse = await courses.GetByIdReadOnlyAsync(enrollment.CourseId, ct);
+            if (completedCourse?.SkillId is Guid earnedSkillId
+                && await eligibility.GetAsync(enrollment.StudentId, earnedSkillId, ct) is null)
+            {
+                await eligibility.AddAsync(Domain.Skills.InstructorEligibility.CreateFromCourse(
+                    enrollment.StudentId, earnedSkillId, enrollment.CourseId, clock.UtcNow), ct);
+                await unit.SaveChangesAsync(ct);
+            }
+            var roadmapEnrollments = await roadmaps.GetActiveEnrollmentsContainingCourseAsync(
+                enrollment.StudentId, enrollment.CourseId, ct);
+            foreach (var roadmapEnrollment in roadmapEnrollments)
+            {
+                var roadmap = await roadmaps.GetAsync(roadmapEnrollment.RoadmapId, false, ct);
+                if (roadmap is null) continue;
+                var requiredIds = roadmap.Items.Where(item => item.IsRequired).Select(item => item.CourseId).ToArray();
+                var completedIds = await roadmaps.GetCompletedCourseIdsAsync(enrollment.StudentId, requiredIds, ct);
+                roadmapEnrollment.SynchronizeCompletion(
+                    requiredIds.Length > 0 && requiredIds.All(completedIds.Contains), clock.UtcNow);
+            }
+            if (roadmapEnrollments.Count > 0) await unit.SaveChangesAsync(ct);
+        }
         return Result<QuizAttemptResponse>.Success(QuizMappings.ToAttempt(attempt));
     }
 
@@ -413,6 +472,18 @@ public sealed class QuizAttemptHandler(
         return access.Error is null
             ? Result<QuizResponse>.Success(QuizMappings.ToLearner(access.Value!.Value.Quiz))
             : Result<QuizResponse>.Failure(access.Error);
+    }
+
+    public async Task<Result<IReadOnlyList<QuizResponse>>> HandleAsync(GetCourseLearnerQuizzes query, CancellationToken ct = default)
+    {
+        if (!user.IsAuthenticated || user.UserId is not Guid student)
+            return Result<IReadOnlyList<QuizResponse>>.Failure(Errors.Authentication.Unauthorized());
+        var enrollment = await enrollments.GetByCourseAndStudentAsync(query.CourseId, student, ct);
+        if (enrollment is null || enrollment.Status == EnrollmentStatus.Withdrawn)
+            return Result<IReadOnlyList<QuizResponse>>.Failure(Errors.Authorization.Forbidden());
+        var values = await quizzes.GetByCourseAsync(query.CourseId, ct);
+        return Result<IReadOnlyList<QuizResponse>>.Success(values
+            .Where(x => x.Status == QuizStatus.Published).Select(QuizMappings.ToLearner).ToArray());
     }
 
     public async Task<Result<IReadOnlyList<QuizAttemptResponse>>> HandleAsync(GetMyAttempts query, CancellationToken ct = default)

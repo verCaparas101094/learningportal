@@ -133,6 +133,7 @@
                                     <td data-label="Actions">
                                         <div class="course-actions">
                                             <a class="button" href="@($"/courses/{course.Id:D}/lessons")">Lessons</a>
+                                            <a class="button" href="@($"/courses/{course.Id:D}/quizzes")">Quizzes</a>
                                             @if (IsDraft(course))
                                             {
                                                 <button type="button"
@@ -205,7 +206,7 @@
                 </button>
             </header>
             <CourseForm Course="@_editingCourse"
-                        ShowInstructorId="@(_isAdministrator && _editingCourse is null)"
+                        ShowInstructorId="@_isAdministrator"
                         IsSubmitting="@_isMutating"
                         ErrorMessage="@_formError"
                         SubmitText="@(_editingCourse is null ? "Create course" : "Save changes")"
@@ -473,7 +474,8 @@
                         model.Description,
                         model.Category,
                         NormalizeOptional(model.ThumbnailUrl),
-                        model.RowVersion),
+                        model.RowVersion,
+                        _isAdministrator ? model.InstructorId : null),
                     _lifetimeCancellation.Token);
                 _successMessage = "Course updated successfully.";
             }

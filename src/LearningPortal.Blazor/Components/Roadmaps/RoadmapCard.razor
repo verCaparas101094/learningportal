@@ -1,0 +1,32 @@
+<article class="roadmap-card" data-testid="roadmap-card">
+    <div class="roadmap-card__accent" aria-hidden="true"></div>
+    <div class="roadmap-card__body">
+        <div class="roadmap-card__meta">
+            <StatusBadge Text="@Roadmap.Status" Tone="@StatusTone" />
+            <span>@Roadmap.Difficulty</span>
+        </div>
+        <h2>@Roadmap.Title</h2>
+        <p>@Roadmap.Description</p>
+        <dl>
+            <div><dt>Target role</dt><dd>@Roadmap.TargetRole</dd></div>
+            <div><dt>Structure</dt><dd>@Roadmap.StageCount stages · @Roadmap.CourseCount courses</dd></div>
+            <div><dt>Time</dt><dd>@Roadmap.EstimatedHours.ToString("0.#") hours</dd></div>
+        </dl>
+        @if (!string.IsNullOrWhiteSpace(Roadmap.EnrollmentStatus))
+        {
+            <div class="roadmap-progress">
+                <div><span>Progress</span><strong>@Roadmap.ProgressPercentage%</strong></div>
+                <div class="progress-track" role="progressbar" aria-valuenow="@Roadmap.ProgressPercentage" aria-valuemin="0" aria-valuemax="100">
+                    <span style="@($"width:{Roadmap.ProgressPercentage}%")"></span>
+                </div>
+            </div>
+        }
+        <div class="roadmap-card__actions">@ChildContent</div>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public RoadmapResponse Roadmap { get; set; } = default!;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    private string StatusTone => Roadmap.Status switch { "Published" => "success", "Archived" => "neutral", _ => "warning" };
+}

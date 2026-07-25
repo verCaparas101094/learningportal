@@ -1,0 +1,8 @@
+@page "/admin/roadmaps/{Id:guid}/preview"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+<PageTitle>Roadmap preview | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@ApplicationRoles.Administrator">
+@if(_roadmap is null){<LoadingState Message="Loading preview…" />}else{<PageHeader Eyebrow="Student preview" Title="@_roadmap.Title" Description="@_roadmap.Description"><Actions><a class="button button-secondary" href="@($"/admin/roadmaps/{Id}/edit")">Back to editor</a></Actions></PageHeader><RoadmapTimeline Stages="_roadmap.Stages" ShowCourseLinks="false" />}
+</AuthenticatedContent>
+@code{[Parameter]public Guid Id{get;set;}private RoadmapResponse? _roadmap;protected override async Task OnParametersSetAsync()=>_roadmap=await Api.GetAdminRoadmapAsync(Id);}

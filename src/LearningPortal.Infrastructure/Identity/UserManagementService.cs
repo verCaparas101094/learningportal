@@ -17,6 +17,33 @@ public sealed class UserManagementService(
     : IUserManagementService
 {
     /// <inheritdoc />
+    public async Task<Result<UserResponse>> CreateUserAsync(
+        string email, string displayName, string password, string role,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(displayName)
+            || string.IsNullOrWhiteSpace(password) || !ApplicationRoles.IsValid(role))
+            return Result<UserResponse>.Failure(Errors.Validation.Failed("Email, display name, password, and a valid role are required."));
+        if (await userManager.FindByEmailAsync(email.Trim()) is not null)
+            return Result<UserResponse>.Failure(Errors.Common.Duplicate("User"));
+        var user = new ApplicationUser
+        {
+            Id = Guid.CreateVersion7(), UserName = email.Trim(), Email = email.Trim(),
+            DisplayName = displayName.Trim(), EmailConfirmed = true, IsEnabled = true
+        };
+        var created = await userManager.CreateAsync(user, password);
+        if (!created.Succeeded)
+            return Result<UserResponse>.Failure(Errors.Validation.Failed(string.Join(" ", created.Errors.Select(x => x.Description))));
+        var assigned = await userManager.AddToRoleAsync(user, role);
+        if (!assigned.Succeeded)
+        {
+            await userManager.DeleteAsync(user);
+            return Result<UserResponse>.Failure(Errors.UserManagement.RoleAssignmentFailed());
+        }
+        return Result<UserResponse>.Success(await CreateResponseAsync(user));
+    }
+
+    /// <inheritdoc />
     public async Task<Result<PagedUsersResponse>> GetUsersAsync(
         string? search,
         int pageNumber,

@@ -1,4 +1,5 @@
 @using LearningPortal.Blazor.Models
+@inject LearningPortalApiClient ApiClient
 
 <EditForm Model="_model"
           FormName="@FormName"
@@ -25,8 +26,11 @@
         </label>
 
         <label>
-            <span>Category</span>
-            <InputText @bind-Value="_model.Category" autocomplete="off" />
+            <span>Primary skill</span>
+            <InputSelect @bind-Value="_model.Category">
+                <option value="">Select skill</option>
+                @foreach (var skill in _skills) { <option value="@skill.Name">@skill.Name</option> }
+            </InputSelect>
             <ValidationMessage For="() => _model.Category" />
         </label>
 
@@ -39,8 +43,14 @@
         @if (ShowInstructorId)
         {
             <label class="full-width">
-                <span>Instructor ID</span>
-                <InputText @bind-Value="_instructorId" autocomplete="off" />
+                <span>Instructor</span>
+                <InputSelect @bind-Value="_instructorId">
+                    <option value="">Select instructor</option>
+                    @foreach (var instructor in _instructors)
+                    {
+                        <option value="@instructor.Id">@instructor.DisplayName (@instructor.Email)</option>
+                    }
+                </InputSelect>
                 @if (!string.IsNullOrWhiteSpace(_instructorError))
                 {
                     <span class="field-error">@_instructorError</span>
@@ -74,6 +84,21 @@
     private string _instructorId = string.Empty;
     private string? _instructorError;
     private Guid? _loadedCourseId;
+    private IReadOnlyCollection<UserResponse> _instructors = [];
+    private IReadOnlyCollection<SkillResponse> _skills = [];
+
+    /// <inheritdoc />
+    protected override async Task OnInitializedAsync()
+    {
+        _skills = await ApiClient.GetSkillsAsync();
+        if (ShowInstructorId)
+        {
+            var users = await ApiClient.GetUsersAsync(new() { PageNumber = 1, PageSize = 100 });
+            _instructors = users.Items
+                .Where(user => user.IsEnabled && user.Roles.Contains(ApplicationRoles.Instructor))
+                .ToArray();
+        }
+    }
 
     /// <summary>Gets or sets the course being edited.</summary>
     [Parameter]
@@ -127,7 +152,7 @@
             if (!Guid.TryParse(_instructorId, out var instructorId)
                 || instructorId == Guid.Empty)
             {
-                _instructorError = "A valid Instructor ID is required.";
+                _instructorError = "Select an instructor.";
                 return Task.CompletedTask;
             }
 

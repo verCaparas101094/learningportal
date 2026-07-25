@@ -1,98 +1,36 @@
 @page "/"
 @page "/dashboard"
 @rendermode InteractiveServer
+@inject LearningPortalApiClient Api
 
 <PageTitle>Dashboard | Learning Portal</PageTitle>
-
 <AuthenticatedContent>
-<PageHeader Eyebrow="Learning workspace"
-            Title="Welcome back, Alex"
-            Description="Continue your learning journey and keep your goals moving forward." />
-
-<AppCard AdditionalClass="continue-card">
-    <div class="continue-art" aria-hidden="true">
-        <span>UX</span>
-    </div>
-    <div class="continue-copy">
-        <StatusBadge Text="In progress" Tone="primary" />
-        <p class="continue-eyebrow">Continue learning</p>
-        <h2>Product Design Fundamentals</h2>
-        <p>Module 6 of 10 · Designing accessible user flows</p>
-        <div class="progress-row">
-            <div class="progress-track" aria-label="Course progress: 64 percent">
-                <span style="width: 64%"></span>
-            </div>
-            <strong>64%</strong>
-        </div>
-        <a class="button button-primary" href="/my-courses">Resume course <span aria-hidden="true">→</span></a>
-    </div>
-</AppCard>
-
-<section class="dashboard-section" aria-labelledby="overview-heading">
-    <div class="section-heading">
-        <div>
-            <h2 id="overview-heading">Your overview</h2>
-            <p>A quick look at your current learning activity.</p>
-        </div>
-    </div>
-    <div class="stat-grid">
-        <StatCard Icon="▤" Label="Courses in progress" Value="5" Detail="2 due this week" />
-        <StatCard Icon="✓" Label="Courses completed" Value="18" Detail="+3 this quarter" />
-        <StatCard Icon="◇" Label="Certificates earned" Value="12" Detail="Latest: UX Foundations" />
-        <StatCard Icon="☆" Label="Learning streak" Value="14 days" Detail="Personal best" />
-    </div>
-</section>
-
-<section class="dashboard-section" aria-labelledby="courses-heading">
-    <div class="section-heading">
-        <div>
-            <h2 id="courses-heading">Explore courses</h2>
-            <p>Recommended learning based on your interests.</p>
-        </div>
-        <a href="/my-courses">View all courses <span aria-hidden="true">→</span></a>
-    </div>
-
-    <div class="course-grid">
-        @foreach (var course in Courses)
-        {
-            <AppCard AdditionalClass="course-card">
-                <div class="course-cover @course.CoverClass">
-                    <span>@course.Abbreviation</span>
-                    <StatusBadge Text="@course.Level" />
-                </div>
-                <div class="course-body">
-                    <p class="course-category">@course.Category</p>
-                    <h3>@course.Title</h3>
-                    <p class="course-meta">@course.Modules modules · @course.Duration</p>
-                    <div class="course-progress">
-                        <div class="progress-track" aria-label="@($"{course.Progress} percent complete")">
-                            <span style="@($"width: {course.Progress}%")"></span>
-                        </div>
-                        <small>@course.Progress%</small>
-                    </div>
-                </div>
-            </AppCard>
-        }
-    </div>
-</section>
+<AuthorizeView>
+<Authorized Context="context">
+<PageHeader Eyebrow="Learning workspace" Title="@($"Welcome back, {DisplayName(context.User)}")"
+ Description="Continue learning, explore structured roadmaps, or manage the platform from one focused workspace." />
+@if(_loadError is not null){<div class="dashboard-error" role="alert">@_loadError</div>}
+<AuthorizeView Roles="@ApplicationRoles.Student" Context="studentContext">
+ <section class="welcome-hero">
+ <div><span class="hero-label">Your learning, connected</span><h2>Keep building momentum</h2><p>Resume enrolled courses or follow a role-based roadmap. Your roadmap progress updates from real course completion.</p><div class="hero-actions"><a class="button button-primary" href="/my-learning">Continue learning</a><a class="button button-secondary" href="/my-roadmaps">My roadmaps</a></div></div>
+  <div class="hero-visual" aria-hidden="true"><AppIcon Name="roadmap"/></div>
+ </section>
+ @if(_loading){<LoadingState Message="Loading your learning overview…" />}
+ else{<section class="dashboard-section"><div class="section-heading"><div><h2>Your progress</h2><p>Live totals from your learning records.</p></div></div><div class="stat-grid"><StatCard Icon="C" Label="Enrolled courses" Value="@_studentCourses.ToString()" Detail="Current enrolments" /><StatCard Icon="✓" Label="Completed courses" Value="@_completedCourses.ToString()" Detail="Completed course records" /><StatCard Icon="R" Label="Active roadmaps" Value="@_activeRoadmaps.ToString()" Detail="Structured paths in progress" /><StatCard Icon="✓" Label="Completed roadmaps" Value="@_completedRoadmaps.ToString()" Detail="All required courses complete" /></div></section>}
+ <section class="dashboard-section"><div class="section-heading"><div><h2>Learning destinations</h2><p>Choose where you want to go next.</p></div></div><div class="destination-grid"><a href="/catalog"><AppIcon Name="course"/><strong>Course catalogue</strong><span>Discover published courses</span></a><a href="/roadmaps"><AppIcon Name="roadmap"/><strong>Learning roadmaps</strong><span>Explore structured paths</span></a><a href="/my-learning"><AppIcon Name="course"/><strong>My learning</strong><span>Resume enrolled courses</span></a></div></section>
+</AuthorizeView>
+<AuthorizeView Roles="@ApplicationRoles.Administrator" Context="adminContext">
+ <section class="welcome-hero admin"><div><span class="hero-label">Administrator workspace</span><h2>Shape the learning experience</h2><p>Manage users, course content, assessments, instructor eligibility, and role-based learning roadmaps.</p><div class="hero-actions"><a class="button button-primary" href="/admin/roadmaps/create">Create roadmap</a><a class="button button-secondary" href="/courses">Manage courses</a></div></div><div class="hero-visual" aria-hidden="true"><AppIcon Name="users"/></div></section>
+ @if(_loading){<LoadingState Message="Loading platform overview…" />}
+ else{<section class="dashboard-section"><div class="section-heading"><div><h2>Platform overview</h2><p>Live totals from users, courses, and roadmaps.</p></div></div><div class="stat-grid"><StatCard Icon="U" Label="Total users" Value="@_totalUsers.ToString()" Detail="Registered accounts" /><StatCard Icon="C" Label="Courses" Value="@_totalCourses.ToString()" Detail="@($"{_publishedCourses} published")" /><StatCard Icon="R" Label="Roadmaps" Value="@_totalRoadmaps.ToString()" Detail="@($"{_publishedRoadmaps} published")" /><StatCard Icon="E" Label="Roadmap enrolments" Value="@_roadmapEnrolments.ToString()" Detail="Across all roadmaps" /></div></section>}
+ <section class="dashboard-section"><div class="section-heading"><div><h2>Quick actions</h2><p>Only working administration destinations are shown.</p></div></div><div class="destination-grid"><a href="/users"><AppIcon Name="users"/><strong>Manage users</strong><span>Roles and account status</span></a><a href="/courses"><AppIcon Name="course"/><strong>Course management</strong><span>Content and publishing</span></a><a href="/admin/roadmaps"><AppIcon Name="roadmap"/><strong>Roadmaps</strong><span>Build structured learning paths</span></a><a href="/admin/instructor-eligibility"><AppIcon Name="quiz"/><strong>Instructor eligibility</strong><span>Review qualification state</span></a></div></section>
+</AuthorizeView>
+</Authorized>
+</AuthorizeView>
 </AuthenticatedContent>
-
-@code {
-    private static readonly CourseSample[] Courses =
-    [
-        new("LD", "Leadership", "Leading High-Performing Teams", "Intermediate", 8, "4h 20m", 72, "cover-blue"),
-        new("DA", "Data", "Data Literacy for Everyone", "Beginner", 10, "5h 15m", 35, "cover-violet"),
-        new("CS", "Security", "Cybersecurity Essentials", "Required", 6, "2h 40m", 88, "cover-teal"),
-        new("CM", "Communication", "Presenting with Confidence", "Popular", 7, "3h 10m", 20, "cover-orange")
-    ];
-
-    private sealed record CourseSample(
-        string Abbreviation,
-        string Category,
-        string Title,
-        string Level,
-        int Modules,
-        string Duration,
-        int Progress,
-        string CoverClass);
+@code{
+ [CascadingParameter]private Task<AuthenticationState> AuthenticationStateTask{get;set;}=default!;
+ private bool _loading=true;private string? _loadError;private int _totalUsers,_totalCourses,_publishedCourses,_totalRoadmaps,_publishedRoadmaps,_roadmapEnrolments,_studentCourses,_completedCourses,_activeRoadmaps,_completedRoadmaps;
+ protected override async Task OnInitializedAsync(){var state=await AuthenticationStateTask;try{if(state.User.IsInRole(ApplicationRoles.Administrator)){var usersTask=Api.GetUsersAsync(new(){PageNumber=1,PageSize=1});var coursesTask=Api.GetCoursesAsync(new(){PageNumber=1,PageSize=1});var publishedTask=Api.GetCoursesAsync(new(){Status="Published",PageNumber=1,PageSize=1});var roadmapsTask=Api.GetAdminRoadmapsAsync();await Task.WhenAll(usersTask,coursesTask,publishedTask,roadmapsTask);_totalUsers=usersTask.Result.TotalCount;_totalCourses=coursesTask.Result.TotalCount;_publishedCourses=publishedTask.Result.TotalCount;_totalRoadmaps=roadmapsTask.Result.Count;_publishedRoadmaps=roadmapsTask.Result.Count(x=>x.Status=="Published");_roadmapEnrolments=roadmapsTask.Result.Sum(x=>x.EnrollmentCount);}else if(state.User.IsInRole(ApplicationRoles.Student)){var coursesTask=Api.GetMyEnrollmentsAsync(new(null,null,1,100));var roadmapsTask=Api.GetMyRoadmapsAsync();await Task.WhenAll(coursesTask,roadmapsTask);_studentCourses=coursesTask.Result.TotalCount;_completedCourses=coursesTask.Result.Items.Count(x=>x.Status=="Completed");_activeRoadmaps=roadmapsTask.Result.Count(x=>x.EnrollmentStatus=="Active");_completedRoadmaps=roadmapsTask.Result.Count(x=>x.EnrollmentStatus=="Completed");}}catch(Exception ex)when(ex is ApiProblemException or HttpRequestException or InvalidOperationException){_loadError="Live dashboard totals are temporarily unavailable. Core navigation remains available.";}finally{_loading=false;}}
+ private static string DisplayName(ClaimsPrincipal user)=>user.FindFirstValue(ApplicationClaimTypes.DisplayName)??user.Identity?.Name??"learner";
 }

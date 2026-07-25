@@ -8,6 +8,11 @@ namespace LearningPortal.Application.Abstractions.Identity;
 /// </summary>
 public interface IUserManagementService
 {
+    /// <summary>Creates an enabled, email-confirmed user with one application role.</summary>
+    Task<Result<UserResponse>> CreateUserAsync(
+        string email, string displayName, string password, string role,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult(Result<UserResponse>.Failure(Errors.UserManagement.UpdateFailed()));
     /// <summary>Returns one filtered and paginated user page.</summary>
     Task<Result<PagedUsersResponse>> GetUsersAsync(
         string? search,

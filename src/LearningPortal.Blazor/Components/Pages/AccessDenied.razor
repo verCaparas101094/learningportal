@@ -9,7 +9,9 @@
         <p class="eyebrow">Access restricted</p>
         <h1>@Heading</h1>
         <p>@Message</p>
-        <a class="button button-primary" href="/">Return to dashboard</a>
+        <a class="button button-primary" href="@(IsUnauthenticated ? "/login" : "/")">
+            @(IsUnauthenticated ? "Sign in" : "Return to dashboard")
+        </a>
     </AppCard>
 </div>
 

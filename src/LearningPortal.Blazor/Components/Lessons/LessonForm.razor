@@ -2,8 +2,8 @@
 @inject IJSRuntime JavaScript
 <EditForm Model="Model" OnValidSubmit="OnSubmit">
     <DataAnnotationsValidator />
-    <label>Title <InputText @bind-Value="Model.Title" /><ValidationMessage For="() => Model.Title" /></label>
-    <label>Description <InputTextArea @bind-Value="Model.Description" /></label>
+    <label>Title <small>Shown in the course outline.</small><InputText @bind-Value="Model.Title" /><ValidationMessage For="() => Model.Title" /></label>
+    <label>Description <small>Briefly explain what the learner will achieve.</small><InputTextArea @bind-Value="Model.Description" /></label>
     <label>Lesson type
         <select value="@Model.LessonType" @onchange="ChangeTypeAsync">
             <option>Article</option><option>Video</option><option>Pdf</option><option>ExternalLink</option>
@@ -25,9 +25,9 @@
             <ValidationMessage For="() => Model.ExternalUrl" />
         </label>
     }
-    <button class="button" type="button" @onclick="OnPreview">Preview</button>
-    <button class="button button-primary" type="submit">Save lesson</button>
+    <div class="form-actions"><button class="button" type="button" @onclick="OnPreview">Preview</button>
     <button class="button" type="button" @onclick="OnCancel">Cancel</button>
+    <button class="button button-primary" type="submit">Save lesson</button></div>
 </EditForm>
 @code {
     [Parameter, EditorRequired] public LessonFormModel Model { get; set; } = default!;

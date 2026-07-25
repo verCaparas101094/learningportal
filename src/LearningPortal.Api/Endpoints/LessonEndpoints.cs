@@ -31,7 +31,7 @@ public static class LessonEndpoints
     }
     private static async Task<IResult> GetByCourseAsync(Guid courseId, [AsParameters] GetLessonsRequest r,
         IQueryHandler<GetLessonsByCourseQuery, Result<PagedLessonsResponse>> h, CancellationToken ct) =>
-        (await h.HandleAsync(new(courseId, r.Search, r.PageNumber, r.PageSize), ct)).ToHttpResult();
+        (await h.HandleAsync(new(courseId, r.Search, r.PageNumber ?? 1, r.PageSize ?? 10), ct)).ToHttpResult();
     private static async Task<IResult> GetAsync(Guid lessonId,
         IQueryHandler<GetLessonByIdQuery, Result<LessonResponse>> h, CancellationToken ct) =>
         (await h.HandleAsync(new(lessonId), ct)).ToHttpResult();

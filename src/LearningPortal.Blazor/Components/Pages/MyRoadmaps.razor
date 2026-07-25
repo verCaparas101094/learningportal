@@ -1,0 +1,11 @@
+@page "/my-roadmaps"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+<PageTitle>My Roadmaps | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="@StudentRoles">
+<PageHeader Eyebrow="My learning" Title="My Roadmaps" Description="Track progress across your structured learning paths." />
+@if(_loading){<LoadingState Message="Loading your roadmaps…" />}
+else if(_roadmaps.Count==0){<EmptyState Icon="R" Title="No roadmap enrolments" Description="Explore published roadmaps and enrol in a path that matches your goals."><Action><a class="button button-primary" href="/roadmaps">Explore roadmaps</a></Action></EmptyState>}
+else{<div class="roadmap-grid">@foreach(var roadmap in _roadmaps){<RoadmapCard Roadmap="roadmap"><a class="button button-primary" href="@($"/my-roadmaps/{roadmap.Id}")">@(roadmap.ProgressPercentage==100?"Review roadmap":"Continue roadmap")</a></RoadmapCard>}</div>}
+</AuthenticatedContent>
+@code{private const string StudentRoles=ApplicationRoles.Student+","+ApplicationRoles.Administrator;private IReadOnlyList<RoadmapResponse> _roadmaps=[];private bool _loading=true;protected override async Task OnInitializedAsync(){try{_roadmaps=await Api.GetMyRoadmapsAsync();}finally{_loading=false;}}}

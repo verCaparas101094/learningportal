@@ -1,0 +1,13 @@
+<svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+@switch(Name){
+case "home":<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10M9 20v-6h6v6"/>break;
+case "users":<circle cx="9" cy="8" r="3"/><path d="M3.5 20c.4-4 2.2-6 5.5-6s5.1 2 5.5 6M16 5.5a3 3 0 0 1 0 5.8M16.5 14c2.4.2 3.7 1.8 4 4.5"/>break;
+case "course":<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/>break;
+case "roadmap":<circle cx="6" cy="5" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M8 5h4a6 6 0 0 1 6 5M16 14a6 6 0 0 1-6 5H8"/>break;
+case "quiz":<circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.2 2.3c-.9.4-.9 1.2-.9 2M12 17h.01"/>break;
+case "menu":<path d="M4 7h16M4 12h16M4 17h16"/>break;
+case "help":<circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.2 2.3c-.9.4-.9 1.2-.9 2M12 17h.01"/>break;
+case "logout":<path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/>break;
+default:<circle cx="12" cy="12" r="8"/>break;}
+</svg>
+@code{[Parameter,EditorRequired]public string Name{get;set;}="";}

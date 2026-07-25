@@ -9,8 +9,8 @@ public sealed class GetUsersRequest
     public string? Search { get; init; }
 
     /// <summary>Gets the one-based page number.</summary>
-    public int PageNumber { get; init; } = 1;
+    public int? PageNumber { get; init; }
 
     /// <summary>Gets the number of users requested per page.</summary>
-    public int PageSize { get; init; } = 20;
+    public int? PageSize { get; init; }
 }

@@ -15,8 +15,7 @@ public sealed class CreateCourseCommandHandler(
     ICurrentUserService currentUser,
     IUserManagementService userManagementService,
     ILogger<CreateCourseCommandHandler> logger,
-    ISkillRepository? skillRepository = null,
-    IInstructorEligibilityRepository? eligibilityRepository = null)
+    ISkillRepository? skillRepository = null)
     : ICommandHandler<CreateCourseCommand, Result<CourseResponse>>
 {
     /// <inheritdoc />
@@ -60,11 +59,6 @@ public sealed class CreateCourseCommandHandler(
                 await skillRepository.AddAsync(skill, cancellationToken);
             }
             course.TrySetSkill(skill.Id);
-            if (eligibilityRepository is not null
-                && !await eligibilityRepository.IsEligibleAsync(instructorId.Value, skill.Id, cancellationToken))
-                return Result<CourseResponse>.Failure(Errors.Common.Failure(
-                    "InstructorEligibility.Required",
-                    "The assigned instructor is not eligible for the course skill."));
         }
 
         await repository.AddAsync(course, cancellationToken);

@@ -12,5 +12,6 @@ public sealed record UpdateCourseCommand(
     string Description,
     string Category,
     string? ThumbnailUrl,
-    string RowVersion)
+    string RowVersion,
+    Guid? InstructorId = null)
     : ICommand<Result<CourseResponse>>;

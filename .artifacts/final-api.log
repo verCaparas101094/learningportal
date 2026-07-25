@@ -1,0 +1,1475 @@
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10401]
+      An 'IServiceProvider' was created for internal use by Entity Framework.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Enrollment' as the properties are already covered by the index {'CourseId', 'StudentId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'EnrollmentId'} was not created on entity type 'LessonProgress' as the properties are already covered by the index {'EnrollmentId', 'LessonId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Lesson' as the properties are already covered by the index {'CourseId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Lesson' as the properties are already covered by the index {'CourseId', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'SkillId'} was not created on entity type 'Quiz' as the properties are already covered by the index {'SkillId', 'IsInstructorAssessment', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuestionId'} was not created on entity type 'QuizAnswerChoice' as the properties are already covered by the index {'QuestionId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizAttempt' as the properties are already covered by the index {'QuizId', 'StudentId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizAttempt' as the properties are already covered by the index {'QuizId', 'StudentId', 'AttemptNumber'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'AttemptId'} was not created on entity type 'QuizAttemptAnswer' as the properties are already covered by the index {'AttemptId', 'QuestionId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizQuestion' as the properties are already covered by the index {'QuizId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapEnrollment' as the properties are already covered by the index {'RoadmapId', 'UserId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'RoadmapEnrollment' as the properties are already covered by the index {'UserId', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapItem' as the properties are already covered by the index {'RoadmapId', 'CourseId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapStageId'} was not created on entity type 'RoadmapItem' as the properties are already covered by the index {'RoadmapStageId', 'Sequence'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapStage' as the properties are already covered by the index {'RoadmapId', 'Sequence'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'SkillId'} was not created on entity type 'InstructorEligibility' as the properties are already covered by the index {'SkillId', 'IsEligible'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'InstructorEligibility' as the properties are already covered by the index {'UserId', 'SkillId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'RefreshToken' as the properties are already covered by the index {'UserId', 'ExpiresAtUtc'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'IdentityUserRole<Guid>' as the properties are already covered by the index {'UserId', 'RoleId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'IdentityUserToken<Guid>' as the properties are already covered by the index {'UserId', 'LoginProvider', 'Name'}.
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<IdentityRole<Guid>>()
+          .FirstOrDefault(r => r.NormalizedName == @normalizedName)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<IdentityRole<Guid>>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<IdentityRole<Guid>>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: IdentityRole<Guid>.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: IdentityRole<Guid>.ConcurrencyStamp (string) Concurrency, 1], [Property: IdentityRole<Guid>.Name (string) MaxLength(256), 2], [Property: IdentityRole<Guid>.NormalizedName (string) Index MaxLength(256), 3] }
+                  SELECT TOP(1) a.Id, a.ConcurrencyStamp, a.Name, a.NormalizedName
+                  FROM AspNetRoles AS a
+                  WHERE a.NormalizedName == @normalizedName) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: IdentityRole<Guid>.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: IdentityRole<Guid>.ConcurrencyStamp (string) Concurrency, 1], [Property: IdentityRole<Guid>.Name (string) MaxLength(256), 2], [Property: IdentityRole<Guid>.NormalizedName (string) Index MaxLength(256), 3] }
+                  SELECT TOP(1) a.Id, a.ConcurrencyStamp, a.Name, a.NormalizedName
+                  FROM AspNetRoles AS a
+                  WHERE a.NormalizedName == @normalizedName, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("ConcurrencyStamp"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(1)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("Name"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(2)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("NormalizedName"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(3)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  IdentityRole<Guid> entity;
+                  entity = 
+                  {
+                      MaterializationContext materializationContext1;
+                      IEntityType entityType1;
+                      IdentityRole<Guid> instance1;
+                      InternalEntityEntry entry1;
+                      bool hasNullKey1;
+                      materializationContext1 = new MaterializationContext(
+                          [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                          queryContext.Context
+                      );
+                      instance1 = default(IdentityRole<Guid>);
+                      entry1 = queryContext.TryGetEntry(
+                          key: [LIFTABLE Constant: Key: IdentityRole<Guid>.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindPrimaryKey()], 
+                          keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                          throwOnNullKey: True, 
+                          hasNullKey: hasNullKey1);
+                      !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                      {
+                          entityType1 = entry1.EntityType;
+                          return instance1 = (IdentityRole<Guid>)entry1.Entity;
+                      } : 
+                      {
+                          ISnapshot shadowSnapshot1;
+                          shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                          entityType1 = [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")];
+                          instance1 = switch (entityType1)
+                          {
+                              case [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")]: 
+                                  {
+                                      return 
+                                      {
+                                          IdentityRole<Guid> instance;
+                                          instance = new IdentityRole<Guid>();
+                                          instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                          instance.<ConcurrencyStamp>k__BackingField = dataReader.IsDBNull(1) ? default(string) : (string)dataReader.GetFieldValue<object>(1);
+                                          instance.<Name>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                          instance.<NormalizedName>k__BackingField = dataReader.IsDBNull(3) ? default(string) : (string)dataReader.GetFieldValue<object>(3);
+                                          (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                              context: materializationContext1.Context, 
+                                              entity: instance, 
+                                              queryTrackingBehavior: TrackAll, 
+                                              structuralType: [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")]) : default(void);
+                                          return instance;
+                                      }}
+                              default: 
+                                  default(IdentityRole<Guid>)
+                          }
+                          ;
+                          entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                              entityType: entityType1, 
+                              entity: instance1, 
+                              snapshot: shadowSnapshot1);
+                          return instance1;
+                      } : default(void);
+                      return instance1;
+                  };
+                  return entity;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (14ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (36ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (3ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+dbug: Microsoft.Extensions.Hosting.Internal.Host[1]
+      Hosting starting
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]
+      User profile is available. Using 'C:\Users\cave\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5181
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Projects\learningportal\src\LearningPortal.Api
+dbug: Microsoft.Extensions.Hosting.Internal.Host[2]
+      Hosting started
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:5181/api/users - - -
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/users/ => GetUsersAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<ApplicationUser>()
+          .AsNoTracking()
+          .Count()'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM AspNetUsers AS a) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT COUNT(*)
+                  FROM AspNetUsers AS a, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<int> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<int>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetInt32(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  int? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+                  return (int)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [AspNetUsers] AS [a]
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<ApplicationUser>()
+          .AsNoTracking()
+          .OrderBy(user => user.Email)
+          .ThenBy(user => user.Id)
+          .Skip(@p)
+          .Take(@p1)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => SingleQueryingEnumerable.Create<ApplicationUser>(
+          relationalQueryContext: (RelationalQueryContext)queryContext, 
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: ApplicationUser.AccessFailedCount (int) Required, 1], [Property: ApplicationUser.ConcurrencyStamp (string) Concurrency, 2], [Property: ApplicationUser.DisplayName (string) Required, 3], [Property: ApplicationUser.Email (string) MaxLength(256), 4], [Property: ApplicationUser.EmailConfirmed (bool) Required, 5], [Property: ApplicationUser.IsEnabled (bool) Required Sentinel:True ValueGenerated.OnAdd, 6], [Property: ApplicationUser.LockoutEnabled (bool) Required, 7], [Property: ApplicationUser.LockoutEnd (DateTimeOffset?), 8], [Property: ApplicationUser.NormalizedEmail (string) Index MaxLength(256), 9], [Property: ApplicationUser.NormalizedUserName (string) Index MaxLength(256), 10], [Property: ApplicationUser.PasswordHash (string), 11], [Property: ApplicationUser.PhoneNumber (string), 12], [Property: ApplicationUser.PhoneNumberConfirmed (bool) Required, 13], [Property: ApplicationUser.SecurityStamp (string), 14], [Property: ApplicationUser.TwoFactorEnabled (bool) Required, 15], [Property: ApplicationUser.UserName (string) MaxLength(256), 16] }
+              SELECT a.Id, a.AccessFailedCount, a.ConcurrencyStamp, a.DisplayName, a.Email, a.EmailConfirmed, a.IsEnabled, a.LockoutEnabled, a.LockoutEnd, a.NormalizedEmail, a.NormalizedUserName, a.PasswordHash, a.PhoneNumber, a.PhoneNumberConfirmed, a.SecurityStamp, a.TwoFactorEnabled, a.UserName
+              FROM AspNetUsers AS a
+              ORDER BY a.Email ASC, a.Id ASC
+              OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache, 
+              c.RelationalDependencies.QuerySqlGeneratorFactory, 
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+              Projection Mapping:
+                  EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: ApplicationUser.AccessFailedCount (int) Required, 1], [Property: ApplicationUser.ConcurrencyStamp (string) Concurrency, 2], [Property: ApplicationUser.DisplayName (string) Required, 3], [Property: ApplicationUser.Email (string) MaxLength(256), 4], [Property: ApplicationUser.EmailConfirmed (bool) Required, 5], [Property: ApplicationUser.IsEnabled (bool) Required Sentinel:True ValueGenerated.OnAdd, 6], [Property: ApplicationUser.LockoutEnabled (bool) Required, 7], [Property: ApplicationUser.LockoutEnd (DateTimeOffset?), 8], [Property: ApplicationUser.NormalizedEmail (string) Index MaxLength(256), 9], [Property: ApplicationUser.NormalizedUserName (string) Index MaxLength(256), 10], [Property: ApplicationUser.PasswordHash (string), 11], [Property: ApplicationUser.PhoneNumber (string), 12], [Property: ApplicationUser.PhoneNumberConfirmed (bool) Required, 13], [Property: ApplicationUser.SecurityStamp (string), 14], [Property: ApplicationUser.TwoFactorEnabled (bool) Required, 15], [Property: ApplicationUser.UserName (string) MaxLength(256), 16] }
+              SELECT a.Id, a.AccessFailedCount, a.ConcurrencyStamp, a.DisplayName, a.Email, a.EmailConfirmed, a.IsEnabled, a.LockoutEnabled, a.LockoutEnd, a.NormalizedEmail, a.NormalizedUserName, a.PasswordHash, a.PhoneNumber, a.PhoneNumberConfirmed, a.SecurityStamp, a.TwoFactorEnabled, a.UserName
+              FROM AspNetUsers AS a
+              ORDER BY a.Email ASC, a.Id ASC
+              OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+              False, 
+              MultipleParameters
+          )].GetRelationalCommandTemplate(parameters), 
+          readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<int>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<DateTimeOffset>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+          { 
+              new ReaderColumn<Guid>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("Id"), 
+                  (dataReader, indexMap) => dataReader.GetGuid(0)
+              ), 
+              new ReaderColumn<int>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("AccessFailedCount"), 
+                  (dataReader, indexMap) => dataReader.GetInt32(1)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("ConcurrencyStamp"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(2)
+              ), 
+              new ReaderColumn<object>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("DisplayName"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(3)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("Email"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(4)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("EmailConfirmed"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(5)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("IsEnabled"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(6)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("LockoutEnabled"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(7)
+              ), 
+              new ReaderColumn<DateTimeOffset>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("LockoutEnd"), 
+                  (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(8)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("NormalizedEmail"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(9)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("NormalizedUserName"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(10)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PasswordHash"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(11)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PhoneNumber"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(12)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PhoneNumberConfirmed"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(13)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("SecurityStamp"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(14)
+              ), 
+              new ReaderColumn<bool>(
+                  False, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("TwoFactorEnabled"), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(15)
+              ), 
+              new ReaderColumn<object>(
+                  True, 
+                  null, 
+                  namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("UserName"), 
+                  (dataReader, indexMap) => (object)dataReader.GetString(16)
+              ) 
+          }], 
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+          {
+              ApplicationUser entity;
+              entity = 
+              {
+                  MaterializationContext materializationContext1;
+                  IEntityType entityType1;
+                  ApplicationUser instance1;
+                  materializationContext1 = new MaterializationContext(
+                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                      queryContext.Context
+                  );
+                  instance1 = default(ApplicationUser);
+                  (object)dataReader.GetGuid(0) != null ? 
+                  {
+                      ISnapshot shadowSnapshot1;
+                      shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                      entityType1 = [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")];
+                      instance1 = switch (entityType1)
+                      {
+                          case [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")]: 
+                              {
+                                  return 
+                                  {
+                                      ApplicationUser instance;
+                                      instance = new ApplicationUser();
+                                      instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                      instance.<AccessFailedCount>k__BackingField = dataReader.GetInt32(1);
+                                      instance.<ConcurrencyStamp>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                      instance.<DisplayName>k__BackingField = (string)dataReader.GetFieldValue<object>(3);
+                                      instance.<Email>k__BackingField = dataReader.IsDBNull(4) ? default(string) : (string)dataReader.GetFieldValue<object>(4);
+                                      instance.<EmailConfirmed>k__BackingField = dataReader.GetBoolean(5);
+                                      instance.<IsEnabled>k__BackingField = dataReader.GetBoolean(6);
+                                      instance.<LockoutEnabled>k__BackingField = dataReader.GetBoolean(7);
+                                      instance.<LockoutEnd>k__BackingField = dataReader.IsDBNull(8) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(8);
+                                      instance.<NormalizedEmail>k__BackingField = dataReader.IsDBNull(9) ? default(string) : (string)dataReader.GetFieldValue<object>(9);
+                                      instance.<NormalizedUserName>k__BackingField = dataReader.IsDBNull(10) ? default(string) : (string)dataReader.GetFieldValue<object>(10);
+                                      instance.<PasswordHash>k__BackingField = dataReader.IsDBNull(11) ? default(string) : (string)dataReader.GetFieldValue<object>(11);
+                                      instance.<PhoneNumber>k__BackingField = dataReader.IsDBNull(12) ? default(string) : (string)dataReader.GetFieldValue<object>(12);
+                                      instance.<PhoneNumberConfirmed>k__BackingField = dataReader.GetBoolean(13);
+                                      instance.<SecurityStamp>k__BackingField = dataReader.IsDBNull(14) ? default(string) : (string)dataReader.GetFieldValue<object>(14);
+                                      instance.<TwoFactorEnabled>k__BackingField = dataReader.GetBoolean(15);
+                                      instance.<UserName>k__BackingField = dataReader.IsDBNull(16) ? default(string) : (string)dataReader.GetFieldValue<object>(16);
+                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                          context: materializationContext1.Context, 
+                                          entity: instance, 
+                                          queryTrackingBehavior: NoTracking, 
+                                          structuralType: [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")]) : default(void);
+                                      return instance;
+                                  }}
+                          default: 
+                              default(ApplicationUser)
+                      }
+                      ;
+                      return instance1;
+                  } : 
+                  {
+                      object[] keyValues1;
+                      keyValues1 = new object[]{ (object)dataReader.GetGuid(0) };
+                      return ShapedQueryCompilingExpressionVisitor.CreateNullKeyValueInNoTrackingQuery(
+                          entityType: [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")], 
+                          properties: [LIFTABLE Constant: List<RuntimeProperty> { Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd } | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindPrimaryKey().Properties], 
+                          keyValues: keyValues1);
+                  };
+                  return instance1;
+              };
+              return entity;
+          }, 
+          contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+          standAloneStateManager: False, 
+          detailedErrorsEnabled: False, 
+          threadSafetyChecksEnabled: True)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[DisplayName], [a].[Email], [a].[EmailConfirmed], [a].[IsEnabled], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      ORDER BY [a].[Email], [a].[Id]
+      OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<IdentityUserRole<Guid>>()
+          .Join(
+              inner: DbSet<IdentityRole<Guid>>(), 
+              outerKeySelector: userRole => userRole.RoleId, 
+              innerKeySelector: role => role.Id, 
+              resultSelector: (userRole, role) => new { 
+                  userRole = userRole, 
+                  role = role
+               })
+          .Where(<>h__TransparentIdentifier0 => <>h__TransparentIdentifier0.userRole.UserId.Equals(@userId))
+          .Select(<>h__TransparentIdentifier0 => <>h__TransparentIdentifier0.role.Name)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => SingleQueryingEnumerable.Create<string>(
+          relationalQueryContext: (RelationalQueryContext)queryContext, 
+          relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+              Projection Mapping:
+                  EmptyProjectionMember -> 0
+              SELECT a0.Name
+              FROM AspNetUserRoles AS a
+              INNER JOIN AspNetRoles AS a0 ON a.RoleId == a0.Id
+              WHERE a.UserId == @userId) | Resolver: c => new RelationalCommandCache(
+              c.Dependencies.MemoryCache, 
+              c.RelationalDependencies.QuerySqlGeneratorFactory, 
+              c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+              Projection Mapping:
+                  EmptyProjectionMember -> 0
+              SELECT a0.Name
+              FROM AspNetUserRoles AS a
+              INNER JOIN AspNetRoles AS a0 ON a.RoleId == a0.Id
+              WHERE a.UserId == @userId, 
+              False, 
+              MultipleParameters
+          )].GetRelationalCommandTemplate(parameters), 
+          readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<object>(
+              True, 
+              null, 
+              default(IPropertyBase), 
+              (dataReader, indexMap) => (object)dataReader.GetString(0)
+          ) }], 
+          shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+          {
+              string value1;
+              value1 = dataReader.IsDBNull(0) ? default(string) : (string)dataReader.GetFieldValue<object>(0);
+              return value1;
+          }, 
+          contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+          standAloneStateManager: False, 
+          detailedErrorsEnabled: False, 
+          threadSafetyChecksEnabled: True)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'PagedUsersResponse' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/users/ => GetUsersAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:5181/api/users - 200 - application/json;+charset=utf-8 491.9058ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://127.0.0.1:5181/api/courses - application/json 241
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/courses/ => CreateCourseAsync'
+info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[1]
+      Setting HTTP status code 400.
+info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[3]
+      Writing value of type 'ProblemDetails' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/courses/ => CreateCourseAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://127.0.0.1:5181/api/courses - 400 - application/problem+json 45.0396ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://127.0.0.1:5181/api/users - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/users/ => GetUsersAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [AspNetUsers] AS [a]
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[DisplayName], [a].[Email], [a].[EmailConfirmed], [a].[IsEnabled], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      ORDER BY [a].[Email], [a].[Id]
+      OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type 'PagedUsersResponse' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/users/ => GetUsersAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://127.0.0.1:5181/api/users - 200 - application/json;+charset=utf-8 39.1443ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://127.0.0.1:5181/api/courses - application/json 275
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/courses/ => CreateCourseAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<ApplicationUser>()
+          .FirstOrDefault(e => object.Equals(
+              objA: EF.Property<object>(e, "Id"), 
+              objB: @p))'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<ApplicationUser>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<ApplicationUser>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: ApplicationUser.AccessFailedCount (int) Required, 1], [Property: ApplicationUser.ConcurrencyStamp (string) Concurrency, 2], [Property: ApplicationUser.DisplayName (string) Required, 3], [Property: ApplicationUser.Email (string) MaxLength(256), 4], [Property: ApplicationUser.EmailConfirmed (bool) Required, 5], [Property: ApplicationUser.IsEnabled (bool) Required Sentinel:True ValueGenerated.OnAdd, 6], [Property: ApplicationUser.LockoutEnabled (bool) Required, 7], [Property: ApplicationUser.LockoutEnd (DateTimeOffset?), 8], [Property: ApplicationUser.NormalizedEmail (string) Index MaxLength(256), 9], [Property: ApplicationUser.NormalizedUserName (string) Index MaxLength(256), 10], [Property: ApplicationUser.PasswordHash (string), 11], [Property: ApplicationUser.PhoneNumber (string), 12], [Property: ApplicationUser.PhoneNumberConfirmed (bool) Required, 13], [Property: ApplicationUser.SecurityStamp (string), 14], [Property: ApplicationUser.TwoFactorEnabled (bool) Required, 15], [Property: ApplicationUser.UserName (string) MaxLength(256), 16] }
+                  SELECT TOP(1) a.Id, a.AccessFailedCount, a.ConcurrencyStamp, a.DisplayName, a.Email, a.EmailConfirmed, a.IsEnabled, a.LockoutEnabled, a.LockoutEnd, a.NormalizedEmail, a.NormalizedUserName, a.PasswordHash, a.PhoneNumber, a.PhoneNumberConfirmed, a.SecurityStamp, a.TwoFactorEnabled, a.UserName
+                  FROM AspNetUsers AS a
+                  WHERE a.Id == @p) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: ApplicationUser.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: ApplicationUser.AccessFailedCount (int) Required, 1], [Property: ApplicationUser.ConcurrencyStamp (string) Concurrency, 2], [Property: ApplicationUser.DisplayName (string) Required, 3], [Property: ApplicationUser.Email (string) MaxLength(256), 4], [Property: ApplicationUser.EmailConfirmed (bool) Required, 5], [Property: ApplicationUser.IsEnabled (bool) Required Sentinel:True ValueGenerated.OnAdd, 6], [Property: ApplicationUser.LockoutEnabled (bool) Required, 7], [Property: ApplicationUser.LockoutEnd (DateTimeOffset?), 8], [Property: ApplicationUser.NormalizedEmail (string) Index MaxLength(256), 9], [Property: ApplicationUser.NormalizedUserName (string) Index MaxLength(256), 10], [Property: ApplicationUser.PasswordHash (string), 11], [Property: ApplicationUser.PhoneNumber (string), 12], [Property: ApplicationUser.PhoneNumberConfirmed (bool) Required, 13], [Property: ApplicationUser.SecurityStamp (string), 14], [Property: ApplicationUser.TwoFactorEnabled (bool) Required, 15], [Property: ApplicationUser.UserName (string) MaxLength(256), 16] }
+                  SELECT TOP(1) a.Id, a.AccessFailedCount, a.ConcurrencyStamp, a.DisplayName, a.Email, a.EmailConfirmed, a.IsEnabled, a.LockoutEnabled, a.LockoutEnd, a.NormalizedEmail, a.NormalizedUserName, a.PasswordHash, a.PhoneNumber, a.PhoneNumberConfirmed, a.SecurityStamp, a.TwoFactorEnabled, a.UserName
+                  FROM AspNetUsers AS a
+                  WHERE a.Id == @p, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<int>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<DateTimeOffset>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<int>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("AccessFailedCount"), 
+                      (dataReader, indexMap) => dataReader.GetInt32(1)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("ConcurrencyStamp"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(2)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("DisplayName"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(3)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("Email"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(4)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("EmailConfirmed"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(5)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("IsEnabled"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(6)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("LockoutEnabled"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(7)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("LockoutEnd"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(8)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("NormalizedEmail"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(9)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("NormalizedUserName"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(10)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PasswordHash"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(11)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PhoneNumber"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(12)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("PhoneNumberConfirmed"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(13)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("SecurityStamp"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(14)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("TwoFactorEnabled"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(15)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindProperty("UserName"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(16)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  ApplicationUser entity;
+                  entity = 
+                  {
+                      MaterializationContext materializationContext1;
+                      IEntityType entityType1;
+                      ApplicationUser instance1;
+                      InternalEntityEntry entry1;
+                      bool hasNullKey1;
+                      materializationContext1 = new MaterializationContext(
+                          [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                          queryContext.Context
+                      );
+                      instance1 = default(ApplicationUser);
+                      entry1 = queryContext.TryGetEntry(
+                          key: [LIFTABLE Constant: Key: ApplicationUser.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser").FindPrimaryKey()], 
+                          keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                          throwOnNullKey: True, 
+                          hasNullKey: hasNullKey1);
+                      !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                      {
+                          entityType1 = entry1.EntityType;
+                          return instance1 = (ApplicationUser)entry1.Entity;
+                      } : 
+                      {
+                          ISnapshot shadowSnapshot1;
+                          shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                          entityType1 = [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")];
+                          instance1 = switch (entityType1)
+                          {
+                              case [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")]: 
+                                  {
+                                      return 
+                                      {
+                                          ApplicationUser instance;
+                                          instance = new ApplicationUser();
+                                          instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                          instance.<AccessFailedCount>k__BackingField = dataReader.GetInt32(1);
+                                          instance.<ConcurrencyStamp>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                          instance.<DisplayName>k__BackingField = (string)dataReader.GetFieldValue<object>(3);
+                                          instance.<Email>k__BackingField = dataReader.IsDBNull(4) ? default(string) : (string)dataReader.GetFieldValue<object>(4);
+                                          instance.<EmailConfirmed>k__BackingField = dataReader.GetBoolean(5);
+                                          instance.<IsEnabled>k__BackingField = dataReader.GetBoolean(6);
+                                          instance.<LockoutEnabled>k__BackingField = dataReader.GetBoolean(7);
+                                          instance.<LockoutEnd>k__BackingField = dataReader.IsDBNull(8) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(8);
+                                          instance.<NormalizedEmail>k__BackingField = dataReader.IsDBNull(9) ? default(string) : (string)dataReader.GetFieldValue<object>(9);
+                                          instance.<NormalizedUserName>k__BackingField = dataReader.IsDBNull(10) ? default(string) : (string)dataReader.GetFieldValue<object>(10);
+                                          instance.<PasswordHash>k__BackingField = dataReader.IsDBNull(11) ? default(string) : (string)dataReader.GetFieldValue<object>(11);
+                                          instance.<PhoneNumber>k__BackingField = dataReader.IsDBNull(12) ? default(string) : (string)dataReader.GetFieldValue<object>(12);
+                                          instance.<PhoneNumberConfirmed>k__BackingField = dataReader.GetBoolean(13);
+                                          instance.<SecurityStamp>k__BackingField = dataReader.IsDBNull(14) ? default(string) : (string)dataReader.GetFieldValue<object>(14);
+                                          instance.<TwoFactorEnabled>k__BackingField = dataReader.GetBoolean(15);
+                                          instance.<UserName>k__BackingField = dataReader.IsDBNull(16) ? default(string) : (string)dataReader.GetFieldValue<object>(16);
+                                          (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                              context: materializationContext1.Context, 
+                                              entity: instance, 
+                                              queryTrackingBehavior: TrackAll, 
+                                              structuralType: [LIFTABLE Constant: EntityType: ApplicationUser | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Infrastructure.Identity.ApplicationUser")]) : default(void);
+                                          return instance;
+                                      }}
+                              default: 
+                                  default(ApplicationUser)
+                          }
+                          ;
+                          entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                              entityType: entityType1, 
+                              entity: instance1, 
+                              snapshot: shadowSnapshot1);
+                          return instance1;
+                      } : default(void);
+                      return instance1;
+                  };
+                  return entity;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[DisplayName], [a].[Email], [a].[EmailConfirmed], [a].[IsEnabled], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      WHERE [a].[Id] = @p
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'ApplicationUser' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [a0].[Name]
+      FROM [AspNetUserRoles] AS [a]
+      INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+      WHERE [a].[UserId] = @userId
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Course>()
+          .Any(course => course.Slug == @slug)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM Courses AS c
+                      WHERE (c.IsDeleted == CAST(0 AS bit)) && (c.Slug == @slug))) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM Courses AS c
+                      WHERE (c.IsDeleted == CAST(0 AS bit)) && (c.Slug == @slug)), 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  bool? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+                  return (bool)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@slug='?' (Size = 200)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Courses] AS [c]
+              WHERE [c].[IsDeleted] = CAST(0 AS bit) AND [c].[Slug] = @slug) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Skill>()
+          .SingleOrDefault(skill => skill.Slug == @slug)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<Skill>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<Skill>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Skill.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Skill.CreatedAtUtc (DateTimeOffset) Required, 1], [Property: Skill.CreatedBy (Guid?), 2], [Property: Skill.Description (string) MaxLength(1000), 3], [Property: Skill.IsActive (bool) Required Index, 4], [Property: Skill.Name (string) Required Index MaxLength(100), 5], [Property: Skill.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 6], [Property: Skill.Slug (string) Required Index MaxLength(100), 7], [Property: Skill.UpdatedAtUtc (DateTimeOffset?), 8], [Property: Skill.UpdatedBy (Guid?), 9] }
+                  SELECT TOP(2) s.Id, s.CreatedAtUtc, s.CreatedBy, s.Description, s.IsActive, s.Name, s.RowVersion, s.Slug, s.UpdatedAtUtc, s.UpdatedBy
+                  FROM Skills AS s
+                  WHERE s.Slug == @slug) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Skill.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Skill.CreatedAtUtc (DateTimeOffset) Required, 1], [Property: Skill.CreatedBy (Guid?), 2], [Property: Skill.Description (string) MaxLength(1000), 3], [Property: Skill.IsActive (bool) Required Index, 4], [Property: Skill.Name (string) Required Index MaxLength(100), 5], [Property: Skill.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 6], [Property: Skill.Slug (string) Required Index MaxLength(100), 7], [Property: Skill.UpdatedAtUtc (DateTimeOffset?), 8], [Property: Skill.UpdatedBy (Guid?), 9] }
+                  SELECT TOP(2) s.Id, s.CreatedAtUtc, s.CreatedBy, s.Description, s.IsActive, s.Name, s.RowVersion, s.Slug, s.UpdatedAtUtc, s.UpdatedBy
+                  FROM Skills AS s
+                  WHERE s.Slug == @slug, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("CreatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(1)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("CreatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(2)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Description"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(3)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("IsActive"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(4)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Name"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(5)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("RowVersion"), 
+                      (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(6)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Slug"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(7)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("UpdatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(8)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("UpdatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(9)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  Skill entity;
+                  entity = 
+                  {
+                      MaterializationContext materializationContext1;
+                      IEntityType entityType1;
+                      Skill instance1;
+                      InternalEntityEntry entry1;
+                      bool hasNullKey1;
+                      materializationContext1 = new MaterializationContext(
+                          [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                          queryContext.Context
+                      );
+                      instance1 = default(Skill);
+                      entry1 = queryContext.TryGetEntry(
+                          key: [LIFTABLE Constant: Key: Skill.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindPrimaryKey()], 
+                          keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                          throwOnNullKey: True, 
+                          hasNullKey: hasNullKey1);
+                      !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                      {
+                          entityType1 = entry1.EntityType;
+                          return instance1 = (Skill)entry1.Entity;
+                      } : 
+                      {
+                          ISnapshot shadowSnapshot1;
+                          shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                          entityType1 = [LIFTABLE Constant: EntityType: Skill | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill")];
+                          instance1 = switch (entityType1)
+                          {
+                              case [LIFTABLE Constant: EntityType: Skill | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill")]: 
+                                  {
+                                      return 
+                                      {
+                                          Skill instance;
+                                          instance = new Skill();
+                                          instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                          instance.<CreatedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(1);
+                                          instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(2) ? default(Guid?) : (Guid?)dataReader.GetGuid(2);
+                                          instance.<Description>k__BackingField = dataReader.IsDBNull(3) ? default(string) : (string)dataReader.GetFieldValue<object>(3);
+                                          instance.<IsActive>k__BackingField = dataReader.GetBoolean(4);
+                                          instance.<Name>k__BackingField = (string)dataReader.GetFieldValue<object>(5);
+                                          instance.<RowVersion>k__BackingField = (byte[])dataReader.GetFieldValue<object>(6);
+                                          instance.<Slug>k__BackingField = (string)dataReader.GetFieldValue<object>(7);
+                                          instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(8) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(8);
+                                          instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(9) ? default(Guid?) : (Guid?)dataReader.GetGuid(9);
+                                          (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                              context: materializationContext1.Context, 
+                                              entity: instance, 
+                                              queryTrackingBehavior: TrackAll, 
+                                              structuralType: [LIFTABLE Constant: EntityType: Skill | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill")]) : default(void);
+                                          return instance;
+                                      }}
+                              default: 
+                                  default(Skill)
+                          }
+                          ;
+                          entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                              entityType: entityType1, 
+                              entity: instance1, 
+                              snapshot: shadowSnapshot1);
+                          return instance1;
+                      } : default(void);
+                      return instance1;
+                  };
+                  return entity;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@slug='?' (Size = 100)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [s].[Id], [s].[CreatedAtUtc], [s].[CreatedBy], [s].[Description], [s].[IsActive], [s].[Name], [s].[RowVersion], [s].[Slug], [s].[UpdatedAtUtc], [s].[UpdatedBy]
+      FROM [Skills] AS [s]
+      WHERE [s].[Slug] = @slug
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Skill>()
+          .SingleOrDefault(skill => skill.Name == @Trim)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<Skill>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<Skill>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Skill.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Skill.CreatedAtUtc (DateTimeOffset) Required, 1], [Property: Skill.CreatedBy (Guid?), 2], [Property: Skill.Description (string) MaxLength(1000), 3], [Property: Skill.IsActive (bool) Required Index, 4], [Property: Skill.Name (string) Required Index MaxLength(100), 5], [Property: Skill.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 6], [Property: Skill.Slug (string) Required Index MaxLength(100), 7], [Property: Skill.UpdatedAtUtc (DateTimeOffset?), 8], [Property: Skill.UpdatedBy (Guid?), 9] }
+                  SELECT TOP(2) s.Id, s.CreatedAtUtc, s.CreatedBy, s.Description, s.IsActive, s.Name, s.RowVersion, s.Slug, s.UpdatedAtUtc, s.UpdatedBy
+                  FROM Skills AS s
+                  WHERE s.Name == @Trim) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: Skill.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Skill.CreatedAtUtc (DateTimeOffset) Required, 1], [Property: Skill.CreatedBy (Guid?), 2], [Property: Skill.Description (string) MaxLength(1000), 3], [Property: Skill.IsActive (bool) Required Index, 4], [Property: Skill.Name (string) Required Index MaxLength(100), 5], [Property: Skill.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 6], [Property: Skill.Slug (string) Required Index MaxLength(100), 7], [Property: Skill.UpdatedAtUtc (DateTimeOffset?), 8], [Property: Skill.UpdatedBy (Guid?), 9] }
+                  SELECT TOP(2) s.Id, s.CreatedAtUtc, s.CreatedBy, s.Description, s.IsActive, s.Name, s.RowVersion, s.Slug, s.UpdatedAtUtc, s.UpdatedBy
+                  FROM Skills AS s
+                  WHERE s.Name == @Trim, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("CreatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(1)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("CreatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(2)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Description"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(3)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("IsActive"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(4)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Name"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(5)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("RowVersion"), 
+                      (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(6)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("Slug"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(7)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("UpdatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(8)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindProperty("UpdatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(9)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  Skill entity;
+                  entity = 
+                  {
+                      MaterializationContext materializationContext1;
+                      IEntityType entityType1;
+                      Skill instance1;
+                      InternalEntityEntry entry1;
+                      bool hasNullKey1;
+                      materializationContext1 = new MaterializationContext(
+                          [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                          queryContext.Context
+                      );
+                      instance1 = default(Skill);
+                      entry1 = queryContext.TryGetEntry(
+                          key: [LIFTABLE Constant: Key: Skill.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill").FindPrimaryKey()], 
+                          keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                          throwOnNullKey: True, 
+                          hasNullKey: hasNullKey1);
+                      !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                      {
+                          entityType1 = entry1.EntityType;
+                          return instance1 = (Skill)entry1.Entity;
+                      } : 
+                      {
+                          ISnapshot shadowSnapshot1;
+                          shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                          entityType1 = [LIFTABLE Constant: EntityType: Skill | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill")];
+                          instance1 = switch (entityType1)
+                          {
+                              case [LIFTABLE Constant: EntityType: Skill | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill")]: 
+                                  {
+                                      return 
+                                      {
+                                          Skill instance;
+                                          instance = new Skill();
+                                          instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                          instance.<CreatedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(1);
+                                          instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(2) ? default(Guid?) : (Guid?)dataReader.GetGuid(2);
+                                          instance.<Description>k__BackingField = dataReader.IsDBNull(3) ? default(string) : (string)dataReader.GetFieldValue<object>(3);
+                                          instance.<IsActive>k__BackingField = dataReader.GetBoolean(4);
+                                          instance.<Name>k__BackingField = (string)dataReader.GetFieldValue<object>(5);
+                                          instance.<RowVersion>k__BackingField = (byte[])dataReader.GetFieldValue<object>(6);
+                                          instance.<Slug>k__BackingField = (string)dataReader.GetFieldValue<object>(7);
+                                          instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(8) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(8);
+                                          instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(9) ? default(Guid?) : (Guid?)dataReader.GetGuid(9);
+                                          (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                              context: materializationContext1.Context, 
+                                              entity: instance, 
+                                              queryTrackingBehavior: TrackAll, 
+                                              structuralType: [LIFTABLE Constant: EntityType: Skill | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Skills.Skill")]) : default(void);
+                                          return instance;
+                                      }}
+                              default: 
+                                  default(Skill)
+                          }
+                          ;
+                          entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                              entityType: entityType1, 
+                              entity: instance1, 
+                              snapshot: shadowSnapshot1);
+                          return instance1;
+                      } : default(void);
+                      return instance1;
+                  };
+                  return entity;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@Trim='?' (Size = 100)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [s].[Id], [s].[CreatedAtUtc], [s].[CreatedBy], [s].[Description], [s].[IsActive], [s].[Name], [s].[RowVersion], [s].[Slug], [s].[UpdatedAtUtc], [s].[UpdatedBy]
+      FROM [Skills] AS [s]
+      WHERE [s].[Name] = @Trim
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'Skill' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<InstructorEligibility>()
+          .Any(value => value.UserId == @userId && value.SkillId == @skillId && value.IsEligible)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<bool>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<bool>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM InstructorEligibility AS i
+                      WHERE ((i.UserId == @userId) && (i.SkillId == @skillId)) && i.IsEligible)) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> 0
+                  SELECT EXISTS (
+                      SELECT 1
+                      FROM InstructorEligibility AS i
+                      WHERE ((i.UserId == @userId) && (i.SkillId == @skillId)) && i.IsEligible), 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<bool> } | Resolver: namelessParameter{0} => new ReaderColumn[]{ new ReaderColumn<bool>(
+                  True, 
+                  null, 
+                  default(IPropertyBase), 
+                  (dataReader, indexMap) => dataReader.GetBoolean(0)
+              ) }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  bool? value1;
+                  value1 = dataReader.IsDBNull(0) ? default(bool?) : (bool?)dataReader.GetBoolean(0);
+                  return (bool)value1;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@userId='?' (DbType = Guid), @skillId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [InstructorEligibility] AS [i]
+              WHERE [i].[UserId] = @userId AND [i].[SkillId] = @skillId AND [i].[IsEligible] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[1]
+      Setting HTTP status code 500.
+info: Microsoft.AspNetCore.Http.HttpResults.ProblemHttpResult[3]
+      Writing value of type 'ProblemDetails' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/courses/ => CreateCourseAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://127.0.0.1:5181/api/courses - 500 - application/problem+json 181.9123ms

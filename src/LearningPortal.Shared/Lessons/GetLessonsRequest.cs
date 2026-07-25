@@ -6,7 +6,7 @@ public sealed class GetLessonsRequest
     /// <summary>Gets or sets the search term.</summary>
     public string? Search { get; set; }
     /// <summary>Gets or sets the one-based page number.</summary>
-    public int PageNumber { get; set; } = 1;
+    public int? PageNumber { get; set; }
     /// <summary>Gets or sets the page size.</summary>
-    public int PageSize { get; set; } = 10;
+    public int? PageSize { get; set; }
 }

@@ -11,7 +11,9 @@ else if (_player is not null)
     <PageHeader Eyebrow="@_player.CourseTitle" Title="@_player.LessonTitle" Description="@($"{_player.Progress.CompletedLessonCount} of {_player.Progress.TotalPublishedLessonCount} lessons complete ({_player.Progress.CompletionPercentage}%)")" />
     @if (_player.Progress.IsCompleted) { <div class="feedback success" role="status">Course completed.</div> }
     <div class="learning-player">
-        <aside class="lesson-sidebar"><h2>Lessons</h2><ol>@foreach (var lesson in _player.Lessons) { <li class="@(lesson.IsCurrent ? "current" : string.Empty)"><a href="@($"/learn/{_player.CourseSlug}/lessons/{lesson.Id}")">@lesson.Order. @lesson.Title</a> <StatusBadge Text="@lesson.ProgressStatus" /></li> }</ol></aside>
+        <aside class="lesson-sidebar"><h2>Lessons</h2><ol>@foreach (var lesson in _player.Lessons) { <li class="@(lesson.IsCurrent ? "current" : string.Empty)"><a href="@($"/learn/{_player.CourseSlug}/lessons/{lesson.Id}")">@lesson.Order. @lesson.Title</a> <StatusBadge Text="@lesson.ProgressStatus" /></li> }</ol>
+        @if (_quizzes.Count > 0) { <h2>Quizzes</h2><ol class="quiz-list">@foreach (var quiz in _quizzes) { <li><a href="@($"/learn/{_player.CourseSlug}/quizzes/{quiz.Id}")">@quiz.Title</a>@if(quiz.IsRequired){<small>Required to complete</small>}</li> }</ol> }
+        </aside>
         <section class="lesson-content">
             @if (_player.LessonType == "Article") { @((MarkupString)(_player.MarkdownHtml ?? string.Empty)) }
             else if (_player.LessonType == "Video" && _player.SourceUrl is not null) { <LessonVideoPlayer Title="@_player.LessonTitle" SourceUrl="@_player.SourceUrl" EmbedUrl="@_player.EmbedUrl" IsDirectVideo="@_player.IsDirectVideo" VideoProvider="Video" /> }
@@ -29,11 +31,11 @@ else if (_player is not null)
 @code {
     [Parameter] public string CourseSlug { get; set; } = string.Empty;
     [Parameter] public Guid LessonId { get; set; }
-    private LessonPlayerResponse? _player; private string? _error; private bool _loading = true; private bool _completing;
+    private LessonPlayerResponse? _player; private IReadOnlyList<QuizResponse> _quizzes = []; private string? _error; private bool _loading = true; private bool _completing;
     protected override async Task OnParametersSetAsync()
     {
         _loading = true; _error = null;
-        try { _player = await ApiClient.GetLessonPlayerAsync(CourseSlug, LessonId); await ApiClient.AccessLessonAsync(_player.EnrollmentId, LessonId); }
+        try { _player = await ApiClient.GetLessonPlayerAsync(CourseSlug, LessonId); await ApiClient.AccessLessonAsync(_player.EnrollmentId, LessonId); _quizzes = await ApiClient.GetCourseLearnerQuizzesAsync(_player.CourseId); }
         catch (ApiProblemException exception) { _error = exception.Message; }
         finally { _loading = false; }
     }

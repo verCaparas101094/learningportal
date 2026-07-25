@@ -33,6 +33,8 @@ public sealed class InstructorEligibilityConfiguration : IEntityTypeConfiguratio
         builder.HasOne<ApplicationUser>().WithMany().HasForeignKey(value => value.UserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Skill>().WithMany().HasForeignKey(value => value.SkillId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Quiz>().WithMany().HasForeignKey(value => value.QualifyingQuizId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<LearningPortal.Domain.Courses.Course>().WithMany()
+            .HasForeignKey(value => value.QualifyingCourseId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(value => new { value.UserId, value.SkillId }).IsUnique();
         builder.HasIndex(value => new { value.SkillId, value.IsEligible });
     }

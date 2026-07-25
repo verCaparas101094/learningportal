@@ -7,4 +7,5 @@ public sealed record UpdateCourseRequest(
     string Description,
     string Category,
     string? ThumbnailUrl,
-    string RowVersion);
+    string RowVersion,
+    Guid? InstructorId = null);

@@ -1,0 +1,104 @@
+.app-card {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.app-card h2 {
+    margin: 0;
+}
+
+.section-help {
+    color: var(--color-text-muted);
+    font-size: .82rem;
+    line-height: 1.5;
+    margin: -.35rem 0 0;
+    max-width: 52rem;
+}
+
+.eligibility-form-row {
+    align-items: end;
+    display: grid;
+    gap: .85rem;
+    grid-template-columns: minmax(14rem, 1fr) minmax(14rem, 1fr) auto;
+}
+
+.eligibility-form-row.two-column {
+    grid-template-columns: minmax(14rem, 1fr) auto;
+}
+
+.eligibility-form-row label,
+.eligibility-field {
+    display: grid;
+    gap: .4rem;
+    min-width: 0;
+}
+
+.eligibility-form-row label > span,
+.eligibility-field > span {
+    color: var(--color-text-muted);
+    font-size: .78rem;
+    font-weight: 650;
+}
+
+.eligibility-form-row input,
+.eligibility-form-row select,
+.eligibility-field select,
+.eligibility-form-row .button {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+}
+
+.eligibility-form-row input,
+.eligibility-form-row select,
+.eligibility-field select {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    color: var(--color-text);
+    font: inherit;
+    padding: .65rem .75rem;
+    width: 100%;
+}
+
+.eligibility-form-row input:focus,
+.eligibility-form-row select:focus,
+.eligibility-field select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+    outline: 0;
+}
+
+.eligibility-form-row .button {
+    justify-content: center;
+    min-width: 7.5rem;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--color-border);
+    padding: .75rem;
+    text-align: left;
+}
+
+th {
+    color: var(--color-text-muted);
+    font-size: .75rem;
+}
+
+@media (max-width: 48rem) {
+    .eligibility-form-row,
+    .eligibility-form-row.two-column {
+        align-items: stretch;
+        grid-template-columns: 1fr;
+    }
+
+    .eligibility-form-row .button {
+        width: 100%;
+    }
+}

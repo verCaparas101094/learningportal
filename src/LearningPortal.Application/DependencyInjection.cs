@@ -44,6 +44,8 @@ using LearningPortal.Application.Quizzes;
 using LearningPortal.Shared.Quizzes;
 using LearningPortal.Application.InstructorEligibility;
 using LearningPortal.Shared.InstructorEligibility;
+using LearningPortal.Application.Roadmaps;
+using LearningPortal.Shared.Roadmaps;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LearningPortal.Application;
@@ -116,6 +118,29 @@ public static class DependencyInjection
         services.AddScoped<IQueryHandler<GetSkills, Result<IReadOnlyList<SkillResponse>>>>(p => p.GetRequiredService<InstructorEligibilityHandler>());
         services.AddScoped<ICommandHandler<RecalculateInstructorEligibility, Result<IReadOnlyList<InstructorEligibilityResponse>>>>(p => p.GetRequiredService<InstructorEligibilityHandler>());
         services.AddScoped<ICommandHandler<AssignCourseInstructor, Result<CourseResponse>>>(p => p.GetRequiredService<InstructorEligibilityHandler>());
+        services.AddScoped<RoadmapHandler>();
+        services.AddScoped<ICommandHandler<CreateRoadmap, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<UpdateRoadmap, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<PublishRoadmap, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<ArchiveRoadmap, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<AddRoadmapStage, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<UpdateRoadmapStage, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<DeleteRoadmapStage, Result<bool>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<ReorderRoadmapStages, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<AddCourseToRoadmap, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<RemoveCourseFromRoadmap, Result<bool>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<ReorderRoadmapCourses, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<MarkRoadmapCourseRequired, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<EnrolInRoadmap, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<WithdrawFromRoadmap, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<GetRoadmaps, Result<IReadOnlyList<RoadmapResponse>>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<GetRoadmapById, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<GetRoadmapEnrolments, Result<IReadOnlyList<RoadmapEnrollmentResponse>>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<BrowsePublishedRoadmaps, Result<IReadOnlyList<RoadmapResponse>>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<GetPublishedRoadmapDetails, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<GetMyRoadmaps, Result<IReadOnlyList<RoadmapResponse>>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<GetMyRoadmapProgress, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<IQueryHandler<GetRecommendedNextRoadmapCourse, Result<RoadmapItemResponse?>>>(p => p.GetRequiredService<RoadmapHandler>());
 
         return services;
     }

@@ -643,6 +643,214 @@ namespace LearningPortal.Infrastructure.Migrations
                     b.ToTable("QuizQuestions", (string)null);
                 });
 
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.Roadmap", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasPrecision(0)
+                        .HasColumnType("datetimeoffset(0)");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(5000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Difficulty")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<decimal>("EstimatedHours")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("decimal(8,2)");
+
+                    b.Property<DateTimeOffset?>("PublishedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TargetRole")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("ThumbnailUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .HasPrecision(0)
+                        .HasColumnType("datetimeoffset(0)");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("Slug")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Roadmaps_Slug");
+
+                    b.HasIndex("Status", "TargetRole");
+
+                    b.ToTable("Roadmaps", (string)null);
+                });
+
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.RoadmapEnrollment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("CompletedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasPrecision(0)
+                        .HasColumnType("datetimeoffset(0)");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("EnrolledAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("RoadmapId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .HasPrecision(0)
+                        .HasColumnType("datetimeoffset(0)");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoadmapId", "UserId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_RoadmapEnrollments_RoadmapId_UserId");
+
+                    b.HasIndex("UserId", "Status");
+
+                    b.ToTable("RoadmapEnrollments", (string)null);
+                });
+
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.RoadmapItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CourseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("EstimatedHoursOverride")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("decimal(8,2)");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("RoadmapId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RoadmapStageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("RoadmapId", "CourseId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_RoadmapItems_RoadmapId_CourseId");
+
+                    b.HasIndex("RoadmapStageId", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("UX_RoadmapItems_StageId_Sequence");
+
+                    b.ToTable("RoadmapItems", (string)null);
+                });
+
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.RoadmapStage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<Guid>("RoadmapId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoadmapId", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("UX_RoadmapStages_RoadmapId_Sequence");
+
+                    b.ToTable("RoadmapStages", (string)null);
+                });
+
             modelBuilder.Entity("LearningPortal.Domain.Skills.InstructorEligibility", b =>
                 {
                     b.Property<Guid>("Id")
@@ -666,7 +874,10 @@ namespace LearningPortal.Infrastructure.Migrations
                     b.Property<DateTimeOffset>("QualifiedAtUtc")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<Guid>("QualifyingQuizId")
+                    b.Property<Guid?>("QualifyingCourseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("QualifyingQuizId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<byte[]>("RowVersion")
@@ -689,6 +900,8 @@ namespace LearningPortal.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("QualifyingCourseId");
 
                     b.HasIndex("QualifyingQuizId");
 
@@ -1144,13 +1357,71 @@ namespace LearningPortal.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.Roadmap", b =>
+                {
+                    b.HasOne("LearningPortal.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.RoadmapEnrollment", b =>
+                {
+                    b.HasOne("LearningPortal.Domain.Roadmaps.Roadmap", null)
+                        .WithMany()
+                        .HasForeignKey("RoadmapId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LearningPortal.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.RoadmapItem", b =>
+                {
+                    b.HasOne("LearningPortal.Domain.Courses.Course", null)
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LearningPortal.Domain.Roadmaps.Roadmap", null)
+                        .WithMany("Items")
+                        .HasForeignKey("RoadmapId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LearningPortal.Domain.Roadmaps.RoadmapStage", null)
+                        .WithMany()
+                        .HasForeignKey("RoadmapStageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.RoadmapStage", b =>
+                {
+                    b.HasOne("LearningPortal.Domain.Roadmaps.Roadmap", null)
+                        .WithMany("Stages")
+                        .HasForeignKey("RoadmapId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("LearningPortal.Domain.Skills.InstructorEligibility", b =>
                 {
+                    b.HasOne("LearningPortal.Domain.Courses.Course", null)
+                        .WithMany()
+                        .HasForeignKey("QualifyingCourseId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("LearningPortal.Domain.Quizzes.Quiz", null)
                         .WithMany()
                         .HasForeignKey("QualifyingQuizId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("LearningPortal.Domain.Skills.Skill", null)
                         .WithMany()
@@ -1238,6 +1509,13 @@ namespace LearningPortal.Infrastructure.Migrations
             modelBuilder.Entity("LearningPortal.Domain.Quizzes.QuizQuestion", b =>
                 {
                     b.Navigation("AnswerChoices");
+                });
+
+            modelBuilder.Entity("LearningPortal.Domain.Roadmaps.Roadmap", b =>
+                {
+                    b.Navigation("Items");
+
+                    b.Navigation("Stages");
                 });
 #pragma warning restore 612, 618
         }

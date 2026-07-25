@@ -9,13 +9,15 @@
     <PageHeader Eyebrow="Course management" Title="@(_course?.Title ?? "Lessons")" Description="Manage ordered course lessons.">
         <Actions><button class="button button-primary" @onclick="OpenCreate">Create lesson</button></Actions>
     </PageHeader>
-    <div>
-        <input type="search" value="@_search" @onchange="SearchChanged" placeholder="Search lessons" />
-        <select value="@_pageSize" @onchange="PageSizeChanged"><option>10</option><option>25</option><option>50</option></select>
+    <div class="lesson-toolbar">
+        <label><span class="visually-hidden">Search lessons</span><input type="search" value="@_search" @onchange="SearchChanged" placeholder="Search lessons" /></label>
+        <label><span>Rows</span><select value="@_pageSize" @onchange="PageSizeChanged"><option>10</option><option>25</option><option>50</option></select></label>
     </div>
     @if (_error is not null) { <div class="feedback error">@_error</div> }
     @if (_showForm)
     {
+        <div class="form-backdrop"><section class="lesson-dialog" role="dialog" aria-modal="true">
+        <header><div><p>@(_editingId is null ? "New lesson" : "Draft lesson")</p><h2>@(_editingId is null ? "Create lesson" : "Edit lesson")</h2></div><button type="button" aria-label="Close" @onclick="CloseForm">×</button></header>
         <LessonForm Model="_model" OnSubmit="SaveAsync" OnCancel="CloseForm" OnPreview="PreviewAsync" />
         @if (_preview is not null)
         {
@@ -40,10 +42,15 @@
                 }
             </section>
         }
+        </section></div>
     }
-    @if (_page is not null)
+    @if (_page is not null && _page.Items.Count == 0)
     {
-        <table>
+        <EmptyState Icon="□" Title="No lessons yet" Description="Create the first lesson for this course." />
+    }
+    else if (_page is not null)
+    {
+        <div class="lesson-table"><table>
             <thead><tr><th>Order</th><th>Title</th><th>Type</th><th>Status</th><th>Duration</th><th>Actions</th></tr></thead>
             <tbody>
             @foreach (var lesson in _page.Items)
@@ -52,21 +59,23 @@
                     <td>@lesson.Order</td><td>@lesson.Title</td><td>@lesson.LessonType</td>
                     <td><span class="status-badge">@lesson.Status</span></td><td>@lesson.EstimatedMinutes min</td>
                     <td>
+                    <div class="row-actions">
                     @if (lesson.Status == "Draft")
                     {
                         <button @onclick="() => EditAsync(lesson.Id)">Edit</button>
                         <button @onclick="() => Confirm(lesson, false)">Publish</button>
-                        <button @onclick="() => Confirm(lesson, true)">Delete</button>
-                        <button disabled="@(lesson.Order <= 1)" @onclick="() => MoveAsync(lesson, lesson.Order - 1)">Move up</button>
-                        <button @onclick="() => MoveAsync(lesson, lesson.Order + 1)">Move down</button>
+                        <button disabled="@(lesson.Order <= 1)" @onclick="() => MoveAsync(lesson, lesson.Order - 1)">↑</button>
+                        <button @onclick="() => MoveAsync(lesson, lesson.Order + 1)">↓</button>
                     }
-                    else { <span>Read only</span> }
+                    else { <span class="read-only-label">Published · read only</span> }
+                    <button class="danger" @onclick="() => Confirm(lesson, true)">Delete</button>
+                    </div>
                     </td>
                 </tr>
             }
             </tbody>
-        </table>
-        <PaginationControls CurrentPage="_page.PageNumber" TotalPages="_page.TotalPages" PageChanged="ChangePageAsync" />
+        </table></div>
+        <PaginationControls PageNumber="_page.PageNumber" TotalPages="_page.TotalPages" PageChanged="ChangePageAsync" />
     }
     <ConfirmDialog IsOpen="@(_confirmation is not null)" Title="@(_deleteConfirmation ? "Delete lesson" : "Publish lesson")"
                    Message="This action changes lesson availability." ConfirmText="@(_deleteConfirmation ? "Delete" : "Publish")"
@@ -86,9 +95,13 @@
     private void OpenCreate() { _editingId = null; _preview = null; _model = new() { Order = (_page?.TotalCount ?? 0) + 1 }; _showForm = true; }
     private void CloseForm() { _showForm = false; _preview = null; }
     private async Task EditAsync(Guid id)
-    { var x = await ApiClient.GetLessonAsync(id); _editingId = id; _preview = null; _model = new() { Title=x.Title, Description=x.Description,
-      MarkdownContent=x.MarkdownContent, ExternalUrl=x.ExternalUrl, Order=x.Order, EstimatedMinutes=x.EstimatedMinutes,
-      LessonType=x.LessonType, RowVersion=x.RowVersion }; _showForm=true; }
+    {
+        try {
+            var x = await ApiClient.GetLessonAsync(id); _editingId = id; _preview = null; _model = new() { Title=x.Title, Description=x.Description,
+              MarkdownContent=x.MarkdownContent, ExternalUrl=x.ExternalUrl, Order=x.Order, EstimatedMinutes=x.EstimatedMinutes,
+              LessonType=x.LessonType, RowVersion=x.RowVersion }; _showForm=true;
+        } catch(Exception e) when(e is ApiProblemException or HttpRequestException or InvalidOperationException) { _error=e.Message; }
+    }
     private async Task SaveAsync()
     {
         try {
@@ -96,7 +109,7 @@
             if (_editingId is null) await ApiClient.CreateLessonAsync(CourseId, new(_model.Title,_model.Description,_model.Order,_model.EstimatedMinutes,_model.LessonType,_model.MarkdownContent,_model.ExternalUrl));
             else await ApiClient.UpdateLessonAsync(_editingId.Value, new(_model.Title,_model.Description,_model.Order,_model.EstimatedMinutes,_model.LessonType,_model.MarkdownContent,_model.ExternalUrl,_model.RowVersion));
             _showForm=false; _preview=null; await LoadAsync();
-        } catch(ApiProblemException e) { _error=e.Message; }
+        } catch(Exception e) when(e is ApiProblemException or HttpRequestException or InvalidOperationException) { _error=e.Message; }
     }
     private async Task PreviewAsync()
     {
@@ -106,7 +119,7 @@
             _preview = await ApiClient.PreviewLessonAsync(new(_model.LessonType, _model.MarkdownContent, _model.ExternalUrl));
             _error = null;
         }
-        catch (ApiProblemException e) { _preview = null; _error = e.Message; }
+        catch (Exception e) when(e is ApiProblemException or HttpRequestException or InvalidOperationException) { _preview = null; _error = e.Message; }
     }
     private void NormalizeModel()
     {
@@ -118,11 +131,13 @@
     private async Task ExecuteConfirmationAsync()
     {
         if (_confirmation is null) return;
-        if (_deleteConfirmation) await ApiClient.DeleteLessonAsync(_confirmation.Id);
-        else await ApiClient.PublishLessonAsync(_confirmation.Id);
-        _confirmation=null; await LoadAsync();
+        try {
+            if (_deleteConfirmation) await ApiClient.DeleteLessonAsync(_confirmation.Id);
+            else await ApiClient.PublishLessonAsync(_confirmation.Id);
+            _confirmation=null; await LoadAsync();
+        } catch(Exception e) when(e is ApiProblemException or HttpRequestException or InvalidOperationException) { _error=e.Message; }
     }
-    private async Task MoveAsync(LessonListItemResponse x,int order) { await ApiClient.MoveLessonAsync(x.Id,new(order,x.RowVersion)); await LoadAsync(); }
+    private async Task MoveAsync(LessonListItemResponse x,int order) { try { await ApiClient.MoveLessonAsync(x.Id,new(order,x.RowVersion)); await LoadAsync(); } catch(Exception e) when(e is ApiProblemException or HttpRequestException or InvalidOperationException){_error=e.Message;} }
     private async Task SearchChanged(ChangeEventArgs e) { _search=e.Value?.ToString(); _pageNumber=1; await LoadAsync(); }
     private async Task PageSizeChanged(ChangeEventArgs e) { _pageSize=int.Parse(e.Value?.ToString() ?? "10"); _pageNumber=1; await LoadAsync(); }
     private async Task ChangePageAsync(int page) { _pageNumber=page; await LoadAsync(); }

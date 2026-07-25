@@ -112,7 +112,9 @@ internal sealed class AuthenticationTestContext : IAsyncDisposable
 
         if (isLockedOut)
         {
-            var lockoutResult = await userManager.SetLockoutEndDateAsync(user, clock.UtcNow.AddHours(1));
+            // Identity evaluates lockout against its TimeProvider, not the application's test clock.
+            // Keep this fixture future-proof instead of tying it to a date that eventually expires.
+            var lockoutResult = await userManager.SetLockoutEndDateAsync(user, DateTimeOffset.UtcNow.AddHours(1));
             EnsureSucceeded(lockoutResult);
         }
 

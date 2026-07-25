@@ -72,8 +72,8 @@ public sealed class Lesson : AuditableEntity, ISoftDelete
         return true;
     }
 
-    /// <summary>Prepares a Draft lesson for soft deletion.</summary>
-    public bool TryDelete() => Status == LessonStatus.Draft;
+    /// <summary>Prepares a lesson for soft deletion, including published read-only lessons.</summary>
+    public bool TryDelete() => !IsDeleted;
 
     private void SetContent(string title, string description, int order, int minutes, LessonType type,
         string? markdown, string? url, VideoProvider provider)

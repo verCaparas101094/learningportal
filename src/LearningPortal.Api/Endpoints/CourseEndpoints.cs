@@ -81,8 +81,8 @@ public static class CourseEndpoints
             new GetCoursesQuery(
                 request.Search,
                 request.Status,
-                request.PageNumber,
-                request.PageSize),
+                request.PageNumber ?? 1,
+                request.PageSize ?? 10),
             cancellationToken);
         return result.ToHttpResult();
     }
@@ -132,7 +132,8 @@ public static class CourseEndpoints
                 request.Description,
                 request.Category,
                 request.ThumbnailUrl,
-                request.RowVersion),
+                request.RowVersion,
+                request.InstructorId),
             cancellationToken);
         return result.ToHttpResult();
     }

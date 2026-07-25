@@ -12,6 +12,17 @@
                 Title="Users"
                 Description="Search accounts, manage access status, and assign application roles." />
 
+    <details class="create-user-card">
+        <summary>Create user</summary>
+        <div class="create-user-grid">
+            <label><span>Display name</span><input @bind="_newDisplayName" /></label>
+            <label><span>Email</span><input type="email" @bind="_newEmail" /></label>
+            <label><span>Temporary password</span><input type="password" @bind="_newPassword" /></label>
+            <label><span>Role</span><select @bind="_newRole">@foreach(var role in ApplicationRoles.All){<option value="@role">@role</option>}</select></label>
+            <button class="button button-primary" disabled="@_isOperationRunning" @onclick="CreateUserAsync">Create user</button>
+        </div>
+    </details>
+
     <div class="users-toolbar">
         <label class="user-search">
             <span class="visually-hidden">Search users by email or display name</span>
@@ -192,6 +203,7 @@
     private int _pageNumber = 1;
     private bool _isLoading;
     private bool _isOperationRunning;
+    private string _newDisplayName="", _newEmail="", _newPassword="", _newRole=ApplicationRoles.Student;
 
     /// <inheritdoc />
     protected override Task OnInitializedAsync() => LoadUsersAsync();
@@ -276,6 +288,22 @@
             cancellationToken => isEnabled
                 ? ApiClient.EnableUserAsync(user.Id, cancellationToken)
                 : ApiClient.DisableUserAsync(user.Id, cancellationToken));
+    }
+
+    private async Task CreateUserAsync()
+    {
+        _isOperationRunning = true; _errorMessage = null;
+        try
+        {
+            await ApiClient.CreateUserAsync(new(_newEmail, _newDisplayName, _newPassword, _newRole), _lifetimeCancellation.Token);
+            _newDisplayName = _newEmail = _newPassword = "";
+            await LoadUsersAsync(_lifetimeCancellation.Token);
+        }
+        catch (Exception exception) when (exception is HttpRequestException or InvalidOperationException)
+        {
+            _errorMessage = exception.Message;
+        }
+        finally { _isOperationRunning = false; }
     }
 
     private async Task AssignRoleAsync(UserResponse user)

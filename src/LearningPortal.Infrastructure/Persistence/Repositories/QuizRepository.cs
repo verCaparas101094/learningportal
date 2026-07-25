@@ -19,5 +19,9 @@ public sealed class QuizRepository(ApplicationDbContext context) : IQuizReposito
             .ToListAsync(ct);
     public Task<bool> ExistsAsync(Guid id, CancellationToken ct = default) => context.Quizzes.AnyAsync(x => x.Id == id, ct);
     public Task AddAsync(Quiz quiz, CancellationToken ct = default) => context.Quizzes.AddAsync(quiz, ct).AsTask();
+    public Task AddQuestionAsync(QuizQuestion question, CancellationToken ct = default) =>
+        context.Set<QuizQuestion>().AddAsync(question, ct).AsTask();
+    public void Remove(Quiz quiz) => context.Quizzes.Remove(quiz);
+    public void RemoveQuestion(QuizQuestion question) => context.Set<QuizQuestion>().Remove(question);
     public void SetOriginalRowVersion(Quiz quiz, byte[] value) => context.Entry(quiz).Property(x => x.RowVersion).OriginalValue = value;
 }

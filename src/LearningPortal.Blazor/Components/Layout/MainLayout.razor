@@ -1,210 +1,61 @@
 @inherits LayoutComponentBase
 
-<div class="app-shell @(_sidebarCollapsed ? "sidebar-collapsed" : string.Empty)">
-    <aside id="portal-sidebar"
-           class="sidebar @(_mobileSidebarOpen ? "mobile-open" : string.Empty)"
-           aria-label="Primary navigation">
-        <div class="brand">
-            <span class="brand-mark" aria-hidden="true">LP</span>
-            <span class="brand-copy">
-                <strong>Learning Portal</strong>
-                <small>Enterprise learning</small>
-            </span>
-        </div>
-
-        <nav class="sidebar-navigation">
-            <AuthorizeView Roles="@ApplicationRoles.Student">
-                <NavigationSection Title="Learner">
-                    <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All">
-                        <span aria-hidden="true">⌂</span><span class="link-label">Dashboard</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/my-courses">
-                        <span aria-hidden="true">▤</span><span class="link-label">My Courses</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/catalog">
-                        <span aria-hidden="true">□</span><span class="link-label">Catalog</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/my-learning">
-                        <span aria-hidden="true">✓</span><span class="link-label">My Learning</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/my-instructor-eligibility">
-                        <span aria-hidden="true">★</span><span class="link-label">Instructor Eligibility</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/certificates">
-                        <span aria-hidden="true">◇</span><span class="link-label">Certificates</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/achievements">
-                        <span aria-hidden="true">☆</span><span class="link-label">Achievements</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/calendar">
-                        <span aria-hidden="true">□</span><span class="link-label">Calendar</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/messages">
-                        <span aria-hidden="true">✉</span><span class="link-label">Messages</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/ai-tutor">
-                        <span aria-hidden="true">✦</span><span class="link-label">AI Tutor</span>
-                    </NavLink>
-                </NavigationSection>
-            </AuthorizeView>
-
-            <AuthorizeView Roles="@ApplicationRoles.Instructor">
-                <NavigationSection Title="Instructor">
-                    <NavLink class="sidebar-link" href="/courses">
-                        <span aria-hidden="true">▤</span><span class="link-label">Courses</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/my-courses">
-                        <span aria-hidden="true">▤</span><span class="link-label">My Courses</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/analytics">
-                        <span aria-hidden="true">⌁</span><span class="link-label">Analytics</span>
-                    </NavLink>
-                </NavigationSection>
-            </AuthorizeView>
-
-            <AuthorizeView Roles="@ApplicationRoles.Administrator">
-                <NavigationSection Title="Administrator">
-                    <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All">
-                        <span aria-hidden="true">⌂</span><span class="link-label">Dashboard</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/users">
-                        <span aria-hidden="true">♙</span><span class="link-label">Users</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/courses">
-                        <span aria-hidden="true">▤</span><span class="link-label">Courses</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/lessons">
-                        <span aria-hidden="true">≡</span><span class="link-label">Lessons</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/enrollments">
-                        <span aria-hidden="true">✓</span><span class="link-label">Enrollments</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/quizzes">
-                        <span aria-hidden="true">?</span><span class="link-label">Quizzes</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/admin/instructor-eligibility">
-                        <span aria-hidden="true">★</span><span class="link-label">Instructor Eligibility</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/certificates">
-                        <span aria-hidden="true">◇</span><span class="link-label">Certificates</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/analytics">
-                        <span aria-hidden="true">⌁</span><span class="link-label">Analytics</span>
-                    </NavLink>
-                    <NavLink class="sidebar-link" href="/settings">
-                        <span aria-hidden="true">⚙</span><span class="link-label">Settings</span>
-                    </NavLink>
-                </NavigationSection>
-            </AuthorizeView>
-        </nav>
-
-        <button class="collapse-button"
-                type="button"
-                title="@(_sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar")"
-                aria-controls="portal-sidebar"
-                aria-expanded="@(!_sidebarCollapsed)"
-                @onclick="ToggleSidebar">
-            <span aria-hidden="true">@(_sidebarCollapsed ? "›" : "‹")</span>
-            <span class="link-label">Collapse sidebar</span>
-        </button>
-    </aside>
-
-    @if (_mobileSidebarOpen)
-    {
-        <button class="sidebar-overlay"
-                type="button"
-                aria-label="Close navigation"
-                @onclick="CloseMobileSidebar"></button>
-    }
-
-    <div class="shell-main">
-        <header class="topbar">
-            <button class="mobile-menu-button"
-                    type="button"
-                    aria-label="Open navigation"
-                    aria-controls="portal-sidebar"
-                    aria-expanded="@_mobileSidebarOpen"
-                    @onclick="ToggleMobileSidebar">
-                <span aria-hidden="true">☰</span>
-            </button>
-
-            <label class="global-search">
-                <span class="visually-hidden">Search the learning portal</span>
-                <span aria-hidden="true">⌕</span>
-                <input type="search" placeholder="Search courses, people, and resources" />
-            </label>
-
-            <div class="topbar-actions">
-                <button class="icon-button" type="button" aria-label="Theme options" title="Theme options">
-                    <span aria-hidden="true">◐</span>
-                </button>
-                <button class="icon-button notification-button" type="button" aria-label="Notifications" title="Notifications">
-                    <span aria-hidden="true">♢</span>
-                    <span class="notification-indicator" aria-hidden="true"></span>
-                </button>
-
-                <AuthorizeView>
-                    <Authorized Context="authorizationContext">
-                        @{
-                            var displayName = GetDisplayName(authorizationContext.User);
-                        }
-                        <button class="profile-button" type="button" aria-label="Open profile menu" title="Profile menu">
-                            <span class="avatar">@GetInitials(displayName)</span>
-                            <span class="profile-copy">
-                                <strong>@displayName</strong>
-                                <small>@GetPrimaryRole(authorizationContext.User)</small>
-                            </span>
-                            <span aria-hidden="true">⌄</span>
-                        </button>
-                    </Authorized>
-                    <NotAuthorized>
-                        <span class="avatar" aria-label="Guest user">GU</span>
-                    </NotAuthorized>
-                </AuthorizeView>
-            </div>
-        </header>
-
-        <main class="page-content">
-            @Body
-        </main>
-    </div>
+<div class="app-shell @(_sidebarCollapsed ? "sidebar-collapsed" : null)" @onkeydown="HandleKey" tabindex="-1">
+ <aside id="portal-sidebar" class="sidebar @(_mobileSidebarOpen ? "mobile-open" : null)" aria-label="Primary navigation">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">LP</span><span class="brand-copy"><strong>LearningPortal</strong><small>Learn. Grow. Lead.</small></span></div>
+  <nav class="sidebar-navigation">
+   <AuthorizeView Roles="@ApplicationRoles.Student"><NavigationSection Title="Learning">
+    <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All"><AppIcon Name="home"/><span class="link-label">Dashboard</span></NavLink>
+    <NavLink class="sidebar-link" href="/my-learning"><AppIcon Name="course"/><span class="link-label">My Learning</span></NavLink>
+    <NavLink class="sidebar-link" href="/certificates"><AppIcon Name="certificate"/><span class="link-label">Certificates</span></NavLink>
+    <NavLink class="sidebar-link" href="/catalog"><AppIcon Name="course"/><span class="link-label">Course Catalogue</span></NavLink>
+    <NavLink class="sidebar-link" href="/roadmaps"><AppIcon Name="roadmap"/><span class="link-label">Roadmaps</span></NavLink>
+    <NavLink class="sidebar-link" href="/my-roadmaps"><AppIcon Name="roadmap"/><span class="link-label">My Roadmaps</span></NavLink>
+    <NavLink class="sidebar-link" href="/ai-tutor"><AppIcon Name="help"/><span class="link-label">AI Tutor</span></NavLink>
+    <NavLink class="sidebar-link" href="/my-instructor-eligibility"><AppIcon Name="quiz"/><span class="link-label">Eligibility</span></NavLink>
+   </NavigationSection></AuthorizeView>
+   <AuthorizeView Roles="@ApplicationRoles.Instructor"><NavigationSection Title="Instructor">
+    <NavLink class="sidebar-link" href="/courses"><AppIcon Name="course"/><span class="link-label">Courses</span></NavLink>
+    <NavLink class="sidebar-link" href="/my-courses"><AppIcon Name="course"/><span class="link-label">My Courses</span></NavLink>
+   </NavigationSection></AuthorizeView>
+   <AuthorizeView Roles="@ApplicationRoles.Administrator"><NavigationSection Title="Administration">
+    <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All"><AppIcon Name="home"/><span class="link-label">Dashboard</span></NavLink>
+    <NavLink class="sidebar-link" href="/users"><AppIcon Name="users"/><span class="link-label">Users</span></NavLink>
+    <NavLink class="sidebar-link" href="/courses"><AppIcon Name="course"/><span class="link-label">Courses</span></NavLink>
+    <NavLink class="sidebar-link" href="/admin/instructor-eligibility"><AppIcon Name="users"/><span class="link-label">Instructor Eligibility</span></NavLink>
+    <NavLink class="sidebar-link" href="/admin/roadmaps"><AppIcon Name="roadmap"/><span class="link-label">Roadmaps</span></NavLink>
+   </NavigationSection></AuthorizeView>
+  </nav>
+  <button class="collapse-button" type="button" aria-label="@(_sidebarCollapsed?"Expand navigation":"Collapse navigation")" aria-expanded="@(!_sidebarCollapsed)" @onclick="ToggleSidebar"><span aria-hidden="true">@(_sidebarCollapsed ? "\u203A" : "\u2039")</span><span class="link-label">@(_sidebarCollapsed ? "Expand" : "Collapse")</span></button>
+ </aside>
+ @if(_mobileSidebarOpen){<button class="sidebar-overlay" type="button" aria-label="Close navigation" @onclick="CloseMobileSidebar"></button>}
+ <div class="shell-main">
+  <header class="topbar">
+   <button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-controls="portal-sidebar" aria-expanded="@_mobileSidebarOpen" @onclick="ToggleMobileSidebar"><AppIcon Name="menu"/></button>
+   <div class="topbar-title"><strong>Learning workspace</strong><span>Enterprise learning portal</span></div>
+   <div class="topbar-actions">
+    <button class="icon-button" type="button" aria-label="Open screen help" title="Help" @onclick="()=>_helpOpen=true"><AppIcon Name="help"/></button>
+    <AuthorizeView>
+     <Authorized Context="context">@{var displayName=GetDisplayName(context.User);}
+      <div class="account-wrap">
+       <button class="profile-button" type="button" aria-label="Open account menu" aria-expanded="@_accountOpen" @onclick="ToggleAccount"><span class="avatar">@GetInitials(displayName)</span><span class="profile-copy"><strong>@displayName</strong><small>@GetPrimaryRole(context.User)</small></span><span aria-hidden="true">&#8964;</span></button>
+       @if(_accountOpen){<button class="account-dismiss" aria-label="Close account menu" @onclick="CloseAccount"></button><section class="account-menu" role="menu"><header><strong>@displayName</strong><span>@context.User.FindFirstValue(ClaimTypes.Email)</span><small>@GetPrimaryRole(context.User)</small></header><a href="/my-learning" role="menuitem">My learning</a><a href="/my-roadmaps" role="menuitem">My roadmaps</a><form method="post" action="/auth/logout"><button class="logout-button" type="submit" role="menuitem"><AppIcon Name="logout"/><span>Logout</span></button></form></section>}
+      </div>
+     </Authorized>
+     <NotAuthorized><a class="button button-primary" href="/login">Sign in</a></NotAuthorized>
+    </AuthorizeView>
+   </div>
+  </header>
+  <main class="page-content">@Body</main>
+ </div>
 </div>
-
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
-</div>
-
-@code {
-    private bool _sidebarCollapsed;
-    private bool _mobileSidebarOpen;
-
-    private void ToggleSidebar() => _sidebarCollapsed = !_sidebarCollapsed;
-
-    private void ToggleMobileSidebar() => _mobileSidebarOpen = !_mobileSidebarOpen;
-
-    private void CloseMobileSidebar() => _mobileSidebarOpen = false;
-
-    private static string GetDisplayName(ClaimsPrincipal user) =>
-        user.FindFirstValue(ApplicationClaimTypes.DisplayName)
-        ?? user.FindFirstValue(ClaimTypes.Name)
-        ?? user.Identity?.Name
-        ?? "Portal User";
-
-    private static string GetPrimaryRole(ClaimsPrincipal user) =>
-        user.FindFirstValue(ApplicationClaimTypes.Role)
-        ?? user.FindFirstValue(ClaimTypes.Role)
-        ?? "Member";
-
-    private static string GetInitials(string displayName)
-    {
-        var initials = displayName
-            .Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .Take(2)
-            .Select(part => char.ToUpperInvariant(part[0]))
-            .ToArray();
-
-        return initials.Length == 0 ? "LP" : new string(initials);
-    }
+<HelpDrawer IsOpen="_helpOpen" Title="Using this screen" OnClose="()=>_helpOpen=false"><p>Use the page heading and primary action to start. Filters narrow the current view without changing saved data.</p><h3>Roadmaps</h3><p>Administrators create ordered stages, add existing courses, mark them required or optional, then publish. Learners enrol and progress is calculated from completed required courses.</p><h3>Keyboard access</h3><p>Press Escape to close this panel, the account menu, or mobile navigation.</p></HelpDrawer>
+<div id="blazor-error-ui" data-nosnippet>An unexpected error occurred. <a href="." class="reload">Reload</a></div>
+@code{
+ private bool _sidebarCollapsed,_mobileSidebarOpen,_accountOpen,_helpOpen;
+ private void ToggleSidebar()=>_sidebarCollapsed=!_sidebarCollapsed;private void ToggleMobileSidebar()=>_mobileSidebarOpen=!_mobileSidebarOpen;private void CloseMobileSidebar()=>_mobileSidebarOpen=false;private void ToggleAccount()=>_accountOpen=!_accountOpen;private void CloseAccount()=>_accountOpen=false;
+ private void HandleKey(KeyboardEventArgs e){if(e.Key!="Escape")return;_mobileSidebarOpen=false;_accountOpen=false;_helpOpen=false;}
+ private static string GetDisplayName(ClaimsPrincipal user)=>user.FindFirstValue(ApplicationClaimTypes.DisplayName)??user.FindFirstValue(ClaimTypes.Name)??user.Identity?.Name??"Portal user";
+ private static string GetPrimaryRole(ClaimsPrincipal user)=>user.FindFirstValue(ApplicationClaimTypes.Role)??user.FindFirstValue(ClaimTypes.Role)??"Member";
+ private static string GetInitials(string name){var chars=name.Split(' ',StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x=>char.ToUpperInvariant(x[0])).ToArray();return chars.Length==0?"LP":new(chars);}
 }
