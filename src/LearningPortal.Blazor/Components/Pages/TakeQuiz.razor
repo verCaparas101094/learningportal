@@ -7,33 +7,34 @@
 else if (_quiz is null) { <LoadingState Message="Loading quiz…" /> }
 else
 {
-    <PageHeader Eyebrow="Assessment" Title="@_quiz.Title" Description="@_quiz.Description" />
+    <PageHeader Eyebrow="Course assessment" Title="@_quiz.Title" Description="@_quiz.Description" />
     @if (_result is not null)
     {
-        <div class="feedback @(_result.Passed == true ? "success" : "error")">
-            Score: @_result.Score / @_result.MaximumScore (@_result.Percentage%) — @(_result.Passed == true ? "Passed" : "Not passed")
-        </div>
+        <section class="result-hero @(_result.Passed == true ? "passed" : "failed")"><span class="result-icon">@(_result.Passed == true ? "✓" : "!")</span><div><p>@(_result.Passed == true ? "Assessment passed" : "Review and try again")</p><h2>@_result.Percentage%</h2><span>@_result.Score of @_result.MaximumScore points</span></div></section>
         @foreach (var answer in _result.Answers)
         {
-            <section class="app-card"><h3>@answer.QuestionText</h3><p>@(answer.IsCorrect ? "Correct" : "Incorrect") · @answer.PointsAwarded / @answer.MaximumPoints</p><p>@answer.Explanation</p></section>
+            <section class="answer-review @(answer.IsCorrect ? "correct" : "incorrect")"><span>@(answer.IsCorrect ? "✓" : "×")</span><div><h3>@answer.QuestionText</h3><p>@(answer.IsCorrect ? "Correct" : "Incorrect") · @answer.PointsAwarded / @answer.MaximumPoints points</p>@if(!string.IsNullOrWhiteSpace(answer.Explanation)){<small>@answer.Explanation</small>}</div></section>
         }
+        <div class="course-actions"><a class="button button-primary" href="/my-learning">Return to My Learning</a><a class="button" href="/my-roadmaps">View roadmap progress</a></div>
     }
     else
     {
+        <section class="exam-overview"><div><strong>@AnsweredCount / @_quiz.Questions.Count</strong><span>questions answered</span></div><div class="exam-progress"><span style="@($"width:{ProgressPercentage}%")"></span></div><p>Passing score: @_quiz.PassingPercentage% · Attempt @CurrentAttemptNumber</p></section>
         @foreach (var question in _quiz.Questions)
         {
-            <fieldset class="app-card">
-                <legend>@question.Order. @question.Text (@question.Points points)</legend>
+            <fieldset class="exam-question @(IsAnswered(question.Id) ? "answered" : "")">
+                <legend><span>Question @question.Order</span>@question.Text <small>@question.Points point@(question.Points == 1 ? "" : "s")</small></legend>
                 @foreach (var choice in question.Choices)
                 {
-                    <label><input type="checkbox" checked="@IsSelected(question.Id, choice.Id)" @onchange="e => Select(question, choice.Id, (bool)(e.Value ?? false))" /> @choice.Text</label>
+                    <label class="answer-choice @(IsSelected(question.Id, choice.Id) ? "selected" : "")"><input type="checkbox" checked="@IsSelected(question.Id, choice.Id)" @onchange="e => Select(question, choice.Id, (bool)(e.Value ?? false))" /><span class="choice-marker"></span><span>@choice.Text</span></label>
                 }
+                <p class="selection-help">@(question.QuestionType == "MultipleChoice" ? "Select all answers that apply." : "Select one answer.")</p>
             </fieldset>
         }
-        <button class="button button-primary" disabled="@_submitting" @onclick="SubmitAsync">Submit quiz</button>
+        @if (!CanSubmit) { <p class="feedback info">Select an answer for every question before submitting.</p> }
+        <button class="button button-primary" disabled="@(_submitting || !CanSubmit)" @onclick="SubmitAsync">@(_submitting ? "Submitting…" : "Submit quiz")</button>
     }
-    <h2>Attempt history</h2>
-    @foreach (var attempt in _history) { <p>Attempt @attempt.AttemptNumber — @attempt.Status @if(attempt.Percentage is not null){<span>· @attempt.Percentage%</span>}</p> }
+    <section class="attempt-history"><h2>Attempt history</h2>@foreach (var attempt in _history) { <p><strong>Attempt @attempt.AttemptNumber</strong><span>@attempt.Status @if(attempt.Percentage is not null){<text> · @attempt.Percentage%</text>}</span></p> }</section>
 }
 
 @code {
@@ -41,9 +42,24 @@ else
     [Parameter] public Guid QuizId { get; set; }
     private QuizResponse? _quiz; private Guid _attemptId; private QuizAttemptResponse? _result;
     private IReadOnlyList<QuizAttemptResponse> _history=[]; private readonly Dictionary<Guid,HashSet<Guid>> _answers=[];
-    private string? _error; private bool _submitting;
-    protected override async Task OnParametersSetAsync() { try { _quiz=await ApiClient.GetQuizAsync(QuizId); var started=await ApiClient.StartQuizAttemptAsync(QuizId); _attemptId=started.AttemptId; _history=await ApiClient.GetMyQuizAttemptsAsync(QuizId); } catch(ApiProblemException e){_error=e.Message;} }
+    private string? _error; private bool _submitting; private int CurrentAttemptNumber=1;
+    protected override async Task OnParametersSetAsync()
+    {
+        _error=null;
+        try { _quiz=await ApiClient.GetQuizAsync(QuizId); _history=await ApiClient.GetMyQuizAttemptsAsync(QuizId); var passed=_history.FirstOrDefault(x=>x.Status=="Submitted"&&x.Passed==true); if(passed is not null){_result=passed.Answers.Count>0?passed:await ApiClient.GetQuizAttemptAsync(passed.Id);return;} var started=await ApiClient.StartQuizAttemptAsync(QuizId);_attemptId=started.AttemptId;CurrentAttemptNumber=started.AttemptNumber; }
+        catch(Exception e)when(e is ApiProblemException or HttpRequestException or InvalidOperationException){_error=e is HttpRequestException?"The learning service is temporarily unavailable. Please try again.":e.Message;}
+    }
     private bool IsSelected(Guid questionId,Guid choiceId)=>_answers.TryGetValue(questionId,out var values)&&values.Contains(choiceId);
-    private void Select(QuizQuestionResponse question,Guid choiceId,bool selected) { if(!_answers.TryGetValue(question.Id,out var values)){values=[];_answers[question.Id]=values;} if(question.QuestionType!="MultipleChoice")values.Clear(); if(selected)values.Add(choiceId);else values.Remove(choiceId); }
-    private async Task SubmitAsync() { if(_quiz is null)return; _submitting=true; try { var answers=_quiz.Questions.Select(q=>new SubmitQuizAnswerRequest(q.Id,_answers.TryGetValue(q.Id,out var values)?values.ToArray():[])).ToArray(); _result=await ApiClient.SubmitQuizAttemptAsync(_attemptId,new(answers)); _history=await ApiClient.GetMyQuizAttemptsAsync(QuizId); } catch(ApiProblemException e){_error=e.Message;} finally{_submitting=false;} }
+    private bool IsAnswered(Guid questionId)=>_answers.TryGetValue(questionId,out var values)&&values.Count>0;
+    private int AnsweredCount=>_quiz?.Questions.Count(q=>IsAnswered(q.Id))??0;
+    private int ProgressPercentage=>_quiz is null||_quiz.Questions.Count==0?0:(int)Math.Round(AnsweredCount*100m/_quiz.Questions.Count);
+    private bool CanSubmit=>_quiz is not null&&_quiz.Questions.Count>0&&_quiz.Questions.All(q=>IsAnswered(q.Id));
+    private void Select(QuizQuestionResponse question,Guid choiceId,bool selected){if(!_answers.TryGetValue(question.Id,out var values)){values=[];_answers[question.Id]=values;}if(question.QuestionType!="MultipleChoice")values.Clear();if(selected)values.Add(choiceId);else values.Remove(choiceId);}
+    private async Task SubmitAsync()
+    {
+        if(_quiz is null||!CanSubmit)return;_submitting=true;_error=null;
+        try{var answers=_quiz.Questions.Select(q=>new SubmitQuizAnswerRequest(q.Id,_answers[q.Id].ToArray())).ToArray();_result=await ApiClient.SubmitQuizAttemptAsync(_attemptId,new(answers));_history=await ApiClient.GetMyQuizAttemptsAsync(QuizId);}
+        catch(Exception e)when(e is ApiProblemException or HttpRequestException or InvalidOperationException){try{var recovered=await ApiClient.GetQuizAttemptAsync(_attemptId);if(recovered.Status=="Submitted"){_result=recovered;_history=await ApiClient.GetMyQuizAttemptsAsync(QuizId);return;}}catch(Exception){} _error=e is HttpRequestException?"The quiz service is temporarily unavailable. Your answers remain selected; please try again.":e.Message;}
+        finally{_submitting=false;}
+    }
 }

@@ -1,6 +1,8 @@
 using LearningPortal.Api.Extensions;
 using LearningPortal.Application.Abstractions.Messaging;
 using LearningPortal.Application.Learning;
+using LearningPortal.Application.AiTutor;
+using LearningPortal.Shared.AiTutor;
 using LearningPortal.Shared.Learning;
 using LearningPortal.Shared.Results;
 
@@ -17,6 +19,7 @@ public static class LearningEndpoints
         endpoints.MapPut("/api/learning/enrollments/{enrollmentId:guid}/lessons/{lessonId:guid}/complete", CompleteAsync).RequireAuthorization();
         endpoints.MapGet("/api/learning/enrollments/{enrollmentId:guid}/progress", GetProgressAsync).RequireAuthorization();
         endpoints.MapGet("/api/learning/enrollments/{enrollmentId:guid}/continue", GetContinueAsync).RequireAuthorization();
+        endpoints.MapPost("/api/learning/ai-tutor", AskTutorAsync).RequireAuthorization();
         return endpoints;
     }
     private static async Task<IResult> GetPlayerAsync(string courseSlug, Guid lessonId, IQueryHandler<GetLessonPlayerQuery, Result<LessonPlayerResponse>> handler, CancellationToken ct) => (await handler.HandleAsync(new(courseSlug, lessonId), ct)).ToHttpResult();
@@ -24,4 +27,7 @@ public static class LearningEndpoints
     private static async Task<IResult> CompleteAsync(Guid enrollmentId, Guid lessonId, ICommandDispatcher dispatcher, CancellationToken ct) => (await dispatcher.SendAsync<CompleteLessonCommand, CompleteLessonResponse>(new(enrollmentId, lessonId), ct)).ToHttpResult();
     private static async Task<IResult> GetProgressAsync(Guid enrollmentId, IQueryHandler<GetCourseProgressQuery, Result<CourseProgressResponse>> handler, CancellationToken ct) => (await handler.HandleAsync(new(enrollmentId), ct)).ToHttpResult();
     private static async Task<IResult> GetContinueAsync(Guid enrollmentId, IQueryHandler<GetContinueLearningDestinationQuery, Result<ContinueLearningDestinationResponse?>> handler, CancellationToken ct) => (await handler.HandleAsync(new(enrollmentId), ct)).ToHttpResult();
+    private static async Task<IResult> AskTutorAsync(
+        AskAiTutorRequest request, ICommandDispatcher dispatcher, CancellationToken ct) =>
+        (await dispatcher.SendAsync<AskAiTutorCommand, AiTutorResponse>(new(request), ct)).ToHttpResult();
 }

@@ -48,4 +48,9 @@ public sealed class QuizAttemptRepository(ApplicationDbContext context) : IQuizA
 
     public Task AddAsync(QuizAttempt attempt, CancellationToken cancellationToken = default) =>
         context.QuizAttempts.AddAsync(attempt, cancellationToken).AsTask();
+
+    public Task AddAnswersAsync(
+        IReadOnlyCollection<QuizAttemptAnswer> answers,
+        CancellationToken cancellationToken = default) =>
+        context.Set<QuizAttemptAnswer>().AddRangeAsync(answers, cancellationToken);
 }

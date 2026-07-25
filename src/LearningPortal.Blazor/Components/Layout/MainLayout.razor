@@ -2,7 +2,7 @@
 
 <div class="app-shell @(_sidebarCollapsed ? "sidebar-collapsed" : null)" @onkeydown="HandleKey" tabindex="-1">
  <aside id="portal-sidebar" class="sidebar @(_mobileSidebarOpen ? "mobile-open" : null)" aria-label="Primary navigation">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">LP</span><span class="brand-copy"><strong>LearningPortal</strong><small>Learn. Grow. Lead.</small></span></div>
+  <div class="brand"><span class="brand-mark"><img src="/images/erni-mark.svg" alt="ERNI" /></span><span class="brand-copy"><strong>LearningPortal</strong><small>better ask ERNI</small></span></div>
   <nav class="sidebar-navigation">
    <AuthorizeView Roles="@ApplicationRoles.Student"><NavigationSection Title="Learning">
     <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All"><AppIcon Name="home"/><span class="link-label">Dashboard</span></NavLink>

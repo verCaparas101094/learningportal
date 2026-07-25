@@ -1,1 +1,2 @@
 .auth-layout{background:radial-gradient(circle at 12% 12%,var(--color-primary-soft),transparent 28%),var(--color-page);min-height:100vh;padding:clamp(1rem,3vw,2rem)}.auth-home{align-items:center;color:var(--color-text);display:inline-flex;gap:.65rem;text-decoration:none}.auth-home span{align-items:center;background:var(--color-primary);border-radius:.7rem;color:white;display:flex;font-size:.75rem;font-weight:800;height:2.4rem;justify-content:center;width:2.4rem}
+.auth-home span{background:white}.auth-home img{height:2.4rem;width:2.4rem}

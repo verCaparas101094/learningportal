@@ -3,6 +3,7 @@ using LearningPortal.Application.Abstractions.Identity;
 using LearningPortal.Application.Abstractions.Lessons;
 using LearningPortal.Application.Abstractions.Networking;
 using LearningPortal.Application.Abstractions.Time;
+using LearningPortal.Application.Abstractions.AiTutor;
 using LearningPortal.Application.Authorization;
 using LearningPortal.Application.InstructorEligibility;
 using LearningPortal.Domain.Repositories;
@@ -14,6 +15,7 @@ using LearningPortal.Infrastructure.Persistence.Interceptors;
 using LearningPortal.Infrastructure.Persistence.Repositories;
 using LearningPortal.Infrastructure.Networking;
 using LearningPortal.Infrastructure.Time;
+using LearningPortal.Infrastructure.AiTutor;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -40,6 +42,13 @@ public static class DependencyInjection
         services.AddSingleton<IMarkdownRenderer, MarkdownRenderer>();
         services.AddScoped<IClientIpAddressProvider, ClientIpAddressProvider>();
         services.AddSingleton<ISystemClock, SystemClock>();
+        services.AddOptions<OllamaOptions>().Bind(configuration.GetSection("Ollama"));
+        var ollama = configuration.GetSection("Ollama").Get<OllamaOptions>() ?? new OllamaOptions();
+        services.AddHttpClient<IAiTutorCompletionService, OllamaTutorCompletionService>(client =>
+        {
+            client.BaseAddress = new Uri(ollama.BaseUrl.TrimEnd('/') + "/");
+            client.Timeout = TimeSpan.FromSeconds(Math.Clamp(ollama.TimeoutSeconds, 10, 300));
+        });
         services.AddScoped<AuditSaveChangesInterceptor>();
 
         services.AddDbContextFactory<ApplicationDbContext>(

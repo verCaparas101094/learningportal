@@ -80,7 +80,7 @@ else if (_course is not null)
     private async Task ContinueAsync()
     {
         if (_course?.EnrollmentId is not Guid id) return; _mutating = true;
-        try { var destination = await ApiClient.GetContinueLearningAsync(id); if (destination is null) _error = "This course has no published lessons yet."; else Navigation.NavigateTo($"/learn/{destination.CourseSlug}/lessons/{destination.LessonId}"); }
+        try { var destination = await ApiClient.GetContinueLearningAsync(id); if (destination is null) _error = "This course has no remaining learning activity."; else Navigation.NavigateTo(destination.QuizId is Guid quizId ? $"/learn/{destination.CourseSlug}/quizzes/{quizId}" : $"/learn/{destination.CourseSlug}/lessons/{destination.LessonId}"); }
         catch (ApiProblemException exception) { _error = exception.Message; } finally { _mutating = false; }
     }
 }

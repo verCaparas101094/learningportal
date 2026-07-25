@@ -7,7 +7,8 @@ public sealed record LearningLessonOutlineItemResponse(Guid Id, string Title, in
 /// <summary>Represents aggregate progress for an enrollment.</summary>
 public sealed record CourseProgressResponse(Guid EnrollmentId, string EnrollmentStatus, int CompletedLessonCount, int TotalPublishedLessonCount, int CompletionPercentage, bool IsCompleted);
 /// <summary>Represents the next learner lesson destination, when one exists.</summary>
-public sealed record ContinueLearningDestinationResponse(Guid EnrollmentId, string CourseSlug, Guid LessonId, string LessonTitle);
+public sealed record ContinueLearningDestinationResponse(
+    Guid EnrollmentId, string CourseSlug, Guid? LessonId, string LessonTitle, Guid? QuizId = null);
 /// <summary>Contains learner content, navigation, outline, and progress.</summary>
 public sealed record LessonPlayerResponse(Guid EnrollmentId, Guid CourseId, string CourseTitle, string CourseSlug, Guid LessonId, string LessonTitle, string LessonType, string? MarkdownHtml, string? SourceUrl, string? EmbedUrl, bool IsDirectVideo, IReadOnlyCollection<LearningLessonOutlineItemResponse> Lessons, Guid? PreviousLessonId, Guid? NextLessonId, CourseProgressResponse Progress);
 /// <summary>Contains the post-completion learner state.</summary>

@@ -1,5 +1,6 @@
 @page "/ai-tutor"
 @rendermode InteractiveServer
+@inject LearningPortalApiClient Api
 
 <PageTitle>AI Tutor | Learning Portal</PageTitle>
 <AuthenticatedContent Roles="@ApplicationRoles.Student">
@@ -11,10 +12,20 @@
             <span class="tutor-mark" aria-hidden="true">AI</span>
             <div><h2>Your learning companion</h2><p>Choose a prompt or ask your own question.</p></div>
         </div>
+        <aside class="ollama-notice">
+            <strong>Ollama setup required</strong>
+            <p>For a local LearningPortal installation, install Ollama on the device hosting the API, then run <code>ollama pull llama3.2:3b</code> and <code>ollama serve</code>. In Azure, your administrator must host Ollama as a server service; individual learners do not install it.</p>
+        </aside>
+        @if (_courses.Count > 0)
+        {
+            <label class="course-context"><span>Course context</span><select value="@_selectedSlug" @onchange="CourseChangedAsync">
+                @foreach (var course in _courses) { <option value="@course.CourseSlug">@course.CourseTitle</option> }
+            </select><small>The tutor uses this course's published lesson outline.</small></label>
+        }
         <div class="suggestions">
             @foreach (var suggestion in Suggestions)
             {
-                <button type="button" @onclick="() => Ask(suggestion)">@suggestion</button>
+                <button type="button" disabled="@_asking" @onclick="() => AskAsync(suggestion)">@suggestion</button>
             }
         </div>
         <div class="conversation" aria-live="polite">
@@ -24,49 +35,81 @@
             }
             @foreach (var message in _messages)
             {
-                <article class="@message.Role"><strong>@(message.Role == "learner" ? "You" : "AI Tutor")</strong><p>@message.Text</p></article>
+                <article class="@message.Role"><strong>@(message.Role == "learner" ? "You" : "AI Tutor")</strong>
+                    @if (message.Html is not null) { <div class="answer-content">@((MarkupString)message.Html)</div> }
+                    else { <p>@message.Text</p> }
+                </article>
             }
         </div>
         <div class="composer">
             <label class="visually-hidden" for="tutor-question">Ask AI Tutor</label>
             <textarea id="tutor-question" rows="2" placeholder="Ask about your course content…" @bind="_question"></textarea>
-            <button class="button button-primary" type="button" disabled="@string.IsNullOrWhiteSpace(_question)" @onclick="Submit">Send</button>
+            <button class="button button-primary" type="button" disabled="@(_asking || string.IsNullOrWhiteSpace(_question) || _course is null)" @onclick="SubmitAsync">@(_asking ? "Thinking…" : "Send")</button>
         </div>
         <p class="disclaimer">AI Tutor provides study guidance. Verify important answers against your course materials.</p>
     </section>
 </AuthenticatedContent>
 
 @code {
-    private static readonly string[] Suggestions =
-    [
-        "Help me create a study plan",
-        "Explain a difficult concept simply",
-        "How should I prepare for a quiz?"
-    ];
+    private IReadOnlyList<MyLearningItemResponse> _courses = [];
+    private CourseDetailsResponse? _course;
+    private string? _selectedSlug;
+    private IEnumerable<string> Suggestions => _course is null
+        ? ["Help me create a study plan", "How should I prepare for a quiz?"]
+        : _course.Lessons.Take(3).Select(x => $"Explain {x.Title}").Prepend($"Create a study plan for {_course.Title}");
     private readonly List<TutorMessage> _messages = [];
     private string _question = "";
-
-    private void Submit()
+    private bool _asking;
+    protected override async Task OnInitializedAsync()
     {
-        if (string.IsNullOrWhiteSpace(_question)) return;
-        Ask(_question.Trim());
-        _question = "";
+        try
+        {
+            _courses = (await Api.GetMyEnrollmentsAsync(new(null, null, 1, 100))).Items
+                .Where(x => x.Status is "Enrolled" or "InProgress" or "Completed").ToArray();
+            _selectedSlug = _courses.FirstOrDefault()?.CourseSlug;
+            if (_selectedSlug is not null) _course = await Api.GetCatalogCourseAsync(_selectedSlug);
+        }
+        catch (Exception exception) when (exception is ApiProblemException or HttpRequestException or InvalidOperationException)
+        { _messages.Add(new("tutor", "I could not load your enrolled courses. Refresh the page when the learning service is available.")); }
     }
 
-    private void Ask(string question)
+    private async Task CourseChangedAsync(ChangeEventArgs args)
+    {
+        _selectedSlug = args.Value?.ToString();
+        if (!string.IsNullOrWhiteSpace(_selectedSlug))
+        {
+            try { _course = await Api.GetCatalogCourseAsync(_selectedSlug); _messages.Clear(); }
+            catch (ApiProblemException exception) { _messages.Add(new("tutor", exception.Message)); }
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_question) || _course is null) return;
+        var question = _question.Trim();
+        _question = "";
+        await AskAsync(question);
+    }
+
+    private async Task AskAsync(string question)
     {
         _messages.Add(new("learner", question));
-        _messages.Add(new("tutor", CreateGuidance(question)));
+        _asking = true;
+        try
+        {
+            var history = _messages.Take(Math.Max(0, _messages.Count - 1)).TakeLast(12)
+                .Select(x => new AiTutorMessage(x.Role == "learner" ? "user" : "assistant", x.Text)).ToArray();
+            var response = await Api.AskAiTutorAsync(new(_course!.CourseId, question, history));
+            _messages.Add(new("tutor", response.Answer, response.AnswerHtml));
+        }
+        catch (Exception exception) when (exception is ApiProblemException or HttpRequestException or InvalidOperationException)
+        {
+            _messages.Add(new("tutor", exception is HttpRequestException
+                ? "Ollama is offline. Start Ollama and try again."
+                : exception.Message));
+        }
+        finally { _asking = false; }
     }
 
-    private static string CreateGuidance(string question)
-    {
-        if (question.Contains("plan", StringComparison.OrdinalIgnoreCase))
-            return "Start with your current course in My Learning. Study one lesson at a time, write a three-point summary, then use its quiz to identify what to review. Keep sessions short and consistent.";
-        if (question.Contains("quiz", StringComparison.OrdinalIgnoreCase))
-            return "Review the lesson objectives, explain each topic without notes, and revisit anything you cannot explain clearly. Then take the quiz and use the feedback for a focused second pass.";
-        return "Break the topic into: what it is, why it matters, and one practical example. Check the related lesson in My Learning, then ask a more specific follow-up about the part that is unclear.";
-    }
-
-    private sealed record TutorMessage(string Role, string Text);
+    private sealed record TutorMessage(string Role, string Text, string? Html = null);
 }

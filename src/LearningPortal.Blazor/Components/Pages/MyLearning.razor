@@ -63,7 +63,8 @@ else
     {
         _loading = true; _error = null;
         try { _page = await ApiClient.GetMyEnrollmentsAsync(new(_search, _status, _pageNumber, 12)); }
-        catch (ApiProblemException exception) { _error = exception.Message; }
+        catch (Exception exception) when (exception is ApiProblemException or HttpRequestException or InvalidOperationException)
+        { _error = exception is HttpRequestException ? "The learning service is temporarily unavailable. Please try again." : exception.Message; }
         finally { _loading = false; }
     }
     private async Task SearchAsync() { _pageNumber = 1; await LoadAsync(); }
@@ -86,7 +87,11 @@ else
     private async Task ContinueAsync(Guid enrollmentId)
     {
         _mutating = true;
-        try { var destination = await ApiClient.GetContinueLearningAsync(enrollmentId); if (destination is null) _error = "This course has no published lessons yet."; else Navigation.NavigateTo($"/learn/{destination.CourseSlug}/lessons/{destination.LessonId}"); }
+        try { var destination = await ApiClient.GetContinueLearningAsync(enrollmentId); if (destination is null) _error = "This course has no remaining learning activity."; else Navigate(destination); }
         catch (ApiProblemException exception) { _error = exception.Message; } finally { _mutating = false; }
     }
+    private void Navigate(ContinueLearningDestinationResponse destination) =>
+        Navigation.NavigateTo(destination.QuizId is Guid quizId
+            ? $"/learn/{destination.CourseSlug}/quizzes/{quizId}"
+            : $"/learn/{destination.CourseSlug}/lessons/{destination.LessonId}");
 }

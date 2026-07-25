@@ -1,0 +1,35 @@
+@page "/courses/{CourseId:guid}/students"
+@rendermode InteractiveServer
+@inject LearningPortalApiClient Api
+
+<PageTitle>Course students | Learning Portal</PageTitle>
+<AuthenticatedContent Roles="Administrator,Instructor">
+    <PageHeader Eyebrow="Course roster" Title="@(_page?.Items.FirstOrDefault()?.CourseTitle ?? "Students")"
+                Description="See every learner enrolled in this course and their current status." />
+    @if (!string.IsNullOrWhiteSpace(_error)) { <div class="feedback error">@_error</div> }
+    <div class="roster-toolbar">
+        <label><span>Find a student</span><input type="search" value="@_search" @onchange="SearchChanged" placeholder="Name or email" /></label>
+        <label><span>Status</span><select value="@_status" @onchange="StatusChanged"><option value="">All statuses</option><option>Enrolled</option><option>InProgress</option><option>Completed</option><option>Withdrawn</option></select></label>
+    </div>
+    @if (_loading) { <LoadingState Message="Loading course students…" /> }
+    else if (_page is null || _page.Items.Count == 0) { <EmptyState Icon="◇" Title="No students found" Description="Students will appear here after they enroll." /> }
+    else
+    {
+        <section class="roster-summary"><strong>@_page.TotalCount</strong><span>student@(_page.TotalCount == 1 ? "" : "s") enrolled</span></section>
+        <div class="roster-table"><table><thead><tr><th>Student</th><th>Email</th><th>Status</th><th>Enrolled</th></tr></thead><tbody>
+        @foreach (var item in _page.Items) { <tr><td data-label="Student"><strong>@item.StudentDisplayName</strong></td><td data-label="Email"><a href="@($"mailto:{item.StudentEmail}")">@item.StudentEmail</a></td><td data-label="Status"><StatusBadge Text="@item.Status" /></td><td data-label="Enrolled">@item.EnrolledAtUtc.ToString("MMM d, yyyy")</td></tr> }
+        </tbody></table></div>
+        <PaginationControls PageNumber="_page.PageNumber" TotalPages="_page.TotalPages" PageChanged="ChangePageAsync" />
+    }
+</AuthenticatedContent>
+
+@code {
+    [Parameter] public Guid CourseId { get; set; }
+    private PagedEnrollmentsResponse? _page; private string? _search; private string? _status; private string? _error;
+    private int _pageNumber=1; private bool _loading=true;
+    protected override Task OnParametersSetAsync()=>LoadAsync();
+    private async Task LoadAsync(){_loading=true;_error=null;try{_page=await Api.GetCourseEnrollmentsAsync(CourseId,new(_search,_status,_pageNumber,20));}catch(Exception e)when(e is ApiProblemException or HttpRequestException or InvalidOperationException){_error=e.Message;}finally{_loading=false;}}
+    private async Task SearchChanged(ChangeEventArgs e){_search=e.Value?.ToString();_pageNumber=1;await LoadAsync();}
+    private async Task StatusChanged(ChangeEventArgs e){_status=e.Value?.ToString();_pageNumber=1;await LoadAsync();}
+    private async Task ChangePageAsync(int page){_pageNumber=page;await LoadAsync();}
+}

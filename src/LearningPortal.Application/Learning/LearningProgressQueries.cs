@@ -18,7 +18,10 @@ public sealed class GetCourseProgressQueryHandler(IEnrollmentRepository enrollme
         return loaded.Error is not null ? Result<CourseProgressResponse>.Failure(loaded.Error) : Result<CourseProgressResponse>.Success(loaded.Value!.Summary);
     }
 }
-public sealed class GetContinueLearningDestinationQueryHandler(IEnrollmentRepository enrollments, ICourseRepository courses, ILessonRepository lessons, ILessonProgressRepository progress, ICurrentUserService user) : IQueryHandler<GetContinueLearningDestinationQuery, Result<ContinueLearningDestinationResponse?>>
+public sealed class GetContinueLearningDestinationQueryHandler(
+    IEnrollmentRepository enrollments, ICourseRepository courses, ILessonRepository lessons,
+    ILessonProgressRepository progress, IQuizRepository quizzes, IQuizAttemptRepository attempts,
+    ICurrentUserService user) : IQueryHandler<GetContinueLearningDestinationQuery, Result<ContinueLearningDestinationResponse?>>
 {
     public async Task<Result<ContinueLearningDestinationResponse?>> HandleAsync(GetContinueLearningDestinationQuery query, CancellationToken ct = default)
     {
@@ -30,7 +33,18 @@ public sealed class GetContinueLearningDestinationQueryHandler(IEnrollmentReposi
         var lesson = loaded.Value.Lessons.FirstOrDefault(x => records.GetValueOrDefault(x.Id)?.Status == LessonProgressStatus.InProgress)
             ?? loaded.Value.Lessons.FirstOrDefault(x => !records.ContainsKey(x.Id) || records[x.Id].Status == LessonProgressStatus.NotStarted)
             ?? (loaded.Value.Enrollment.Status == EnrollmentStatus.Completed ? loaded.Value.Lessons.LastOrDefault() : null);
-        return Result<ContinueLearningDestinationResponse?>.Success(lesson is null ? null : new(query.EnrollmentId, course.Slug, lesson.Id, lesson.Title));
+        if (lesson is not null)
+            return Result<ContinueLearningDestinationResponse?>.Success(
+                new(query.EnrollmentId, course.Slug, lesson.Id, lesson.Title));
+        if (loaded.Value.Enrollment.Status != EnrollmentStatus.Completed)
+        {
+            var required = await quizzes.GetRequiredPublishedByCourseAsync(course.Id, ct);
+            foreach (var quiz in required)
+                if (!await attempts.HasPassedAsync(quiz.Id, loaded.Value.Enrollment.Id, ct))
+                    return Result<ContinueLearningDestinationResponse?>.Success(
+                        new(query.EnrollmentId, course.Slug, null, quiz.Title, quiz.Id));
+        }
+        return Result<ContinueLearningDestinationResponse?>.Success(null);
     }
 }
 internal static class LearningProgressSupport

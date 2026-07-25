@@ -1,0 +1,1365 @@
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10401]
+      An 'IServiceProvider' was created for internal use by Entity Framework.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Enrollment' as the properties are already covered by the index {'CourseId', 'StudentId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'EnrollmentId'} was not created on entity type 'LessonProgress' as the properties are already covered by the index {'EnrollmentId', 'LessonId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Lesson' as the properties are already covered by the index {'CourseId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'CourseId'} was not created on entity type 'Lesson' as the properties are already covered by the index {'CourseId', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'SkillId'} was not created on entity type 'Quiz' as the properties are already covered by the index {'SkillId', 'IsInstructorAssessment', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuestionId'} was not created on entity type 'QuizAnswerChoice' as the properties are already covered by the index {'QuestionId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizAttempt' as the properties are already covered by the index {'QuizId', 'StudentId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizAttempt' as the properties are already covered by the index {'QuizId', 'StudentId', 'AttemptNumber'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'AttemptId'} was not created on entity type 'QuizAttemptAnswer' as the properties are already covered by the index {'AttemptId', 'QuestionId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'QuizId'} was not created on entity type 'QuizQuestion' as the properties are already covered by the index {'QuizId', 'Order'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapEnrollment' as the properties are already covered by the index {'RoadmapId', 'UserId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'RoadmapEnrollment' as the properties are already covered by the index {'UserId', 'Status'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapItem' as the properties are already covered by the index {'RoadmapId', 'CourseId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapStageId'} was not created on entity type 'RoadmapItem' as the properties are already covered by the index {'RoadmapStageId', 'Sequence'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'RoadmapId'} was not created on entity type 'RoadmapStage' as the properties are already covered by the index {'RoadmapId', 'Sequence'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'SkillId'} was not created on entity type 'InstructorEligibility' as the properties are already covered by the index {'SkillId', 'IsEligible'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'InstructorEligibility' as the properties are already covered by the index {'UserId', 'SkillId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'RefreshToken' as the properties are already covered by the index {'UserId', 'ExpiresAtUtc'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'IdentityUserRole<Guid>' as the properties are already covered by the index {'UserId', 'RoleId'}.
+dbug: Microsoft.EntityFrameworkCore.Model[10601]
+      The index {'UserId'} was not created on entity type 'IdentityUserToken<Guid>' as the properties are already covered by the index {'UserId', 'LoginProvider', 'Name'}.
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<IdentityRole<Guid>>()
+          .FirstOrDefault(r => r.NormalizedName == @normalizedName)'
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<IdentityRole<Guid>>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<IdentityRole<Guid>>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: IdentityRole<Guid>.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: IdentityRole<Guid>.ConcurrencyStamp (string) Concurrency, 1], [Property: IdentityRole<Guid>.Name (string) MaxLength(256), 2], [Property: IdentityRole<Guid>.NormalizedName (string) Index MaxLength(256), 3] }
+                  SELECT TOP(1) a.Id, a.ConcurrencyStamp, a.Name, a.NormalizedName
+                  FROM AspNetRoles AS a
+                  WHERE a.NormalizedName == @normalizedName) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Projection Mapping:
+                      EmptyProjectionMember -> Dictionary<IPropertyBase, int> { [Property: IdentityRole<Guid>.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: IdentityRole<Guid>.ConcurrencyStamp (string) Concurrency, 1], [Property: IdentityRole<Guid>.Name (string) MaxLength(256), 2], [Property: IdentityRole<Guid>.NormalizedName (string) Index MaxLength(256), 3] }
+                  SELECT TOP(1) a.Id, a.ConcurrencyStamp, a.Name, a.NormalizedName
+                  FROM AspNetRoles AS a
+                  WHERE a.NormalizedName == @normalizedName, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("ConcurrencyStamp"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(1)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("Name"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(2)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindProperty("NormalizedName"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(3)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  IdentityRole<Guid> entity;
+                  entity = 
+                  {
+                      MaterializationContext materializationContext1;
+                      IEntityType entityType1;
+                      IdentityRole<Guid> instance1;
+                      InternalEntityEntry entry1;
+                      bool hasNullKey1;
+                      materializationContext1 = new MaterializationContext(
+                          [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                          queryContext.Context
+                      );
+                      instance1 = default(IdentityRole<Guid>);
+                      entry1 = queryContext.TryGetEntry(
+                          key: [LIFTABLE Constant: Key: IdentityRole<Guid>.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>").FindPrimaryKey()], 
+                          keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                          throwOnNullKey: True, 
+                          hasNullKey: hasNullKey1);
+                      !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                      {
+                          entityType1 = entry1.EntityType;
+                          return instance1 = (IdentityRole<Guid>)entry1.Entity;
+                      } : 
+                      {
+                          ISnapshot shadowSnapshot1;
+                          shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                          entityType1 = [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")];
+                          instance1 = switch (entityType1)
+                          {
+                              case [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")]: 
+                                  {
+                                      return 
+                                      {
+                                          IdentityRole<Guid> instance;
+                                          instance = new IdentityRole<Guid>();
+                                          instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                          instance.<ConcurrencyStamp>k__BackingField = dataReader.IsDBNull(1) ? default(string) : (string)dataReader.GetFieldValue<object>(1);
+                                          instance.<Name>k__BackingField = dataReader.IsDBNull(2) ? default(string) : (string)dataReader.GetFieldValue<object>(2);
+                                          instance.<NormalizedName>k__BackingField = dataReader.IsDBNull(3) ? default(string) : (string)dataReader.GetFieldValue<object>(3);
+                                          (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                              context: materializationContext1.Context, 
+                                              entity: instance, 
+                                              queryTrackingBehavior: TrackAll, 
+                                              structuralType: [LIFTABLE Constant: EntityType: IdentityRole<Guid> | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>")]) : default(void);
+                                          return instance;
+                                      }}
+                              default: 
+                                  default(IdentityRole<Guid>)
+                          }
+                          ;
+                          entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                              entityType: entityType1, 
+                              entity: instance1, 
+                              snapshot: shadowSnapshot1);
+                          return instance1;
+                      } : default(void);
+                      return instance1;
+                  };
+                  return entity;
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (12ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (27ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (3ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'IdentityRole' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+dbug: Microsoft.Extensions.Hosting.Internal.Host[1]
+      Hosting starting
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]
+      User profile is available. Using 'C:\Users\cave\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5099
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Projects\learningportal\src\LearningPortal.Api
+dbug: Microsoft.Extensions.Hosting.Internal.Host[2]
+      Hosting started
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://127.0.0.1:5099/api/learning/quiz-attempts/BF307225-FDC0-4529-A632-5A1BD7F2E4F1/submit - application/json 136
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/learning/quiz-attempts/{attemptId:guid}/submit => SubmitAsync'
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10403]
+      Entity Framework Core 10.0.10 initialized 'ApplicationDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:10.0.10' with options: MigrationsAssembly=LearningPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null EngineType=SqlServer 
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<QuizAttempt>()
+          .Include(attempt => attempt.Answers)
+          .SingleOrDefault(attempt => attempt.Id == @id)'
+dbug: Microsoft.EntityFrameworkCore.Query[10112]
+      Including navigation: 'QuizAttempt.Answers'.
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<QuizAttempt>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<QuizAttempt>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Client Projections:
+                      0 -> Dictionary<IPropertyBase, int> { [Property: QuizAttempt.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: QuizAttempt.AttemptNumber (int) Required Index, 1], [Property: QuizAttempt.CreatedAtUtc (DateTimeOffset) Required, 2], [Property: QuizAttempt.CreatedBy (Guid?), 3], [Property: QuizAttempt.EnrollmentId (Guid) Required FK Index, 4], [Property: QuizAttempt.MaximumScore (decimal) Required, 5], [Property: QuizAttempt.Passed (bool) Required, 6], [Property: QuizAttempt.Percentage (decimal) Required, 7], [Property: QuizAttempt.QuizId (Guid) Required FK Index, 8], [Property: QuizAttempt.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 9], [Property: QuizAttempt.Score (decimal) Required, 10], [Property: QuizAttempt.StartedAtUtc (DateTimeOffset) Required, 11], [Property: QuizAttempt.Status (QuizAttemptStatus) Required MaxLength(20), 12], [Property: QuizAttempt.StudentId (Guid) Required FK Index, 13], [Property: QuizAttempt.SubmittedAtUtc (DateTimeOffset?), 14], [Property: QuizAttempt.UpdatedAtUtc (DateTimeOffset?), 15], [Property: QuizAttempt.UpdatedBy (Guid?), 16] }
+                      1 -> 0
+                      2 -> Dictionary<IPropertyBase, int> { [Property: QuizAttemptAnswer.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 17], [Property: QuizAttemptAnswer.AttemptId (Guid) Required FK Index, 18], [Property: QuizAttemptAnswer.ChoiceSnapshot (string) Required, 19], [Property: QuizAttemptAnswer.Explanation (string) MaxLength(4000), 20], [Property: QuizAttemptAnswer.IsCorrect (bool) Required, 21], [Property: QuizAttemptAnswer.MaximumPoints (decimal) Required, 22], [Property: QuizAttemptAnswer.PointsAwarded (decimal) Required, 23], [Property: QuizAttemptAnswer.QuestionId (Guid) Required Index, 24], [Property: QuizAttemptAnswer.QuestionText (string) Required MaxLength(4000), 25], [Property: QuizAttemptAnswer.QuestionType (QuestionType) Required MaxLength(20), 26], [Property: QuizAttemptAnswer.SelectedChoiceIds (string) Required, 27] }
+                      3 -> 17
+                  SELECT q1.Id, q1.AttemptNumber, q1.CreatedAtUtc, q1.CreatedBy, q1.EnrollmentId, q1.MaximumScore, q1.Passed, q1.Percentage, q1.QuizId, q1.RowVersion, q1.Score, q1.StartedAtUtc, q1.Status, q1.StudentId, q1.SubmittedAtUtc, q1.UpdatedAtUtc, q1.UpdatedBy, q0.Id, q0.AttemptId, q0.ChoiceSnapshot, q0.Explanation, q0.IsCorrect, q0.MaximumPoints, q0.PointsAwarded, q0.QuestionId, q0.QuestionText, q0.QuestionType, q0.SelectedChoiceIds
+                  FROM 
+                  (
+                      SELECT TOP(2) q.Id, q.AttemptNumber, q.CreatedAtUtc, q.CreatedBy, q.EnrollmentId, q.MaximumScore, q.Passed, q.Percentage, q.QuizId, q.RowVersion, q.Score, q.StartedAtUtc, q.Status, q.StudentId, q.SubmittedAtUtc, q.UpdatedAtUtc, q.UpdatedBy
+                      FROM QuizAttempts AS q
+                      WHERE q.Id == @id
+                  ) AS q1
+                  LEFT JOIN QuizAttemptAnswers AS q0 ON q1.Id == q0.AttemptId
+                  ORDER BY q1.Id ASC) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Client Projections:
+                      0 -> Dictionary<IPropertyBase, int> { [Property: QuizAttempt.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: QuizAttempt.AttemptNumber (int) Required Index, 1], [Property: QuizAttempt.CreatedAtUtc (DateTimeOffset) Required, 2], [Property: QuizAttempt.CreatedBy (Guid?), 3], [Property: QuizAttempt.EnrollmentId (Guid) Required FK Index, 4], [Property: QuizAttempt.MaximumScore (decimal) Required, 5], [Property: QuizAttempt.Passed (bool) Required, 6], [Property: QuizAttempt.Percentage (decimal) Required, 7], [Property: QuizAttempt.QuizId (Guid) Required FK Index, 8], [Property: QuizAttempt.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 9], [Property: QuizAttempt.Score (decimal) Required, 10], [Property: QuizAttempt.StartedAtUtc (DateTimeOffset) Required, 11], [Property: QuizAttempt.Status (QuizAttemptStatus) Required MaxLength(20), 12], [Property: QuizAttempt.StudentId (Guid) Required FK Index, 13], [Property: QuizAttempt.SubmittedAtUtc (DateTimeOffset?), 14], [Property: QuizAttempt.UpdatedAtUtc (DateTimeOffset?), 15], [Property: QuizAttempt.UpdatedBy (Guid?), 16] }
+                      1 -> 0
+                      2 -> Dictionary<IPropertyBase, int> { [Property: QuizAttemptAnswer.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 17], [Property: QuizAttemptAnswer.AttemptId (Guid) Required FK Index, 18], [Property: QuizAttemptAnswer.ChoiceSnapshot (string) Required, 19], [Property: QuizAttemptAnswer.Explanation (string) MaxLength(4000), 20], [Property: QuizAttemptAnswer.IsCorrect (bool) Required, 21], [Property: QuizAttemptAnswer.MaximumPoints (decimal) Required, 22], [Property: QuizAttemptAnswer.PointsAwarded (decimal) Required, 23], [Property: QuizAttemptAnswer.QuestionId (Guid) Required Index, 24], [Property: QuizAttemptAnswer.QuestionText (string) Required MaxLength(4000), 25], [Property: QuizAttemptAnswer.QuestionType (QuestionType) Required MaxLength(20), 26], [Property: QuizAttemptAnswer.SelectedChoiceIds (string) Required, 27] }
+                      3 -> 17
+                  SELECT q1.Id, q1.AttemptNumber, q1.CreatedAtUtc, q1.CreatedBy, q1.EnrollmentId, q1.MaximumScore, q1.Passed, q1.Percentage, q1.QuizId, q1.RowVersion, q1.Score, q1.StartedAtUtc, q1.Status, q1.StudentId, q1.SubmittedAtUtc, q1.UpdatedAtUtc, q1.UpdatedBy, q0.Id, q0.AttemptId, q0.ChoiceSnapshot, q0.Explanation, q0.IsCorrect, q0.MaximumPoints, q0.PointsAwarded, q0.QuestionId, q0.QuestionText, q0.QuestionType, q0.SelectedChoiceIds
+                  FROM 
+                  (
+                      SELECT TOP(2) q.Id, q.AttemptNumber, q.CreatedAtUtc, q.CreatedBy, q.EnrollmentId, q.MaximumScore, q.Passed, q.Percentage, q.QuizId, q.RowVersion, q.Score, q.StartedAtUtc, q.Status, q.StudentId, q.SubmittedAtUtc, q.UpdatedAtUtc, q.UpdatedBy
+                      FROM QuizAttempts AS q
+                      WHERE q.Id == @id
+                  ) AS q1
+                  LEFT JOIN QuizAttemptAnswers AS q0 ON q1.Id == q0.AttemptId
+                  ORDER BY q1.Id ASC, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<int>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<decimal>, ReaderColumn<bool>, ReaderColumn<decimal>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<decimal>, ReaderColumn<DateTimeOffset>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<decimal>, ReaderColumn<decimal>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<int>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("AttemptNumber"), 
+                      (dataReader, indexMap) => dataReader.GetInt32(1)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("CreatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(2)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("CreatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(3)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("EnrollmentId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(4)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("MaximumScore"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(5)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("Passed"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(6)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("Percentage"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(7)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("QuizId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(8)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("RowVersion"), 
+                      (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(9)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("Score"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(10)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("StartedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(11)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("Status"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(12)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("StudentId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(13)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("SubmittedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(14)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("UpdatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(15)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("UpdatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(16)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(17)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("AttemptId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(18)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("ChoiceSnapshot"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(19)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("Explanation"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(20)
+                  ), 
+                  new ReaderColumn<bool>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("IsCorrect"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(21)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("MaximumPoints"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(22)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("PointsAwarded"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(23)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("QuestionId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(24)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("QuestionText"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(25)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("QuestionType"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(26)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("SelectedChoiceIds"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(27)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  resultContext.Values == null ? 
+                  {
+                      QuizAttempt entity;
+                      entity = 
+                      {
+                          MaterializationContext materializationContext1;
+                          IEntityType entityType1;
+                          QuizAttempt instance1;
+                          InternalEntityEntry entry1;
+                          bool hasNullKey1;
+                          materializationContext1 = new MaterializationContext(
+                              [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                              queryContext.Context
+                          );
+                          instance1 = default(QuizAttempt);
+                          entry1 = queryContext.TryGetEntry(
+                              key: [LIFTABLE Constant: Key: QuizAttempt.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindPrimaryKey()], 
+                              keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                              throwOnNullKey: True, 
+                              hasNullKey: hasNullKey1);
+                          !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                          {
+                              entityType1 = entry1.EntityType;
+                              return instance1 = (QuizAttempt)entry1.Entity;
+                          } : 
+                          {
+                              ISnapshot shadowSnapshot1;
+                              shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                              entityType1 = [LIFTABLE Constant: EntityType: QuizAttempt | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt")];
+                              instance1 = switch (entityType1)
+                              {
+                                  case [LIFTABLE Constant: EntityType: QuizAttempt | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt")]: 
+                                      {
+                                          return 
+                                          {
+                                              QuizAttempt instance;
+                                              instance = new QuizAttempt();
+                                              instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                              instance.<AttemptNumber>k__BackingField = dataReader.GetInt32(1);
+                                              instance.<CreatedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(2);
+                                              instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(3) ? default(Guid?) : (Guid?)dataReader.GetGuid(3);
+                                              instance.<EnrollmentId>k__BackingField = dataReader.GetGuid(4);
+                                              instance.<MaximumScore>k__BackingField = dataReader.GetDecimal(5);
+                                              instance.<Passed>k__BackingField = dataReader.GetBoolean(6);
+                                              instance.<Percentage>k__BackingField = dataReader.GetDecimal(7);
+                                              instance.<QuizId>k__BackingField = dataReader.GetGuid(8);
+                                              instance.<RowVersion>k__BackingField = (byte[])dataReader.GetFieldValue<object>(9);
+                                              instance.<Score>k__BackingField = dataReader.GetDecimal(10);
+                                              instance.<StartedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(11);
+                                              instance.<Status>k__BackingField = Invoke(((EnumToStringConverter<QuizAttemptStatus>)((IReadOnlyProperty)[LIFTABLE Constant: Property: QuizAttempt.Status (QuizAttemptStatus) Required MaxLength(20) | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindProperty("Status")]).GetTypeMapping().Converter).ConvertFromProviderTyped, (string)dataReader.GetFieldValue<object>(12));
+                                              instance.<StudentId>k__BackingField = dataReader.GetGuid(13);
+                                              instance.<SubmittedAtUtc>k__BackingField = dataReader.IsDBNull(14) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(14);
+                                              instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(15) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(15);
+                                              instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16);
+                                              (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                  context: materializationContext1.Context, 
+                                                  entity: instance, 
+                                                  queryTrackingBehavior: TrackAll, 
+                                                  structuralType: [LIFTABLE Constant: EntityType: QuizAttempt | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt")]) : default(void);
+                                              return instance;
+                                          }}
+                                  default: 
+                                      default(QuizAttempt)
+                              }
+                              ;
+                              entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                  entityType: entityType1, 
+                                  entity: instance1, 
+                                  snapshot: shadowSnapshot1);
+                              return instance1;
+                          } : default(void);
+                          return instance1;
+                      };
+                      resultContext.Values = new object[]{ entity };
+                      ShaperProcessingExpressionVisitor.InitializeIncludeCollection<QuizAttempt, QuizAttempt>(
+                          collectionId: 0, 
+                          queryContext: queryContext, 
+                          dbDataReader: dataReader, 
+                          resultCoordinator: resultCoordinator, 
+                          entity: (QuizAttempt)(resultContext.Values[0]), 
+                          parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                          outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                          navigation: [LIFTABLE Constant: Navigation: QuizAttempt.Answers (_answers, IReadOnlyCollection<QuizAttemptAnswer>) Collection ToDependent QuizAttemptAnswer | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindNavigation("Answers")], 
+                          clrCollectionAccessor: [LIFTABLE Constant: ClrCollectionAccessor<QuizAttempt, List<QuizAttemptAnswer>, QuizAttemptAnswer> | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindNavigation("Answers").GetCollectionAccessor()], 
+                          trackingQuery: True, 
+                          setLoaded: True);
+                  } : default(void);
+                  ShaperProcessingExpressionVisitor.PopulateIncludeCollection<QuizAttempt, QuizAttemptAnswer>(
+                      collectionId: 0, 
+                      queryContext: queryContext, 
+                      dbDataReader: dataReader, 
+                      resultCoordinator: resultCoordinator, 
+                      parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                      outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                      selfIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(17) ? default(Guid?) : (Guid?)dataReader.GetGuid(17) }], 
+                      parentIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      outerIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      selfIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      innerShaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                      {
+                          QuizAttemptAnswer entity;
+                          entity = 
+                          {
+                              MaterializationContext materializationContext2;
+                              IEntityType entityType2;
+                              QuizAttemptAnswer instance2;
+                              InternalEntityEntry entry2;
+                              bool hasNullKey2;
+                              materializationContext2 = new MaterializationContext(
+                                  [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                                  queryContext.Context
+                              );
+                              instance2 = default(QuizAttemptAnswer);
+                              entry2 = queryContext.TryGetEntry(
+                                  key: [LIFTABLE Constant: Key: QuizAttemptAnswer.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindPrimaryKey()], 
+                                  keyValues: new object[]{ dataReader.IsDBNull(17) ? default(object) : (object)dataReader.GetGuid(17) }, 
+                                  throwOnNullKey: False, 
+                                  hasNullKey: hasNullKey2);
+                              !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                              {
+                                  entityType2 = entry2.EntityType;
+                                  return instance2 = (QuizAttemptAnswer)entry2.Entity;
+                              } : 
+                              {
+                                  ISnapshot shadowSnapshot2;
+                                  shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                                  entityType2 = [LIFTABLE Constant: EntityType: QuizAttemptAnswer | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer")];
+                                  instance2 = switch (entityType2)
+                                  {
+                                      case [LIFTABLE Constant: EntityType: QuizAttemptAnswer | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer")]: 
+                                          {
+                                              return 
+                                              {
+                                                  QuizAttemptAnswer instance;
+                                                  instance = new QuizAttemptAnswer();
+                                                  instance.<Id>k__BackingField = dataReader.IsDBNull(17) ? default(Guid) : dataReader.GetGuid(17);
+                                                  instance.<AttemptId>k__BackingField = dataReader.IsDBNull(18) ? default(Guid) : dataReader.GetGuid(18);
+                                                  instance.<ChoiceSnapshot>k__BackingField = dataReader.IsDBNull(19) ? default(string) : (string)dataReader.GetFieldValue<object>(19);
+                                                  instance.<Explanation>k__BackingField = dataReader.IsDBNull(20) ? default(string) : (string)dataReader.GetFieldValue<object>(20);
+                                                  instance.<IsCorrect>k__BackingField = dataReader.IsDBNull(21) ? default(bool) : dataReader.GetBoolean(21);
+                                                  instance.<MaximumPoints>k__BackingField = dataReader.IsDBNull(22) ? default(decimal) : dataReader.GetDecimal(22);
+                                                  instance.<PointsAwarded>k__BackingField = dataReader.IsDBNull(23) ? default(decimal) : dataReader.GetDecimal(23);
+                                                  instance.<QuestionId>k__BackingField = dataReader.IsDBNull(24) ? default(Guid) : dataReader.GetGuid(24);
+                                                  instance.<QuestionText>k__BackingField = dataReader.IsDBNull(25) ? default(string) : (string)dataReader.GetFieldValue<object>(25);
+                                                  instance.<QuestionType>k__BackingField = dataReader.IsDBNull(26) ? default(QuestionType) : Invoke(((EnumToStringConverter<QuestionType>)((IReadOnlyProperty)[LIFTABLE Constant: Property: QuizAttemptAnswer.QuestionType (QuestionType) Required MaxLength(20) | Resolver: namelessParameter{9} => namelessParameter{9}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer").FindProperty("QuestionType")]).GetTypeMapping().Converter).ConvertFromProviderTyped, (string)dataReader.GetFieldValue<object>(26));
+                                                  instance.<SelectedChoiceIds>k__BackingField = dataReader.IsDBNull(27) ? default(string) : (string)dataReader.GetFieldValue<object>(27);
+                                                  (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                      context: materializationContext2.Context, 
+                                                      entity: instance, 
+                                                      queryTrackingBehavior: TrackAll, 
+                                                      structuralType: [LIFTABLE Constant: EntityType: QuizAttemptAnswer | Resolver: namelessParameter{10} => namelessParameter{10}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttemptAnswer")]) : default(void);
+                                                  return instance;
+                                              }}
+                                      default: 
+                                          default(QuizAttemptAnswer)
+                                  }
+                                  ;
+                                  entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                      entityType: entityType2, 
+                                      entity: instance2, 
+                                      snapshot: shadowSnapshot2);
+                                  return instance2;
+                              } : default(void);
+                              return instance2;
+                          };
+                          return entity;
+                      }, 
+                      inverseNavigation: default(INavigationBase), 
+                      fixup: (namelessParameter{11}, namelessParameter{12}) => 
+                      {
+                          return [LIFTABLE Constant: ClrCollectionAccessor<QuizAttempt, List<QuizAttemptAnswer>, QuizAttemptAnswer> | Resolver: namelessParameter{13} => namelessParameter{13}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAttempt").FindNavigation("Answers").GetCollectionAccessor()].Add(
+                              entity: namelessParameter{11}, 
+                              value: namelessParameter{12}, 
+                              forMaterialization: True);
+                      }, 
+                      trackingQuery: True);
+                  return IsTrue(resultCoordinator.ResultReady)
+                   ? (QuizAttempt)(resultContext.Values[0]) : default(QuizAttempt);
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20005]
+      Creating DbConnection.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20006]
+      Created DbConnection. (0ms).
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [q1].[Id], [q1].[AttemptNumber], [q1].[CreatedAtUtc], [q1].[CreatedBy], [q1].[EnrollmentId], [q1].[MaximumScore], [q1].[Passed], [q1].[Percentage], [q1].[QuizId], [q1].[RowVersion], [q1].[Score], [q1].[StartedAtUtc], [q1].[Status], [q1].[StudentId], [q1].[SubmittedAtUtc], [q1].[UpdatedAtUtc], [q1].[UpdatedBy], [q0].[Id], [q0].[AttemptId], [q0].[ChoiceSnapshot], [q0].[Explanation], [q0].[IsCorrect], [q0].[MaximumPoints], [q0].[PointsAwarded], [q0].[QuestionId], [q0].[QuestionText], [q0].[QuestionType], [q0].[SelectedChoiceIds]
+      FROM (
+          SELECT TOP(2) [q].[Id], [q].[AttemptNumber], [q].[CreatedAtUtc], [q].[CreatedBy], [q].[EnrollmentId], [q].[MaximumScore], [q].[Passed], [q].[Percentage], [q].[QuizId], [q].[RowVersion], [q].[Score], [q].[StartedAtUtc], [q].[Status], [q].[StudentId], [q].[SubmittedAtUtc], [q].[UpdatedAtUtc], [q].[UpdatedBy]
+          FROM [QuizAttempts] AS [q]
+          WHERE [q].[Id] = @id
+      ) AS [q1]
+      LEFT JOIN [QuizAttemptAnswers] AS [q0] ON [q1].[Id] = [q0].[AttemptId]
+      ORDER BY [q1].[Id]
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'QuizAttempt' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Query[10111]
+      Compiling query expression: 
+      'DbSet<Quiz>()
+          .Include(x => x.Questions)
+          .ThenInclude(x => x.AnswerChoices)
+          .SingleOrDefault(x => x.Id == @id)'
+dbug: Microsoft.EntityFrameworkCore.Query[10112]
+      Including navigation: 'Quiz.Questions'.
+dbug: Microsoft.EntityFrameworkCore.Query[10112]
+      Including navigation: 'QuizQuestion.AnswerChoices'.
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+dbug: Microsoft.EntityFrameworkCore.Query[10107]
+      Generated query execution expression: 
+      'queryContext => ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync<Quiz>(
+          asyncEnumerable: SingleQueryingEnumerable.Create<Quiz>(
+              relationalQueryContext: (RelationalQueryContext)queryContext, 
+              relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+                  Client Projections:
+                      0 -> Dictionary<IPropertyBase, int> { [Property: Quiz.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Quiz.CourseId (Guid) Required FK Index, 1], [Property: Quiz.CreatedAtUtc (DateTimeOffset) Required, 2], [Property: Quiz.CreatedBy (Guid?), 3], [Property: Quiz.Description (string) Required MaxLength(2000), 4], [Property: Quiz.IsInstructorAssessment (bool) Required Index, 5], [Property: Quiz.IsRequiredForCourseCompletion (bool) Required, 6], [Property: Quiz.LessonId (Guid?) FK Index, 7], [Property: Quiz.MaximumAttempts (int?), 8], [Property: Quiz.PassingPercentage (decimal) Required, 9], [Property: Quiz.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 10], [Property: Quiz.SkillId (Guid?) FK Index, 11], [Property: Quiz.Status (QuizStatus) Required Index MaxLength(20), 12], [Property: Quiz.Title (string) Required MaxLength(200), 13], [Property: Quiz.UpdatedAtUtc (DateTimeOffset?), 14], [Property: Quiz.UpdatedBy (Guid?), 15] }
+                      1 -> 0
+                      2 -> Dictionary<IPropertyBase, int> { [Property: QuizQuestion.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 16], [Property: QuizQuestion.CreatedAtUtc (DateTimeOffset) Required, 17], [Property: QuizQuestion.CreatedBy (Guid?), 18], [Property: QuizQuestion.Explanation (string) MaxLength(4000), 19], [Property: QuizQuestion.IsActive (bool) Required, 20], [Property: QuizQuestion.Order (int) Required Index, 21], [Property: QuizQuestion.Points (decimal) Required, 22], [Property: QuizQuestion.QuestionType (QuestionType) Required MaxLength(20), 23], [Property: QuizQuestion.QuizId (Guid) Required FK Index, 24], [Property: QuizQuestion.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 25], [Property: QuizQuestion.Text (string) Required MaxLength(4000), 26], [Property: QuizQuestion.UpdatedAtUtc (DateTimeOffset?), 27], [Property: QuizQuestion.UpdatedBy (Guid?), 28] }
+                      3 -> 16
+                      4 -> Dictionary<IPropertyBase, int> { [Property: QuizAnswerChoice.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 29], [Property: QuizAnswerChoice.IsCorrect (bool) Required, 30], [Property: QuizAnswerChoice.Order (int) Required Index, 31], [Property: QuizAnswerChoice.QuestionId (Guid) Required FK Index, 32], [Property: QuizAnswerChoice.Text (string) Required MaxLength(2000), 33] }
+                      5 -> 29
+                  SELECT q2.Id, q2.CourseId, q2.CreatedAtUtc, q2.CreatedBy, q2.Description, q2.IsInstructorAssessment, q2.IsRequiredForCourseCompletion, q2.LessonId, q2.MaximumAttempts, q2.PassingPercentage, q2.RowVersion, q2.SkillId, q2.Status, q2.Title, q2.UpdatedAtUtc, q2.UpdatedBy, s.Id, s.CreatedAtUtc, s.CreatedBy, s.Explanation, s.IsActive, s.Order, s.Points, s.QuestionType, s.QuizId, s.RowVersion, s.Text, s.UpdatedAtUtc, s.UpdatedBy, s.Id0, s.IsCorrect, s.Order0, s.QuestionId, s.Text0
+                  FROM 
+                  (
+                      SELECT TOP(2) q.Id, q.CourseId, q.CreatedAtUtc, q.CreatedBy, q.Description, q.IsInstructorAssessment, q.IsRequiredForCourseCompletion, q.LessonId, q.MaximumAttempts, q.PassingPercentage, q.RowVersion, q.SkillId, q.Status, q.Title, q.UpdatedAtUtc, q.UpdatedBy
+                      FROM Quizzes AS q
+                      WHERE q.Id == @id
+                  ) AS q2
+                  LEFT JOIN 
+                  (
+                      SELECT q0.Id, q0.CreatedAtUtc, q0.CreatedBy, q0.Explanation, q0.IsActive, q0.Order, q0.Points, q0.QuestionType, q0.QuizId, q0.RowVersion, q0.Text, q0.UpdatedAtUtc, q0.UpdatedBy, q1.Id AS Id0, q1.IsCorrect, q1.Order AS Order0, q1.QuestionId, q1.Text AS Text0
+                      FROM QuizQuestions AS q0
+                      LEFT JOIN QuizAnswerChoices AS q1 ON q0.Id == q1.QuestionId
+                  ) AS s ON q2.Id == s.QuizId
+                  ORDER BY q2.Id ASC, s.Id ASC) | Resolver: c => new RelationalCommandCache(
+                  c.Dependencies.MemoryCache, 
+                  c.RelationalDependencies.QuerySqlGeneratorFactory, 
+                  c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+                  Client Projections:
+                      0 -> Dictionary<IPropertyBase, int> { [Property: Quiz.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 0], [Property: Quiz.CourseId (Guid) Required FK Index, 1], [Property: Quiz.CreatedAtUtc (DateTimeOffset) Required, 2], [Property: Quiz.CreatedBy (Guid?), 3], [Property: Quiz.Description (string) Required MaxLength(2000), 4], [Property: Quiz.IsInstructorAssessment (bool) Required Index, 5], [Property: Quiz.IsRequiredForCourseCompletion (bool) Required, 6], [Property: Quiz.LessonId (Guid?) FK Index, 7], [Property: Quiz.MaximumAttempts (int?), 8], [Property: Quiz.PassingPercentage (decimal) Required, 9], [Property: Quiz.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 10], [Property: Quiz.SkillId (Guid?) FK Index, 11], [Property: Quiz.Status (QuizStatus) Required Index MaxLength(20), 12], [Property: Quiz.Title (string) Required MaxLength(200), 13], [Property: Quiz.UpdatedAtUtc (DateTimeOffset?), 14], [Property: Quiz.UpdatedBy (Guid?), 15] }
+                      1 -> 0
+                      2 -> Dictionary<IPropertyBase, int> { [Property: QuizQuestion.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 16], [Property: QuizQuestion.CreatedAtUtc (DateTimeOffset) Required, 17], [Property: QuizQuestion.CreatedBy (Guid?), 18], [Property: QuizQuestion.Explanation (string) MaxLength(4000), 19], [Property: QuizQuestion.IsActive (bool) Required, 20], [Property: QuizQuestion.Order (int) Required Index, 21], [Property: QuizQuestion.Points (decimal) Required, 22], [Property: QuizQuestion.QuestionType (QuestionType) Required MaxLength(20), 23], [Property: QuizQuestion.QuizId (Guid) Required FK Index, 24], [Property: QuizQuestion.RowVersion (byte[]) Required Concurrency BeforeSave:Ignore AfterSave:Ignore ValueGenerated.OnAddOrUpdate, 25], [Property: QuizQuestion.Text (string) Required MaxLength(4000), 26], [Property: QuizQuestion.UpdatedAtUtc (DateTimeOffset?), 27], [Property: QuizQuestion.UpdatedBy (Guid?), 28] }
+                      3 -> 16
+                      4 -> Dictionary<IPropertyBase, int> { [Property: QuizAnswerChoice.Id (Guid) Required PK AfterSave:Throw ValueGenerated.OnAdd, 29], [Property: QuizAnswerChoice.IsCorrect (bool) Required, 30], [Property: QuizAnswerChoice.Order (int) Required Index, 31], [Property: QuizAnswerChoice.QuestionId (Guid) Required FK Index, 32], [Property: QuizAnswerChoice.Text (string) Required MaxLength(2000), 33] }
+                      5 -> 29
+                  SELECT q2.Id, q2.CourseId, q2.CreatedAtUtc, q2.CreatedBy, q2.Description, q2.IsInstructorAssessment, q2.IsRequiredForCourseCompletion, q2.LessonId, q2.MaximumAttempts, q2.PassingPercentage, q2.RowVersion, q2.SkillId, q2.Status, q2.Title, q2.UpdatedAtUtc, q2.UpdatedBy, s.Id, s.CreatedAtUtc, s.CreatedBy, s.Explanation, s.IsActive, s.Order, s.Points, s.QuestionType, s.QuizId, s.RowVersion, s.Text, s.UpdatedAtUtc, s.UpdatedBy, s.Id0, s.IsCorrect, s.Order0, s.QuestionId, s.Text0
+                  FROM 
+                  (
+                      SELECT TOP(2) q.Id, q.CourseId, q.CreatedAtUtc, q.CreatedBy, q.Description, q.IsInstructorAssessment, q.IsRequiredForCourseCompletion, q.LessonId, q.MaximumAttempts, q.PassingPercentage, q.RowVersion, q.SkillId, q.Status, q.Title, q.UpdatedAtUtc, q.UpdatedBy
+                      FROM Quizzes AS q
+                      WHERE q.Id == @id
+                  ) AS q2
+                  LEFT JOIN 
+                  (
+                      SELECT q0.Id, q0.CreatedAtUtc, q0.CreatedBy, q0.Explanation, q0.IsActive, q0.Order, q0.Points, q0.QuestionType, q0.QuizId, q0.RowVersion, q0.Text, q0.UpdatedAtUtc, q0.UpdatedBy, q1.Id AS Id0, q1.IsCorrect, q1.Order AS Order0, q1.QuestionId, q1.Text AS Text0
+                      FROM QuizQuestions AS q0
+                      LEFT JOIN QuizAnswerChoices AS q1 ON q0.Id == q1.QuestionId
+                  ) AS s ON q2.Id == s.QuizId
+                  ORDER BY q2.Id ASC, s.Id ASC, 
+                  False, 
+                  MultipleParameters
+              )].GetRelationalCommandTemplate(parameters), 
+              readerColumns: [LIFTABLE Constant: ReaderColumn[] { ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<bool>, ReaderColumn<Guid>, ReaderColumn<int>, ReaderColumn<decimal>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<bool>, ReaderColumn<int>, ReaderColumn<decimal>, ReaderColumn<object>, ReaderColumn<Guid>, ReaderColumn<object>, ReaderColumn<object>, ReaderColumn<DateTimeOffset>, ReaderColumn<Guid>, ReaderColumn<Guid>, ReaderColumn<bool>, ReaderColumn<int>, ReaderColumn<Guid>, ReaderColumn<object> } | Resolver: namelessParameter{0} => new ReaderColumn[]
+              { 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(0)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("CourseId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(1)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("CreatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(2)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("CreatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(3)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("Description"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(4)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("IsInstructorAssessment"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(5)
+                  ), 
+                  new ReaderColumn<bool>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("IsRequiredForCourseCompletion"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(6)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("LessonId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(7)
+                  ), 
+                  new ReaderColumn<int>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("MaximumAttempts"), 
+                      (dataReader, indexMap) => dataReader.GetInt32(8)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("PassingPercentage"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(9)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("RowVersion"), 
+                      (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(10)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("SkillId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(11)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("Status"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(12)
+                  ), 
+                  new ReaderColumn<object>(
+                      False, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("Title"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(13)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("UpdatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(14)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("UpdatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(15)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(16)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("CreatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(17)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("CreatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(18)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("Explanation"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(19)
+                  ), 
+                  new ReaderColumn<bool>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("IsActive"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(20)
+                  ), 
+                  new ReaderColumn<int>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("Order"), 
+                      (dataReader, indexMap) => dataReader.GetInt32(21)
+                  ), 
+                  new ReaderColumn<decimal>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("Points"), 
+                      (dataReader, indexMap) => dataReader.GetDecimal(22)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("QuestionType"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(23)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("QuizId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(24)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("RowVersion"), 
+                      (dataReader, indexMap) => (object)dataReader.GetFieldValue<byte[]>(25)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("Text"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(26)
+                  ), 
+                  new ReaderColumn<DateTimeOffset>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("UpdatedAtUtc"), 
+                      (dataReader, indexMap) => dataReader.GetFieldValue<DateTimeOffset>(27)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("UpdatedBy"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(28)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice").FindProperty("Id"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(29)
+                  ), 
+                  new ReaderColumn<bool>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice").FindProperty("IsCorrect"), 
+                      (dataReader, indexMap) => dataReader.GetBoolean(30)
+                  ), 
+                  new ReaderColumn<int>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice").FindProperty("Order"), 
+                      (dataReader, indexMap) => dataReader.GetInt32(31)
+                  ), 
+                  new ReaderColumn<Guid>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice").FindProperty("QuestionId"), 
+                      (dataReader, indexMap) => dataReader.GetGuid(32)
+                  ), 
+                  new ReaderColumn<object>(
+                      True, 
+                      null, 
+                      namelessParameter{0}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice").FindProperty("Text"), 
+                      (dataReader, indexMap) => (object)dataReader.GetString(33)
+                  ) 
+              }], 
+              shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+              {
+                  resultContext.Values == null ? 
+                  {
+                      Quiz entity;
+                      entity = 
+                      {
+                          MaterializationContext materializationContext1;
+                          IEntityType entityType1;
+                          Quiz instance1;
+                          InternalEntityEntry entry1;
+                          bool hasNullKey1;
+                          materializationContext1 = new MaterializationContext(
+                              [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                              queryContext.Context
+                          );
+                          instance1 = default(Quiz);
+                          entry1 = queryContext.TryGetEntry(
+                              key: [LIFTABLE Constant: Key: Quiz.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindPrimaryKey()], 
+                              keyValues: new object[]{ (object)dataReader.GetGuid(0) }, 
+                              throwOnNullKey: True, 
+                              hasNullKey: hasNullKey1);
+                          !(hasNullKey1) ? entry1 != default(InternalEntityEntry) ? 
+                          {
+                              entityType1 = entry1.EntityType;
+                              return instance1 = (Quiz)entry1.Entity;
+                          } : 
+                          {
+                              ISnapshot shadowSnapshot1;
+                              shadowSnapshot1 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                              entityType1 = [LIFTABLE Constant: EntityType: Quiz | Resolver: namelessParameter{1} => namelessParameter{1}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz")];
+                              instance1 = switch (entityType1)
+                              {
+                                  case [LIFTABLE Constant: EntityType: Quiz | Resolver: namelessParameter{2} => namelessParameter{2}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz")]: 
+                                      {
+                                          return 
+                                          {
+                                              Quiz instance;
+                                              instance = new Quiz();
+                                              instance.<Id>k__BackingField = dataReader.GetGuid(0);
+                                              instance.<CourseId>k__BackingField = dataReader.GetGuid(1);
+                                              instance.<CreatedAtUtc>k__BackingField = dataReader.GetFieldValue<DateTimeOffset>(2);
+                                              instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(3) ? default(Guid?) : (Guid?)dataReader.GetGuid(3);
+                                              instance.<Description>k__BackingField = (string)dataReader.GetFieldValue<object>(4);
+                                              instance.<IsInstructorAssessment>k__BackingField = dataReader.GetBoolean(5);
+                                              instance.<IsRequiredForCourseCompletion>k__BackingField = dataReader.GetBoolean(6);
+                                              instance.<LessonId>k__BackingField = dataReader.IsDBNull(7) ? default(Guid?) : (Guid?)dataReader.GetGuid(7);
+                                              instance.<MaximumAttempts>k__BackingField = dataReader.IsDBNull(8) ? default(int?) : (int?)dataReader.GetInt32(8);
+                                              instance.<PassingPercentage>k__BackingField = dataReader.GetDecimal(9);
+                                              instance.<RowVersion>k__BackingField = (byte[])dataReader.GetFieldValue<object>(10);
+                                              instance.<SkillId>k__BackingField = dataReader.IsDBNull(11) ? default(Guid?) : (Guid?)dataReader.GetGuid(11);
+                                              instance.<Status>k__BackingField = Invoke(((EnumToStringConverter<QuizStatus>)((IReadOnlyProperty)[LIFTABLE Constant: Property: Quiz.Status (QuizStatus) Required Index MaxLength(20) | Resolver: namelessParameter{3} => namelessParameter{3}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindProperty("Status")]).GetTypeMapping().Converter).ConvertFromProviderTyped, (string)dataReader.GetFieldValue<object>(12));
+                                              instance.<Title>k__BackingField = (string)dataReader.GetFieldValue<object>(13);
+                                              instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(14) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(14);
+                                              instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(15) ? default(Guid?) : (Guid?)dataReader.GetGuid(15);
+                                              (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                  context: materializationContext1.Context, 
+                                                  entity: instance, 
+                                                  queryTrackingBehavior: TrackAll, 
+                                                  structuralType: [LIFTABLE Constant: EntityType: Quiz | Resolver: namelessParameter{4} => namelessParameter{4}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz")]) : default(void);
+                                              return instance;
+                                          }}
+                                  default: 
+                                      default(Quiz)
+                              }
+                              ;
+                              entry1 = entityType1 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                  entityType: entityType1, 
+                                  entity: instance1, 
+                                  snapshot: shadowSnapshot1);
+                              return instance1;
+                          } : default(void);
+                          return instance1;
+                      };
+                      resultContext.Values = new object[]{ entity };
+                      ShaperProcessingExpressionVisitor.InitializeIncludeCollection<Quiz, Quiz>(
+                          collectionId: 0, 
+                          queryContext: queryContext, 
+                          dbDataReader: dataReader, 
+                          resultCoordinator: resultCoordinator, 
+                          entity: (Quiz)(resultContext.Values[0]), 
+                          parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                          outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                          navigation: [LIFTABLE Constant: Navigation: Quiz.Questions (_questions, IReadOnlyCollection<QuizQuestion>) Collection ToDependent QuizQuestion | Resolver: namelessParameter{5} => namelessParameter{5}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindNavigation("Questions")], 
+                          clrCollectionAccessor: [LIFTABLE Constant: ClrCollectionAccessor<Quiz, List<QuizQuestion>, QuizQuestion> | Resolver: namelessParameter{6} => namelessParameter{6}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindNavigation("Questions").GetCollectionAccessor()], 
+                          trackingQuery: True, 
+                          setLoaded: True);
+                  } : default(void);
+                  ShaperProcessingExpressionVisitor.PopulateIncludeCollection<Quiz, QuizQuestion>(
+                      collectionId: 0, 
+                      queryContext: queryContext, 
+                      dbDataReader: dataReader, 
+                      resultCoordinator: resultCoordinator, 
+                      parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                      outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)(Guid?)dataReader.GetGuid(0) }], 
+                      selfIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) }], 
+                      parentIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      outerIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      selfIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                      innerShaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                      {
+                          resultContext.Values == null ? 
+                          {
+                              QuizQuestion entity;
+                              entity = 
+                              {
+                                  MaterializationContext materializationContext2;
+                                  IEntityType entityType2;
+                                  QuizQuestion instance2;
+                                  InternalEntityEntry entry2;
+                                  bool hasNullKey2;
+                                  materializationContext2 = new MaterializationContext(
+                                      [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                                      queryContext.Context
+                                  );
+                                  instance2 = default(QuizQuestion);
+                                  entry2 = queryContext.TryGetEntry(
+                                      key: [LIFTABLE Constant: Key: QuizQuestion.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindPrimaryKey()], 
+                                      keyValues: new object[]{ dataReader.IsDBNull(16) ? default(object) : (object)dataReader.GetGuid(16) }, 
+                                      throwOnNullKey: False, 
+                                      hasNullKey: hasNullKey2);
+                                  !(hasNullKey2) ? entry2 != default(InternalEntityEntry) ? 
+                                  {
+                                      entityType2 = entry2.EntityType;
+                                      return instance2 = (QuizQuestion)entry2.Entity;
+                                  } : 
+                                  {
+                                      ISnapshot shadowSnapshot2;
+                                      shadowSnapshot2 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                                      entityType2 = [LIFTABLE Constant: EntityType: QuizQuestion | Resolver: namelessParameter{7} => namelessParameter{7}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion")];
+                                      instance2 = switch (entityType2)
+                                      {
+                                          case [LIFTABLE Constant: EntityType: QuizQuestion | Resolver: namelessParameter{8} => namelessParameter{8}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion")]: 
+                                              {
+                                                  return 
+                                                  {
+                                                      QuizQuestion instance;
+                                                      instance = new QuizQuestion();
+                                                      instance.<Id>k__BackingField = dataReader.IsDBNull(16) ? default(Guid) : dataReader.GetGuid(16);
+                                                      instance.<CreatedAtUtc>k__BackingField = dataReader.IsDBNull(17) ? default(DateTimeOffset) : dataReader.GetFieldValue<DateTimeOffset>(17);
+                                                      instance.<CreatedBy>k__BackingField = dataReader.IsDBNull(18) ? default(Guid?) : (Guid?)dataReader.GetGuid(18);
+                                                      instance.<Explanation>k__BackingField = dataReader.IsDBNull(19) ? default(string) : (string)dataReader.GetFieldValue<object>(19);
+                                                      instance.<IsActive>k__BackingField = dataReader.IsDBNull(20) ? default(bool) : dataReader.GetBoolean(20);
+                                                      instance.<Order>k__BackingField = dataReader.IsDBNull(21) ? default(int) : dataReader.GetInt32(21);
+                                                      instance.<Points>k__BackingField = dataReader.IsDBNull(22) ? default(decimal) : dataReader.GetDecimal(22);
+                                                      instance.<QuestionType>k__BackingField = dataReader.IsDBNull(23) ? default(QuestionType) : Invoke(((EnumToStringConverter<QuestionType>)((IReadOnlyProperty)[LIFTABLE Constant: Property: QuizQuestion.QuestionType (QuestionType) Required MaxLength(20) | Resolver: namelessParameter{9} => namelessParameter{9}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindProperty("QuestionType")]).GetTypeMapping().Converter).ConvertFromProviderTyped, (string)dataReader.GetFieldValue<object>(23));
+                                                      instance.<QuizId>k__BackingField = dataReader.IsDBNull(24) ? default(Guid) : dataReader.GetGuid(24);
+                                                      instance.<RowVersion>k__BackingField = dataReader.IsDBNull(25) ? default(byte[]) : (byte[])dataReader.GetFieldValue<object>(25);
+                                                      instance.<Text>k__BackingField = dataReader.IsDBNull(26) ? default(string) : (string)dataReader.GetFieldValue<object>(26);
+                                                      instance.<UpdatedAtUtc>k__BackingField = dataReader.IsDBNull(27) ? default(DateTimeOffset?) : (DateTimeOffset?)dataReader.GetFieldValue<DateTimeOffset>(27);
+                                                      instance.<UpdatedBy>k__BackingField = dataReader.IsDBNull(28) ? default(Guid?) : (Guid?)dataReader.GetGuid(28);
+                                                      (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                          context: materializationContext2.Context, 
+                                                          entity: instance, 
+                                                          queryTrackingBehavior: TrackAll, 
+                                                          structuralType: [LIFTABLE Constant: EntityType: QuizQuestion | Resolver: namelessParameter{10} => namelessParameter{10}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion")]) : default(void);
+                                                      return instance;
+                                                  }}
+                                          default: 
+                                              default(QuizQuestion)
+                                      }
+                                      ;
+                                      entry2 = entityType2 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                          entityType: entityType2, 
+                                          entity: instance2, 
+                                          snapshot: shadowSnapshot2);
+                                      return instance2;
+                                  } : default(void);
+                                  return instance2;
+                              };
+                              resultContext.Values = new object[]{ entity };
+                              ShaperProcessingExpressionVisitor.InitializeIncludeCollection<QuizQuestion, QuizQuestion>(
+                                  collectionId: 1, 
+                                  queryContext: queryContext, 
+                                  dbDataReader: dataReader, 
+                                  resultCoordinator: resultCoordinator, 
+                                  entity: (QuizQuestion)(resultContext.Values[0]), 
+                                  parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) }], 
+                                  outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) }], 
+                                  navigation: [LIFTABLE Constant: Navigation: QuizQuestion.AnswerChoices (_answerChoices, IReadOnlyCollection<QuizAnswerChoice>) Collection ToDependent QuizAnswerChoice | Resolver: namelessParameter{11} => namelessParameter{11}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindNavigation("AnswerChoices")], 
+                                  clrCollectionAccessor: [LIFTABLE Constant: ClrCollectionAccessor<QuizQuestion, List<QuizAnswerChoice>, QuizAnswerChoice> | Resolver: namelessParameter{12} => namelessParameter{12}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindNavigation("AnswerChoices").GetCollectionAccessor()], 
+                                  trackingQuery: True, 
+                                  setLoaded: True);
+                          } : default(void);
+                          ShaperProcessingExpressionVisitor.PopulateIncludeCollection<QuizQuestion, QuizAnswerChoice>(
+                              collectionId: 1, 
+                              queryContext: queryContext, 
+                              dbDataReader: dataReader, 
+                              resultCoordinator: resultCoordinator, 
+                              parentIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) }], 
+                              outerIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(16) ? default(Guid?) : (Guid?)dataReader.GetGuid(16) }], 
+                              selfIdentifier: [LIFTABLE Constant: Func<QueryContext, DbDataReader, object[]> | Resolver: _ => (queryContext, dataReader) => new object[]{ (object)dataReader.IsDBNull(29) ? default(Guid?) : (Guid?)dataReader.GetGuid(29) }], 
+                              parentIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                              outerIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                              selfIdentifierValueComparers: [LIFTABLE Constant: Func<object, object, bool>[] { Func<object, object, bool> } | Resolver: _ => new Func<object, object, bool>[]{ (left, right) => left == null ? right == null : right != null && (Guid)left == (Guid)right }], 
+                              innerShaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+                              {
+                                  QuizAnswerChoice entity;
+                                  entity = 
+                                  {
+                                      MaterializationContext materializationContext3;
+                                      IEntityType entityType3;
+                                      QuizAnswerChoice instance3;
+                                      InternalEntityEntry entry3;
+                                      bool hasNullKey3;
+                                      materializationContext3 = new MaterializationContext(
+                                          [LIFTABLE Constant: ValueBuffer | Resolver: _ => (object)ValueBuffer.Empty], 
+                                          queryContext.Context
+                                      );
+                                      instance3 = default(QuizAnswerChoice);
+                                      entry3 = queryContext.TryGetEntry(
+                                          key: [LIFTABLE Constant: Key: QuizAnswerChoice.Id PK | Resolver: c => c.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice").FindPrimaryKey()], 
+                                          keyValues: new object[]{ dataReader.IsDBNull(29) ? default(object) : (object)dataReader.GetGuid(29) }, 
+                                          throwOnNullKey: False, 
+                                          hasNullKey: hasNullKey3);
+                                      !(hasNullKey3) ? entry3 != default(InternalEntityEntry) ? 
+                                      {
+                                          entityType3 = entry3.EntityType;
+                                          return instance3 = (QuizAnswerChoice)entry3.Entity;
+                                      } : 
+                                      {
+                                          ISnapshot shadowSnapshot3;
+                                          shadowSnapshot3 = [LIFTABLE Constant: Snapshot | Resolver: _ => Snapshot.Empty];
+                                          entityType3 = [LIFTABLE Constant: EntityType: QuizAnswerChoice | Resolver: namelessParameter{13} => namelessParameter{13}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice")];
+                                          instance3 = switch (entityType3)
+                                          {
+                                              case [LIFTABLE Constant: EntityType: QuizAnswerChoice | Resolver: namelessParameter{14} => namelessParameter{14}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice")]: 
+                                                  {
+                                                      return 
+                                                      {
+                                                          QuizAnswerChoice instance;
+                                                          instance = new QuizAnswerChoice();
+                                                          instance.<Id>k__BackingField = dataReader.IsDBNull(29) ? default(Guid) : dataReader.GetGuid(29);
+                                                          instance.<IsCorrect>k__BackingField = dataReader.IsDBNull(30) ? default(bool) : dataReader.GetBoolean(30);
+                                                          instance.<Order>k__BackingField = dataReader.IsDBNull(31) ? default(int) : dataReader.GetInt32(31);
+                                                          instance.<QuestionId>k__BackingField = dataReader.IsDBNull(32) ? default(Guid) : dataReader.GetGuid(32);
+                                                          instance.<Text>k__BackingField = dataReader.IsDBNull(33) ? default(string) : (string)dataReader.GetFieldValue<object>(33);
+                                                          (instance is IInjectableService) ? ((IInjectableService)instance).Injected(
+                                                              context: materializationContext3.Context, 
+                                                              entity: instance, 
+                                                              queryTrackingBehavior: TrackAll, 
+                                                              structuralType: [LIFTABLE Constant: EntityType: QuizAnswerChoice | Resolver: namelessParameter{15} => namelessParameter{15}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizAnswerChoice")]) : default(void);
+                                                          return instance;
+                                                      }}
+                                              default: 
+                                                  default(QuizAnswerChoice)
+                                          }
+                                          ;
+                                          entry3 = entityType3 == default(IEntityType) ? default(InternalEntityEntry) : queryContext.StartTracking(
+                                              entityType: entityType3, 
+                                              entity: instance3, 
+                                              snapshot: shadowSnapshot3);
+                                          return instance3;
+                                      } : default(void);
+                                      return instance3;
+                                  };
+                                  return entity;
+                              }, 
+                              inverseNavigation: default(INavigationBase), 
+                              fixup: (namelessParameter{16}, namelessParameter{17}) => 
+                              {
+                                  return [LIFTABLE Constant: ClrCollectionAccessor<QuizQuestion, List<QuizAnswerChoice>, QuizAnswerChoice> | Resolver: namelessParameter{18} => namelessParameter{18}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.QuizQuestion").FindNavigation("AnswerChoices").GetCollectionAccessor()].Add(
+                                      entity: namelessParameter{16}, 
+                                      value: namelessParameter{17}, 
+                                      forMaterialization: True);
+                              }, 
+                              trackingQuery: True);
+                          return IsTrue(resultCoordinator.ResultReady)
+                           ? (QuizQuestion)(resultContext.Values[0]) : default(QuizQuestion);
+                      }, 
+                      inverseNavigation: default(INavigationBase), 
+                      fixup: (namelessParameter{19}, namelessParameter{20}) => 
+                      {
+                          return [LIFTABLE Constant: ClrCollectionAccessor<Quiz, List<QuizQuestion>, QuizQuestion> | Resolver: namelessParameter{21} => namelessParameter{21}.Dependencies.Model.FindEntityType("LearningPortal.Domain.Quizzes.Quiz").FindNavigation("Questions").GetCollectionAccessor()].Add(
+                              entity: namelessParameter{19}, 
+                              value: namelessParameter{20}, 
+                              forMaterialization: True);
+                      }, 
+                      trackingQuery: True);
+                  return IsTrue(resultCoordinator.ResultReady)
+                   ? (Quiz)(resultContext.Values[0]) : default(Quiz);
+              }, 
+              contextType: LearningPortal.Infrastructure.Persistence.ApplicationDbContext, 
+              standAloneStateManager: False, 
+              detailedErrorsEnabled: False, 
+              threadSafetyChecksEnabled: True), 
+          cancellationToken: queryContext.CancellationToken)'
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT [q2].[Id], [q2].[CourseId], [q2].[CreatedAtUtc], [q2].[CreatedBy], [q2].[Description], [q2].[IsInstructorAssessment], [q2].[IsRequiredForCourseCompletion], [q2].[LessonId], [q2].[MaximumAttempts], [q2].[PassingPercentage], [q2].[RowVersion], [q2].[SkillId], [q2].[Status], [q2].[Title], [q2].[UpdatedAtUtc], [q2].[UpdatedBy], [s].[Id], [s].[CreatedAtUtc], [s].[CreatedBy], [s].[Explanation], [s].[IsActive], [s].[Order], [s].[Points], [s].[QuestionType], [s].[QuizId], [s].[RowVersion], [s].[Text], [s].[UpdatedAtUtc], [s].[UpdatedBy], [s].[Id0], [s].[IsCorrect], [s].[Order0], [s].[QuestionId], [s].[Text0]
+      FROM (
+          SELECT TOP(2) [q].[Id], [q].[CourseId], [q].[CreatedAtUtc], [q].[CreatedBy], [q].[Description], [q].[IsInstructorAssessment], [q].[IsRequiredForCourseCompletion], [q].[LessonId], [q].[MaximumAttempts], [q].[PassingPercentage], [q].[RowVersion], [q].[SkillId], [q].[Status], [q].[Title], [q].[UpdatedAtUtc], [q].[UpdatedBy]
+          FROM [Quizzes] AS [q]
+          WHERE [q].[Id] = @id
+      ) AS [q2]
+      LEFT JOIN (
+          SELECT [q0].[Id], [q0].[CreatedAtUtc], [q0].[CreatedBy], [q0].[Explanation], [q0].[IsActive], [q0].[Order], [q0].[Points], [q0].[QuestionType], [q0].[QuizId], [q0].[RowVersion], [q0].[Text], [q0].[UpdatedAtUtc], [q0].[UpdatedBy], [q1].[Id] AS [Id0], [q1].[IsCorrect], [q1].[Order] AS [Order0], [q1].[QuestionId], [q1].[Text] AS [Text0]
+          FROM [QuizQuestions] AS [q0]
+          LEFT JOIN [QuizAnswerChoices] AS [q1] ON [q0].[Id] = [q1].[QuestionId]
+      ) AS [s] ON [q2].[Id] = [s].[QuizId]
+      ORDER BY [q2].[Id], [s].[Id]
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'Quiz' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'QuizQuestion' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'QuizAnswerChoice' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'QuizAnswerChoice' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'QuizAnswerChoice' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+dbug: Microsoft.EntityFrameworkCore.Update[10004]
+      SaveChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+      The unchanged property 'QuizAttempt.MaximumScore' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10807]
+      An entity of type 'QuizAttempt' tracked by 'ApplicationDbContext' changed state from 'Unchanged' to 'Modified'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+      The unchanged property 'QuizAttempt.Passed' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+      The unchanged property 'QuizAttempt.Percentage' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+      The unchanged property 'QuizAttempt.Score' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+      The unchanged property 'QuizAttempt.Status' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10802]
+      The unchanged property 'QuizAttempt.SubmittedAtUtc' was detected as changed and will be marked as modified. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see property values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10804]
+      1 entities were added and 0 entities were removed from navigation 'QuizAttempt.Answers'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10806]
+      Context 'ApplicationDbContext' started tracking 'QuizAttemptAnswer' entity. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see key values.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10800]
+      DetectChanges starting for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.ChangeTracking[10801]
+      DetectChanges completed for 'ApplicationDbContext'.
+dbug: Microsoft.EntityFrameworkCore.Update[20700]
+      Executing 2 update commands as a batch.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20000]
+      Opening connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20001]
+      Opened connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20209]
+      Beginning transaction with isolation level 'Unspecified'.
+dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20200]
+      Began transaction with isolation level 'ReadCommitted'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p10='?' (DbType = Guid), @p0='?' (DbType = Guid), @p1='?' (Size = 4000), @p2='?' (Size = 4000), @p3='?' (DbType = Boolean), @p4='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p5='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p6='?' (DbType = Guid), @p7='?' (Size = 4000), @p8='?' (Size = 20), @p9='?' (Size = 4000), @p19='?' (DbType = Guid), @p11='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p12='?' (DbType = Boolean), @p13='?' (Precision = 5) (Scale = 2) (DbType = Decimal), @p20='?' (Size = 8) (DbType = Binary), @p14='?' (Precision = 10) (Scale = 2) (DbType = Decimal), @p15='?' (Size = 20), @p16='?' (DbType = DateTimeOffset), @p17='?' (DbType = DateTimeOffset), @p18='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [QuizAttemptAnswers] SET [AttemptId] = @p0, [ChoiceSnapshot] = @p1, [Explanation] = @p2, [IsCorrect] = @p3, [MaximumPoints] = @p4, [PointsAwarded] = @p5, [QuestionId] = @p6, [QuestionText] = @p7, [QuestionType] = @p8, [SelectedChoiceIds] = @p9
+      OUTPUT 1
+      WHERE [Id] = @p10;
+      UPDATE [QuizAttempts] SET [MaximumScore] = @p11, [Passed] = @p12, [Percentage] = @p13, [Score] = @p14, [Status] = @p15, [SubmittedAtUtc] = @p16, [UpdatedAtUtc] = @p17, [UpdatedBy] = @p18
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p19 AND [RowVersion] = @p20;
+dbug: Microsoft.EntityFrameworkCore.Update[10006]
+      Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+dbug: Microsoft.EntityFrameworkCore.Database.Transaction[20204]
+      Disposing transaction.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20002]
+      Closing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20003]
+      Closed connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB' (0ms).
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/learning/quiz-attempts/{attemptId:guid}/submit => SubmitAsync'
+fail: LearningPortal.Api.Middleware.ExceptionHandlingMiddleware[0]
+      Unhandled exception for POST /api/learning/quiz-attempts/BF307225-FDC0-4529-A632-5A1BD7F2E4F1/submit. CorrelationId: 019f9aeb-8612-7231-a1d5-21fcf2aa823b.
+      Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at LearningPortal.Infrastructure.Persistence.ApplicationDbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken) in C:\Projects\learningportal\src\LearningPortal.Infrastructure\Persistence\ApplicationDbContext.cs:line 75
+         at LearningPortal.Application.Quizzes.QuizAttemptHandler.HandleAsync(SubmitQuizAttempt command, CancellationToken ct) in C:\Projects\learningportal\src\LearningPortal.Application\Quizzes\QuizFeature.cs:line 431
+         at LearningPortal.Application.Behaviors.ValidationBehavior`2.HandleAsync(TCommand command, CommandHandlerDelegate`1 next, CancellationToken cancellationToken) in C:\Projects\learningportal\src\LearningPortal.Application\Behaviors\ValidationBehavior.cs:line 45
+         at LearningPortal.Application.Messaging.CommandDispatcher.SendAsync[TCommand,TValue](TCommand command, CancellationToken cancellationToken) in C:\Projects\learningportal\src\LearningPortal.Application\Messaging\CommandDispatcher.cs:line 34
+         at LearningPortal.Api.Endpoints.QuizEndpoints.SubmitAsync(Guid attemptId, SubmitQuizAttemptRequest request, ICommandDispatcher dispatcher, CancellationToken ct) in C:\Projects\learningportal\src\LearningPortal.Api\Endpoints\QuizEndpoints.cs:line 113
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.<>c__DisplayClass102_2.<<HandleRequestBodyAndCompileRequestDelegateForJson>b__2>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+         at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+         at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+         at LearningPortal.Api.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext httpContext, IApiProblemDetailsFactory problemDetailsFactory) in C:\Projects\learningportal\src\LearningPortal.Api\Middleware\ExceptionHandlingMiddleware.cs:line 31
+dbug: Microsoft.EntityFrameworkCore.Infrastructure[10407]
+      'ApplicationDbContext' disposed.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20007]
+      Disposing connection to database 'LearningPortal' on server '(localdb)\MSSQLLocalDB'.
+dbug: Microsoft.EntityFrameworkCore.Database.Connection[20008]
+      Disposed connection to database '' on server '' (0ms).
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://127.0.0.1:5099/api/learning/quiz-attempts/BF307225-FDC0-4529-A632-5A1BD7F2E4F1/submit - 500 - application/problem+json 708.8905ms

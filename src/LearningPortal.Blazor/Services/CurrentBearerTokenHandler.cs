@@ -53,7 +53,7 @@ public sealed class CurrentBearerTokenHandler(
         try
         {
             if (tokenStore.AccessTokenExpiresAtUtc > DateTimeOffset.UtcNow.AddSeconds(30)) return;
-                using var response = await httpClientFactory.CreateClient("AuthenticationApi")
+                    using var response = await httpClientFactory.CreateClient("AuthenticationApi")
                 .PostAsJsonAsync("api/auth/refresh",
                     new RefreshTokenRequest(tokenStore.RefreshToken), cancellationToken);
             if (!response.IsSuccessStatusCode) return;

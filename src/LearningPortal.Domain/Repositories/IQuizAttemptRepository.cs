@@ -25,4 +25,9 @@ public interface IQuizAttemptRepository
 
     /// <summary>Adds an attempt.</summary>
     Task AddAsync(QuizAttempt attempt, CancellationToken cancellationToken = default);
+
+    /// <summary>Marks newly scored immutable answer snapshots for insertion.</summary>
+    Task AddAnswersAsync(
+        IReadOnlyCollection<QuizAttemptAnswer> answers,
+        CancellationToken cancellationToken = default);
 }

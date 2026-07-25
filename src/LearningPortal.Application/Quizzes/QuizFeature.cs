@@ -11,6 +11,7 @@ using LearningPortal.Domain.Quizzes;
 using LearningPortal.Domain.Repositories;
 using LearningPortal.Shared.Quizzes;
 using LearningPortal.Shared.Results;
+using Microsoft.Extensions.Logging;
 
 namespace LearningPortal.Application.Quizzes;
 
@@ -370,7 +371,8 @@ public sealed class QuizAttemptHandler(
     IUnitOfWork unit,
     ICurrentUserService user,
     ISystemClock clock,
-    InstructorEligibilityOptions eligibilityOptions)
+    InstructorEligibilityOptions eligibilityOptions,
+    Microsoft.Extensions.Logging.ILogger<QuizAttemptHandler> logger)
     : ICommandHandler<StartQuizAttempt, Result<StartQuizAttemptResponse>>,
       ICommandHandler<SubmitQuizAttempt, Result<QuizAttemptResponse>>,
       IQueryHandler<ResumeQuizAttempt, Result<QuizAttemptResponse>>,
@@ -412,10 +414,11 @@ public sealed class QuizAttemptHandler(
         if (command.Request.Answers.Select(answer => answer.QuestionId).Order()
             .SequenceEqual(activeQuestions.Select(question => question.Id).Order()) is false)
             return Result<QuizAttemptResponse>.Failure(Errors.Validation.Failed("Every active question must be answered exactly once."));
+        QuizAttemptAnswer[] snapshots;
         try
         {
             var submitted = command.Request.Answers.ToDictionary(answer => answer.QuestionId);
-            var snapshots = activeQuestions.Select(question =>
+            snapshots = activeQuestions.Select(question =>
                 QuizAttemptAnswer.Create(attempt.Id, question, submitted[question.Id].SelectedChoiceIds)).ToArray();
             if (!attempt.TrySubmit(snapshots, quiz.PassingPercentage, clock.UtcNow))
                 return Result<QuizAttemptResponse>.Failure(Errors.Common.Failure("Quiz.InvalidSubmission", "The attempt could not be submitted."));
@@ -424,39 +427,49 @@ public sealed class QuizAttemptHandler(
         {
             return Result<QuizAttemptResponse>.Failure(Errors.Validation.Failed(exception.Message));
         }
-        var enrollment = await enrollments.GetByIdAsync(attempt.EnrollmentId, ct);
-        if (enrollment is not null)
-            await CourseCompletion.TryCompleteAsync(
-                enrollment, quizzes, attempts, lessons, progress, clock.UtcNow, attempt, ct);
-        if (quiz.IsInstructorAssessment && quiz.SkillId is Guid skillId
-            && await skillRepository.GetByIdAsync(skillId, cancellationToken: ct) is not null)
-        {
-            await InstructorEligibilityCalculator.ApplyAsync(
-                attempt, quiz, eligibility, eligibilityOptions.QualificationThreshold, clock.UtcNow, ct);
-        }
+        // Persist the immutable score first. Completion, roadmap, and skill updates must never
+        // hide a valid quiz result from the learner if one of those secondary operations fails.
+        await attempts.AddAnswersAsync(snapshots, ct);
         await unit.SaveChangesAsync(ct);
-        if (enrollment?.Status == EnrollmentStatus.Completed)
+        try
         {
-            var completedCourse = await courses.GetByIdReadOnlyAsync(enrollment.CourseId, ct);
-            if (completedCourse?.SkillId is Guid earnedSkillId
-                && await eligibility.GetAsync(enrollment.StudentId, earnedSkillId, ct) is null)
+            var enrollment = await enrollments.GetByIdAsync(attempt.EnrollmentId, ct);
+            if (enrollment is not null)
+                await CourseCompletion.TryCompleteAsync(
+                    enrollment, quizzes, attempts, lessons, progress, clock.UtcNow, attempt, ct);
+            if (quiz.IsInstructorAssessment && quiz.SkillId is Guid skillId
+                && await skillRepository.GetByIdAsync(skillId, cancellationToken: ct) is not null)
             {
-                await eligibility.AddAsync(Domain.Skills.InstructorEligibility.CreateFromCourse(
-                    enrollment.StudentId, earnedSkillId, enrollment.CourseId, clock.UtcNow), ct);
+                await InstructorEligibilityCalculator.ApplyAsync(
+                    attempt, quiz, eligibility, eligibilityOptions.QualificationThreshold, clock.UtcNow, ct);
+            }
+            await unit.SaveChangesAsync(ct);
+            if (enrollment?.Status == EnrollmentStatus.Completed)
+            {
+                var completedCourse = await courses.GetByIdReadOnlyAsync(enrollment.CourseId, ct);
+                if (completedCourse?.SkillId is Guid earnedSkillId
+                    && await eligibility.GetAsync(enrollment.StudentId, earnedSkillId, ct) is null)
+                    await eligibility.AddAsync(Domain.Skills.InstructorEligibility.CreateFromCourse(
+                        enrollment.StudentId, earnedSkillId, enrollment.CourseId, clock.UtcNow), ct);
+                var roadmapEnrollments = await roadmaps.GetActiveEnrollmentsContainingCourseAsync(
+                    enrollment.StudentId, enrollment.CourseId, ct);
+                foreach (var roadmapEnrollment in roadmapEnrollments)
+                {
+                    var roadmap = await roadmaps.GetAsync(roadmapEnrollment.RoadmapId, false, ct);
+                    if (roadmap is null) continue;
+                    var requiredIds = roadmap.Items.Where(item => item.IsRequired).Select(item => item.CourseId).ToArray();
+                    var completedIds = await roadmaps.GetCompletedCourseIdsAsync(enrollment.StudentId, requiredIds, ct);
+                    roadmapEnrollment.SynchronizeCompletion(
+                        requiredIds.Length > 0 && requiredIds.All(completedIds.Contains), clock.UtcNow);
+                }
                 await unit.SaveChangesAsync(ct);
             }
-            var roadmapEnrollments = await roadmaps.GetActiveEnrollmentsContainingCourseAsync(
-                enrollment.StudentId, enrollment.CourseId, ct);
-            foreach (var roadmapEnrollment in roadmapEnrollments)
-            {
-                var roadmap = await roadmaps.GetAsync(roadmapEnrollment.RoadmapId, false, ct);
-                if (roadmap is null) continue;
-                var requiredIds = roadmap.Items.Where(item => item.IsRequired).Select(item => item.CourseId).ToArray();
-                var completedIds = await roadmaps.GetCompletedCourseIdsAsync(enrollment.StudentId, requiredIds, ct);
-                roadmapEnrollment.SynchronizeCompletion(
-                    requiredIds.Length > 0 && requiredIds.All(completedIds.Contains), clock.UtcNow);
-            }
-            if (roadmapEnrollments.Count > 0) await unit.SaveChangesAsync(ct);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogError(exception,
+                "Quiz {QuizId} attempt {AttemptId} was scored, but a completion side-effect failed.",
+                quiz.Id, attempt.Id);
         }
         return Result<QuizAttemptResponse>.Success(QuizMappings.ToAttempt(attempt));
     }

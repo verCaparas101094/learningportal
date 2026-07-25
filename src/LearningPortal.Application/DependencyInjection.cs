@@ -29,6 +29,8 @@ using LearningPortal.Application.Lessons;
 using LearningPortal.Shared.Courses;
 using LearningPortal.Shared.Identity;
 using LearningPortal.Shared.Results;
+using LearningPortal.Application.AiTutor;
+using LearningPortal.Shared.AiTutor;
 using LearningPortal.Application.Enrollments.Commands.EnrollInCourse;
 using LearningPortal.Application.Enrollments.Commands.WithdrawEnrollment;
 using LearningPortal.Application.Enrollments.Queries.GetCourseEnrollments;
@@ -101,6 +103,8 @@ public static class DependencyInjection
         services.AddScoped<ICommandHandler<ArchiveQuizCommand, Result<QuizAdministrationResponse>>>(p => p.GetRequiredService<QuizAdministrationHandler>());
         services.AddScoped<ICommandHandler<AddQuizQuestionCommand, Result<QuizAdministrationResponse>>>(p => p.GetRequiredService<QuizAdministrationHandler>());
         services.AddScoped<ICommandHandler<UpdateQuizQuestionCommand, Result<QuizAdministrationResponse>>>(p => p.GetRequiredService<QuizAdministrationHandler>());
+        services.AddScoped<ICommandHandler<DeleteQuizCommand, Result<bool>>>(p => p.GetRequiredService<QuizAdministrationHandler>());
+        services.AddScoped<ICommandHandler<DeleteQuizQuestionCommand, Result<bool>>>(p => p.GetRequiredService<QuizAdministrationHandler>());
         services.AddScoped<IQueryHandler<GetQuizAdministration, Result<QuizAdministrationResponse>>>(p => p.GetRequiredService<QuizAdministrationHandler>());
         services.AddScoped<IQueryHandler<GetCourseQuizAdministration, Result<IReadOnlyList<QuizAdministrationResponse>>>>(p => p.GetRequiredService<QuizAdministrationHandler>());
         services.AddScoped<QuizAttemptHandler>();
@@ -108,6 +112,7 @@ public static class DependencyInjection
         services.AddScoped<ICommandHandler<SubmitQuizAttempt, Result<QuizAttemptResponse>>>(p => p.GetRequiredService<QuizAttemptHandler>());
         services.AddScoped<IQueryHandler<ResumeQuizAttempt, Result<QuizAttemptResponse>>>(p => p.GetRequiredService<QuizAttemptHandler>());
         services.AddScoped<IQueryHandler<GetQuiz, Result<QuizResponse>>>(p => p.GetRequiredService<QuizAttemptHandler>());
+        services.AddScoped<IQueryHandler<GetCourseLearnerQuizzes, Result<IReadOnlyList<QuizResponse>>>>(p => p.GetRequiredService<QuizAttemptHandler>());
         services.AddScoped<IQueryHandler<GetQuizAttempt, Result<QuizAttemptResponse>>>(p => p.GetRequiredService<QuizAttemptHandler>());
         services.AddScoped<IQueryHandler<GetMyAttempts, Result<IReadOnlyList<QuizAttemptResponse>>>>(p => p.GetRequiredService<QuizAttemptHandler>());
         services.AddScoped<InstructorEligibilityHandler>();
@@ -141,6 +146,7 @@ public static class DependencyInjection
         services.AddScoped<IQueryHandler<GetMyRoadmaps, Result<IReadOnlyList<RoadmapResponse>>>>(p => p.GetRequiredService<RoadmapHandler>());
         services.AddScoped<IQueryHandler<GetMyRoadmapProgress, Result<RoadmapResponse>>>(p => p.GetRequiredService<RoadmapHandler>());
         services.AddScoped<IQueryHandler<GetRecommendedNextRoadmapCourse, Result<RoadmapItemResponse?>>>(p => p.GetRequiredService<RoadmapHandler>());
+        services.AddScoped<ICommandHandler<AskAiTutorCommand, Result<AiTutorResponse>>, AskAiTutorCommandHandler>();
 
         return services;
     }

@@ -36,7 +36,7 @@
 
 .brand-mark {
     align-items: center;
-    background: var(--color-primary);
+    background: white;
     border-radius: .75rem;
     display: inline-flex;
     flex: 0 0 2.5rem;
@@ -161,6 +161,7 @@
     top: 0;
     z-index: 30;
 }
+.brand-mark img{display:block;height:2.15rem;width:2.15rem}
 
 .topbar-title {
     display: grid;

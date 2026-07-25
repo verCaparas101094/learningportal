@@ -6,6 +6,7 @@
 
 <PageTitle>My Certificates | Learning Portal</PageTitle>
 <PageHeader Eyebrow="Achievements" Title="My Certificates" Description="Certificates are issued automatically when a course is completed." />
+@if (!string.IsNullOrWhiteSpace(_error)) { <div class="feedback error" role="alert">@_error <button class="button" @onclick="LoadAsync">Try again</button></div> }
 @if (_loading) { <LoadingState Message="Loading certificates…" /> }
 else if (_items.Count == 0) { <EmptyState Icon="◇" Title="No certificates yet" Description="Complete a course to earn your first certificate." /> }
 else
@@ -24,10 +25,10 @@ else
     <div class="certificate-backdrop" role="dialog" aria-modal="true">
         <section class="certificate">
             <div class="corner top-left"></div><div class="corner bottom-right"></div>
-            <p class="brand">LEARNINGPORTAL</p><p class="eyebrow">Certificate of Completion</p>
+            <div class="certificate-brand"><img src="/images/erni-mark.svg" alt="ERNI" /><div><strong>ERNI</strong><span>LearningPortal</span></div></div><p class="eyebrow">Certificate of Completion</p>
             <h1>This certifies that</h1><h2>@_learnerName</h2><p>has successfully completed the course</p>
             <h3>@_selected.CourseTitle</h3>
-            <div class="certificate-footer"><div><span>@_selected.CompletedAtUtc?.ToString("MMMM d, yyyy")</span><small>Date issued</small></div><div class="medallion">LP</div><div><span>@CertificateNumber(_selected)</span><small>Certificate ID</small></div></div>
+            <div class="certificate-footer"><div><span>@_selected.CompletedAtUtc?.ToString("MMMM d, yyyy")</span><small>Date issued</small></div><div class="medallion"><img src="/images/erni-mark.svg" alt="" /></div><div><span>@CertificateNumber(_selected)</span><small>Certificate ID</small></div></div>
         </section>
         <div class="certificate-actions"><button class="button" @onclick="() => _selected=null">Close</button><button class="button button-primary" @onclick="PrintAsync">Print / Save PDF</button></div>
     </div>
@@ -37,14 +38,24 @@ else
     private IReadOnlyList<MyLearningItemResponse> _items = [];
     private MyLearningItemResponse? _selected;
     private string _learnerName = "Learner";
+    private string? _error;
     private bool _loading = true;
-    protected override async Task OnInitializedAsync()
+    protected override Task OnInitializedAsync() => LoadAsync();
+    private async Task LoadAsync()
     {
+        _loading = true; _error = null;
         try
         {
             var state = await AuthenticationStateProvider.GetAuthenticationStateAsync();
             _learnerName = state.User.Identity?.Name ?? state.User.FindFirst("name")?.Value ?? "Learner";
             _items = (await Api.GetMyEnrollmentsAsync(new(null, "Completed", 1, 50))).Items.ToArray();
+        }
+        catch (Exception exception) when (exception is ApiProblemException or HttpRequestException or InvalidOperationException)
+        {
+            _items = [];
+            _error = exception is HttpRequestException
+                ? "The learning service is temporarily unavailable. Please try again."
+                : exception.Message;
         }
         finally { _loading = false; }
     }

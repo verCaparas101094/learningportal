@@ -10,6 +10,7 @@ using LearningPortal.Shared.UserManagement;
 using LearningPortal.Shared.Quizzes;
 using LearningPortal.Shared.InstructorEligibility;
 using LearningPortal.Shared.Roadmaps;
+using LearningPortal.Shared.AiTutor;
 
 namespace LearningPortal.Blazor.Services;
 
@@ -371,6 +372,10 @@ public sealed class LearningPortalApiClient(HttpClient httpClient)
         return await ReadResponseAsync<IReadOnlyList<QuizResponse>>(response, cancellationToken);
     }
 
+    public Task<AiTutorResponse> AskAiTutorAsync(
+        AskAiTutorRequest request, CancellationToken cancellationToken = default) =>
+        PostAsync<AiTutorResponse>("api/learning/ai-tutor", request, cancellationToken);
+
     /// <summary>Starts or resumes the single active attempt.</summary>
     public async Task<StartQuizAttemptResponse> StartQuizAttemptAsync(
         Guid quizId, CancellationToken cancellationToken = default)
@@ -603,6 +608,11 @@ public sealed class LearningPortalApiClient(HttpClient httpClient)
                     && !string.IsNullOrWhiteSpace(title.GetString()))
                 {
                     message = title.GetString()!;
+                }
+                if (root.TryGetProperty("detail", out var detail)
+                    && !string.IsNullOrWhiteSpace(detail.GetString()))
+                {
+                    message = detail.GetString()!;
                 }
 
                 if (root.TryGetProperty("code", out var code))
